@@ -406,7 +406,7 @@ button[disabled]{opacity:.6;cursor:progress}
 .kick.wine{color:var(--wine)}
 /* titoli di sezione: sottolineatura a pennellata vinaccia */
 .sec-head h2.d{position:relative;padding-bottom:10px}
-.sec-head h2.d::after{content:"";position:absolute;left:2px;bottom:0;width:min(220px,60%);height:7px;background:var(--wine);transform:skewX(-18deg) rotate(-1.2deg);border-radius:2px}
+.sec-head h2.d::after{content:"";position:absolute;left:-4px;bottom:-10px;width:min(300px,78%);height:30px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 34'%3E%3Cpath fill='%237B1E2B' d='M3 27 C40 20 120 9 296 5 C298 7 297 9 294 10 C190 15 110 22 52 30 C30 33 10 33 3 27Z'/%3E%3Cpath fill='%237B1E2B' opacity='.6' d='M70 31 C130 25 200 20 268 17 C230 22 160 28 96 33 C84 34 74 34 70 31Z'/%3E%3C/svg%3E") no-repeat left center/100% 100%}
 /* onde anni '70 */
 .wave{height:52px;background:var(--wave) repeat-x 0 50%/400px 52px;margin:0;border:0}
 .wave.flip{transform:scaleY(-1)}
@@ -472,4 +472,9 @@ button[disabled]{opacity:.6;cursor:progress}
   .photo.rv img{transform:scale(1.08)}
   .photo.rv.in img{transform:none}
   .photo:hover img,.photo.rv.in:hover img{transform:scale(1.03)}
+}
+
+@media (prefers-reduced-motion:no-preference){
+  @keyframes brush{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+  .sec-head.in h2.d::after,.sec-head:not(.rv) h2.d::after{animation:brush .9s cubic-bezier(.6,0,.2,1) .25s both}
 }
