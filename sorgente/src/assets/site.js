@@ -68,7 +68,7 @@
       (meta.length ? '<div class="item-meta">' + meta.join("") + "</div>" : "") + "</div>";
   }
   function section(s, letter) {
-    return '<section class="menu-sec" aria-labelledby="m-' + s.id + '"><p class="kick wine">' + (letter ? letter + " · " : "") + esc(s.sottotitolo) +
+    return '<section class="menu-sec" aria-labelledby="m-' + s.id + '"><p class="kick wine">' + esc(s.sottotitolo) +
       '</p><h3 id="m-' + s.id + '">' + esc(s.titolo) + "</h3>" + s.voci.map(item).join("") + "</section>";
   }
   /* divide le sezioni in colonne consecutive, bilanciando il numero di voci e mantenendo l'ordine */
@@ -119,6 +119,28 @@
     var start = (location.hash || "").slice(1);
     showTab(document.getElementById(start) && start.indexOf("p-") === 0 ? start : tabs[0].getAttribute("aria-controls"));
     window.addEventListener("hashchange", function () { var h = location.hash.slice(1); if (document.getElementById(h) && h.indexOf("p-") === 0) showTab(h); });
+  }
+
+  /* Movimento: gli elementi sotto la piega entrano mentre si scorre (niente se l'utente riduce le animazioni) */
+  var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!calm && "IntersectionObserver" in window) {
+    var sel = ".sec-head, .soul, .split > *, .gallery > .photo, .strip > .photo, .feature-list > div, .menu-sec, .facts > div, .band, .others > a, .motto-big, .place, .info-list, .wave";
+    var vh = window.innerHeight;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    var watch = function (root) {
+      $$(sel, root).forEach(function (el) {
+        if (el.classList.contains("rv") || el.getBoundingClientRect().top < vh * 0.9) return;
+        var sib = el.parentNode ? Array.prototype.indexOf.call(el.parentNode.children, el) : 0;
+        el.style.setProperty("--d", Math.min(sib, 5) * 70 + "ms");
+        el.classList.add("rv"); io.observe(el);
+      });
+    };
+    watch(document);
+    /* il menu viene disegnato dopo: osserva anche le sezioni nuove */
+    $$("[data-menu]").forEach(function (m) { watch(m); });
+    $$("[role=tab]").forEach(function (t) { t.addEventListener("click", function () { setTimeout(function () { $$(".rv:not(.in)").forEach(function (el) { if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add("in"); }); }, 30); }); });
   }
 
   /* Prenotazione */

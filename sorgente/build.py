@@ -45,7 +45,7 @@ def build():
         # il sito vero parla con il servizio Google; l'anteprima su Claude resta in demo
         open(os.path.join(DIST, path), "w", encoding="utf-8").write(doc(h, b, scripts(path, API_URL)))
         sc = scripts(path, "")
-        open(os.path.join(ART, path), "w", encoding="utf-8").write(f'{h}\n{b}\n{sc}\n' if path == "index.html" else doc(h, b, sc))
+        open(os.path.join(ART, path), "w", encoding="utf-8").write(doc(h, b, sc))
     print("pagine:", ", ".join(PAGES))
 
 if __name__ == "__main__":

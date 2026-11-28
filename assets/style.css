@@ -439,3 +439,37 @@ button[disabled]{opacity:.6;cursor:progress}
 .mast .hero-row .photo,.mast .hero-row .photo:first-child{aspect-ratio:4/5}
 @media (max-width:760px){.mast .hero-row{grid-template-columns:1fr 1fr}.mast .hero-row .photo:first-child{grid-column:1/-1;aspect-ratio:4/5}}
 @media (max-width:560px){.mast-line span:last-child{display:none}}
+
+/* ---------- movimento ---------- */
+@view-transition{navigation:auto}
+@media (prefers-reduced-motion:no-preference){
+  ::view-transition-old(root){animation:vt-out .25s ease both}
+  ::view-transition-new(root){animation:vt-in .45s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes vt-out{to{opacity:0}}
+  @keyframes vt-in{from{opacity:0;transform:translateY(10px)}}
+  /* apertura della pagina */
+  @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+  @keyframes unveil{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  @keyframes spin-in{from{opacity:0;transform:rotate(-14deg) scale(.9)}to{opacity:.5;transform:none}}
+  @keyframes drift{to{background-position:400px 50%}}
+  .mast-line{animation:fade .6s ease both}
+  .mast h1{animation:rise .9s cubic-bezier(.2,.7,.2,1) .05s both}
+  .mast .motto-tag{animation:rise .8s cubic-bezier(.2,.7,.2,1) .25s both}
+  .mast .side{animation:rise .8s cubic-bezier(.2,.7,.2,1) .35s both}
+  .mast .hero-row .photo{animation:unveil 1s cubic-bezier(.6,0,.2,1) both}
+  .mast .hero-row .photo:nth-child(1){animation-delay:.35s}
+  .mast .hero-row .photo:nth-child(2){animation-delay:.5s}
+  .mast .hero-row .photo:nth-child(3){animation-delay:.65s}
+  .rays{animation:spin-in 1.6s ease .2s both}
+  main>section:first-child h1.d,.room-hero h1{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+  .room-hero .lead,.room-hero .motto-big{animation:rise .9s cubic-bezier(.2,.7,.2,1) .2s both}
+  .wave,.foot::before{animation:drift 18s linear infinite}
+  /* entrata durante lo scorrimento */
+  .rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease var(--d,0ms),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
+  .rv.in{opacity:1;transform:none}
+  .photo img{transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+  .photo.rv img{transform:scale(1.08)}
+  .photo.rv.in img{transform:none}
+  .photo:hover img,.photo.rv.in:hover img{transform:scale(1.03)}
+}
