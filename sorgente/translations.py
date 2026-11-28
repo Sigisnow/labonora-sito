@@ -5,7 +5,7 @@
 T = {
 # --- intestazione e piè di pagina ---
 "Laboratorio di Cibi e Alcolici": ("Food & Spirits Laboratory", "美食与烈酒实验室"),
-"Che ti va stasera?": ("What are you in the mood for tonight?", "今晚想来点什么？"),
+"Che ti va stasera?": ("What'll it be tonight?", "今晚想来点什么？"),
 "Un aperitivo": ("An aperitivo", "开胃酒"),
 "Una cena": ("Dinner", "晚餐"),
 "Un drink": ("A drink", "喝一杯"),

@@ -118,6 +118,15 @@ def menu_files(dest):
                 "/* Generato dal build da menu-data.js: non modificare a mano. */\nwindow.BONORA_MENU = " + json.dumps(m, ensure_ascii=False, indent=1) + ";\n")
     return missing
 
+def bust(html):
+    """Aggiunge ?v=<impronta> a fogli di stile e script: dopo ogni aggiornamento il browser li riscarica."""
+    import hashlib
+    h = hashlib.sha1()
+    for f in sorted(os.listdir(os.path.join(SRC, "assets"))): h.update(open(os.path.join(SRC, "assets", f), "rb").read())
+    h.update(open(os.path.join(ROOT, "translations.py"), "rb").read())
+    v = h.hexdigest()[:8]
+    return re.sub(r'((?:\.\./)?assets/[\w.-]+\.(?:css|js))"', r'\1?v=' + v + '"', html)
+
 def build():
     for d in (DIST, ART):
         shutil.rmtree(d, ignore_errors=True); shutil.copytree(os.path.join(SRC, "assets"), os.path.join(d, "assets")); shutil.copytree(os.path.join(SRC, "img"), os.path.join(d, "img"))
@@ -129,10 +138,10 @@ def build():
         for d, api in ((DIST, API_URL), (ART, "")):
             it = doc(h, b, scripts(path, api))
             if path == "staff.html":
-                open(os.path.join(d, path), "w", encoding="utf-8").write(it.replace("@@", "")); continue
-            open(os.path.join(d, path), "w", encoding="utf-8").write(lang_links(it, "it", path))
+                open(os.path.join(d, path), "w", encoding="utf-8").write(bust(it)); continue
+            open(os.path.join(d, path), "w", encoding="utf-8").write(bust(lang_links(it, "it", path)))
             for l in LANGS:
-                open(os.path.join(d, l, path), "w", encoding="utf-8").write(lang_links(translate_doc(it, l, path, missing), l, path))
+                open(os.path.join(d, l, path), "w", encoding="utf-8").write(bust(lang_links(translate_doc(it, l, path, missing), l, path)))
     print("pagine:", ", ".join(PAGES), "· lingue: it, " + ", ".join(LANGS))
     if missing: print("DA TRADURRE:", *sorted(missing), sep="\n  ")
 
