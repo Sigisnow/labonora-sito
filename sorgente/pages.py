@@ -186,7 +186,7 @@ page("menu.html", "Menu · La Bonora", "Il menu de La Bonora a Cinecittà: fritt
 
 # ---------------- IL LOCALE ----------------
 page("locale.html", "Il locale · La Bonora", "Il locale de La Bonora a Largo Appio Claudio: tre sale, il bancone con 600 distillati, la cucina a vista e il patio sulla piazza. Feste private e parcheggi convenzionati.", f'''
-<div class="wrap">''' + big_title("Il locale", "Legno, piante e rampicanti, luci soffuse e colorate. Tre sale, un bancone e un patio sulla piazza.") + f'''
+<div class="wrap">''' + big_title("Il locale", "Entri per un drink, esci a chiusura. Colpa del bancone, delle luci e della nostra passione nel goderci ogni istante.") + f'''
 <div class="gallery" style="padding-top:24px">{photo("bancone-2", "Il bancone verde con la scritta La Bonora", pos="center 60%", sizes="66vw")}{photo("lab-neon", "Il neon LAB sulla vetrata verso il patio", sizes="33vw")}{photo("divano", "Il divano Chesterfield", sizes="33vw")}</div>
 <section class="sec"><div class="split">
 {photo("giungla-blu", "La sala con le gabbie e le luci blu")}
