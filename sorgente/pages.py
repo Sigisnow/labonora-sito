@@ -152,12 +152,12 @@ soul_page("conviviale", "Aperitivo e apericena a Cinecittà · La Conviviale · 
 soul_page("salotto", "Cena a Cinecittà, cucina romana e burger · Il Salotto · La Bonora",
     "La cena de La Bonora a Cinecittà: primi della tradizione romana, Amatriciana in cornucopia, tartare, burger fatti in casa e dolci. Prenota il tuo tavolo.",
     "Il Salotto è l'anima della casa: la cucina di famiglia, la tradizione romana e i nostri burger, da gustare con calma, seduti a tavola.",
-    [("n-pancetta", "Pancetta di maiale laccata su purea di patate", "center 60%"), ("n-ragu", "Fettuccine al ragù di cinghiale"), ("n-ricotta-close", "La scomposta di ricotta e visciole")],
+    [("sala-vinili", "La saletta con la parete di vinili e il tavolo di legno", "center 55%"), ("n-pancetta", "Pancetta di maiale laccata su purea di patate"), ("n-ragu", "Fettuccine al ragù di cinghiale")],
     [("Tradizione", "Primi romani", "Amatriciana in cornucopia, fettuccine al ragù di cinghiale."),
      ("Fatti in casa", "Burger", "Otto burger con patatine fritte, anche vegetariani."),
      ("Per finire", "Dolci", "Tiramisù, Tarte Tatin, crema Maria Luisa.")],
     "La cena", "Tradizione romana e nuove idee. Tutti i burger con patatine fritte.",
-    extra_section='<div class="strip" style="margin-top:16px">' + photo("n-burger-close", "Il burger da vicino", sizes="25vw") + photo("cornucopia", "L'Amatriciana in cornucopia", sizes="25vw") + photo("tartare-firma", "Tartare di manzo", sizes="25vw") + photo("tortino", "Tortino al cioccolato", sizes="25vw") + "</div>")
+    extra_section='<div class="strip" style="margin-top:16px">' + photo("n-burger-close", "Il burger da vicino", sizes="25vw") + photo("cornucopia", "L'Amatriciana in cornucopia", sizes="25vw") + photo("tartare-firma", "Tartare di manzo", sizes="25vw") + photo("n-ricotta-close", "La scomposta di ricotta e visciole", sizes="25vw") + "</div>")
 
 soul_page("giungla", "Cocktail bar a Cinecittà aperto fino alle 02 · La Giungla · La Bonora",
     "Il dopocena de La Bonora a Cinecittà: cocktail della casa con infusi fatti da noi, drink affumicati e oltre 600 distillati. Aperti fino alle 02.",
@@ -187,7 +187,7 @@ page("menu.html", "Menu · La Bonora", "Il menu de La Bonora a Cinecittà: fritt
 # ---------------- IL LOCALE ----------------
 page("locale.html", "Il locale · La Bonora", "Il locale de La Bonora a Largo Appio Claudio: tre sale, il bancone con 600 distillati, la cucina a vista e il patio sulla piazza. Feste private e parcheggi convenzionati.", f'''
 <div class="wrap">''' + big_title("Il locale", "Entri per un drink, esci a chiusura. Colpa del bancone, delle luci e della nostra passione nel goderci ogni istante.") + f'''
-<div class="gallery" style="padding-top:24px">{photo("bancone-2", "Il bancone verde con la scritta La Bonora", pos="center 60%", sizes="66vw")}{photo("lab-neon", "Il neon LAB sulla vetrata verso il patio", sizes="33vw")}{photo("divano", "Il divano Chesterfield", sizes="33vw")}</div>
+<div class="gallery" style="padding-top:24px">{photo("bancone-2", "Il bancone verde con la scritta La Bonora", pos="center 60%", sizes="66vw")}{photo("ingresso-luci", "L'ingresso di sera, con l'insegna e le luci tra le piante", pos="center 12%", sizes="33vw")}{photo("sala-vinili", "La saletta con la parete di vinili e il tavolo di legno", sizes="33vw")}</div>
 <section class="sec"><div class="split">
 {photo("giungla-blu", "La sala con le gabbie e le luci blu")}
 <div>
@@ -292,7 +292,7 @@ page("prenota.html", "Prenota · La Bonora", "Prenota un tavolo a La Bonora, Lar
 <div class="contact"><p class="kick">Parcheggio</p><p class="v">In zona ci sono parcheggi coperti convenzionati.</p></div>
 </div>
 <p style="margin-top:28px"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=La+Bonora+Largo+Appio+Claudio+344+Roma">Apri in Google Maps</a></p>
-{photo("lab-neon", "Il neon LAB e il patio", sizes="33vw", style="margin-top:28px;aspect-ratio:4/5")}
+{photo("ingresso-luci", "L'ingresso di sera, con l'insegna e le luci tra le piante", sizes="33vw", style="margin-top:28px;aspect-ratio:4/5")}
 </aside>
 </div>
 </div>''')

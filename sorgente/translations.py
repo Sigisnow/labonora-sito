@@ -182,6 +182,8 @@ T = {
 "Il locale de La Bonora a Largo Appio Claudio: tre sale, il bancone con 600 distillati, la cucina a vista e il patio sulla piazza. Feste private e parcheggi convenzionati.": ("La Bonora on Largo Appio Claudio, Rome: three rooms, a bar with 600 spirits, an open kitchen and a patio on the square. Private parties and partner car parks.", "位于罗马 Largo Appio Claudio 的 La Bonora：三个厅、六百种烈酒的吧台、开放式厨房和面向广场的露台。可承办私人派对，附近有合作停车场。"),
 "Il bancone verde con la scritta La Bonora": ("The green bar with the La Bonora sign", "写着 La Bonora 的绿色吧台"),
 "Il neon LAB sulla vetrata verso il patio": ("The LAB neon on the window towards the patio", "朝向露台的玻璃窗上的 LAB 霓虹灯"),
+"L'ingresso di sera, con l'insegna e le luci tra le piante": ("The entrance at night, with the sign and fairy lights in the plants", "夜晚的入口，招牌与绿植间的串灯"),
+"La saletta con la parete di vinili e il tavolo di legno": ("The small room with the vinyl wall and the wooden table", "挂满黑胶唱片的小厅和木质餐桌"),
 "Il divano Chesterfield": ("The Chesterfield sofa", "切斯特菲尔德沙发"),
 "La sala con le gabbie e le luci blu": ("The room with the cages and blue lights", "挂着鸟笼、蓝色灯光的厅"),
 "La scritta LAB sul muro di mattoni": ("The LAB lettering on the brick wall", "砖墙上的 LAB 字样"),
