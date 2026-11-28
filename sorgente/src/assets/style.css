@@ -3,9 +3,9 @@
   --paper:#F2E4C9; --paper-2:#E8D4AE; --ink:#1D4540; --ink-2:#163632; --wine:#7B1E2B; --wine-2:#5F1520;
   --mustard:#E9A92B; --orange:#D5582A; --teal:#1D4540;
   --muted:#5E5244; --on-dark:#F6EBD5; --on-dark-muted:#D6C6A8;
-  --f-display:"Playfair Display","Georgia","Times New Roman",serif;
-  --f-serif:"Lora","Georgia","Times New Roman",serif;
-  --f-sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-display:"Playfair Display","Georgia","Noto Serif SC","Songti SC","SimSun",serif;
+  --f-serif:"Lora","Georgia","Noto Serif SC","Songti SC","SimSun",serif;
+  --f-sans:"Inter",system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
   --rule:2px solid var(--ink); --hair:1px solid var(--ink);
   --max:1200px;
   --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
@@ -478,3 +478,23 @@ button[disabled]{opacity:.6;cursor:progress}
   @keyframes brush{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
   .sec-head.in h2.d::after,.sec-head:not(.rv) h2.d::after{animation:brush .9s cubic-bezier(.6,0,.2,1) .25s both}
 }
+
+/* ---------- lingue ---------- */
+.langs{display:flex;align-items:center;gap:2px;font:700 11px/1 var(--f-sans);letter-spacing:.1em;order:2}
+.langs a{display:inline-flex;align-items:center;min-height:32px;padding:0 7px;text-decoration:none;color:var(--muted)}
+.langs a[aria-current]{color:var(--wine);box-shadow:inset 0 -2px 0 var(--wine)}
+.langs a+a{border-left:1px solid rgba(29,69,64,.25)}
+.top .nav{order:3}.top .menu-btn{order:3}.top .logo{order:1}
+html[lang^=zh]{font-synthesis:none}
+html[lang^=zh] .kick,html[lang^=zh] .nav{letter-spacing:.08em}
+html[lang^=zh] .mast h1{letter-spacing:-.01em}
+html[lang^=zh] body{line-height:1.7}
+.logo,.langs a,.menu-btn{white-space:nowrap}
+@media (max-width:560px){
+  .top .wrap{gap:10px}
+  .logo{font-size:21px}
+  .logo small{font-size:8px;letter-spacing:.16em}
+  .langs a{padding:0 5px;font-size:10.5px}
+  .menu-btn{padding:8px 10px}
+}
+@media (max-width:360px){.logo small{display:none}}

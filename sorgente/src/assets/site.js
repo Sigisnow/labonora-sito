@@ -1,6 +1,41 @@
 /* La Bonora — comportamenti del sito: menu di navigazione, "aperto ora", menu da dati, prenotazione. */
 (function () {
   "use strict";
+  /* Lingua della pagina: it, en, zh. I testi dell'interfaccia sono qui; quelli delle pagine li scrive il build. */
+  var LANG = (document.documentElement.lang || "it").slice(0, 2);
+  var LL = {
+    it: { close: "Chiudi", menu: "Menu", tel: "Telefono: ", mail: "Email: ", copied: " · copiato", openNow: "Aperti ora, fino alle 02:00", openAt: "Apriamo alle 18:00",
+      noMenu: "Menu non disponibile.", firma: "Firma Bonora", allTitle: "Allergeni", locale: "it-IT",
+      eName: "Scrivi il tuo nome.", ePhone: "Serve un cellulare valido per confermarti.", eMail: "L'email non sembra corretta.", ePeople: "Indica quante persone (da 1 a 40).",
+      eBday: "Scrivilo come giorno/mese, per esempio 14/03.", ePriv: "Serve il consenso per gestire la prenotazione.",
+      mom: { aperitivo: "aperitivo", cena: "cena", dopocena: "dopocena", tutto: "la serata intera" }, dove: { dentro: "dentro", fuori: "fuori nel patio", indifferente: "dentro o fuori" },
+      summary: function (n, p, w, t, m, d) { return n + ", " + p + " persone, " + w + " alle " + t + ": " + m + ", " + d + "."; },
+      okMail: "Ti arriva l'email di conferma appena il locale accetta. Per qualsiasi cosa: WhatsApp 349 506 9530.",
+      okPhone: "Ti confermiamo con un messaggio al cellulare che hai indicato. Per qualsiasi cosa: WhatsApp 349 506 9530.",
+      demo: "Questa è una demo: la richiesta non è stata inviata. Nel sito definitivo arriva al locale su Telegram con i tasti Accetta e Rifiuta, e a te parte l'email di conferma.",
+      sending: "Invio in corso…", fail: "Non siamo riusciti a inviare la richiesta", retry: ". Riprova, oppure scrivici su ", tag: "" },
+    en: { close: "Close", menu: "Menu", tel: "Phone: ", mail: "Email: ", copied: " · copied", openNow: "Open now, until 2 am", openAt: "We open at 6 pm",
+      noMenu: "Menu not available.", firma: "La Bonora signature", allTitle: "Allergens", locale: "en-GB",
+      eName: "Please enter your name.", ePhone: "We need a valid mobile number to confirm.", eMail: "That email doesn't look right.", ePeople: "How many people? (1 to 40)",
+      eBday: "Write it as day/month, for example 14/03.", ePriv: "We need your consent to manage the booking.",
+      mom: { aperitivo: "aperitivo", cena: "dinner", dopocena: "after dinner", tutto: "the whole evening" }, dove: { dentro: "inside", fuori: "outside on the patio", indifferente: "inside or outside" },
+      summary: function (n, p, w, t, m, d) { return n + ", " + p + " people, " + w + " at " + t + ": " + m + ", " + d + "."; },
+      okMail: "You'll get a confirmation email as soon as we accept. For anything else: WhatsApp +39 349 506 9530.",
+      okPhone: "We'll confirm with a message to the mobile number you gave us. For anything else: WhatsApp +39 349 506 9530.",
+      demo: "This is a demo: the request was not sent. On the live site it reaches the team on Telegram, and you receive a confirmation email.",
+      sending: "Sending…", fail: "We couldn't send your request", retry: ". Please try again, or message us on ", tag: "[EN] " },
+    zh: { close: "关闭", menu: "菜单", tel: "电话：", mail: "电子邮箱：", copied: " · 已复制", openNow: "正在营业，至凌晨 2 点", openAt: "18:00 开门",
+      noMenu: "菜单暂不可用。", firma: "La Bonora 招牌", allTitle: "过敏原", locale: "zh-CN",
+      eName: "请填写你的姓名。", ePhone: "请填写有效的手机号码，以便确认。", eMail: "电子邮箱格式似乎不正确。", ePeople: "请填写人数（1 至 40）。",
+      eBday: "请按 日/月 填写，例如 14/03。", ePriv: "需要你的同意才能处理订位。",
+      mom: { aperitivo: "开胃酒", cena: "晚餐", dopocena: "晚餐后", tutto: "整个晚上" }, dove: { dentro: "室内", fuori: "户外露台", indifferente: "室内或户外" },
+      summary: function (n, p, w, t, m, d) { return n + "，" + p + " 人，" + w + " " + t + "：" + m + "，" + d + "。"; },
+      okMail: "我们确认后，你会收到确认邮件。如有其他问题：WhatsApp +39 349 506 9530。",
+      okPhone: "我们会发短信到你填写的手机号码进行确认。如有其他问题：WhatsApp +39 349 506 9530。",
+      demo: "这是演示版：请求并未发送。正式网站上，请求会通过 Telegram 发送给店家，你也会收到确认邮件。",
+      sending: "发送中……", fail: "请求发送失败", retry: "。请重试，或通过以下方式联系我们：", tag: "[中文] " }
+  };
+  var L = LL[LANG] || LL.it;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
@@ -10,7 +45,7 @@
     btn.addEventListener("click", function () {
       var open = nav.classList.toggle("open");
       btn.setAttribute("aria-expanded", open ? "true" : "false");
-      btn.textContent = open ? "Chiudi" : "Menu";
+      btn.textContent = open ? L.close : L.menu;
     });
   }
 
@@ -29,9 +64,9 @@
       ev.preventDefault();
       var isTel = a.getAttribute("href").indexOf("tel:") === 0;
       var val = isTel ? "06 8837 6508" : a.getAttribute("href").slice(7);
-      var msg = (isTel ? "Telefono: " : "Email: ") + val;
+      var msg = (isTel ? L.tel : L.mail) + val;
       var show = function (extra) { toast.textContent = msg + extra; toast.hidden = false; clearTimeout(timer); timer = setTimeout(function () { toast.hidden = true; }, 3500); };
-      try { navigator.clipboard.writeText(val).then(function () { show(" · copiato"); }, function () { show(""); }); } catch (e) { show(""); }
+      try { navigator.clipboard.writeText(val).then(function () { show(L.copied); }, function () { show(""); }); } catch (e) { show(""); }
     });
   }
 
@@ -49,7 +84,7 @@
     var dot = document.createElement("span");
     dot.className = "dot-open" + (open ? " on" : "");
     dot.setAttribute("aria-hidden", "true");
-    el.textContent = open ? "Aperti ora, fino alle 02:00" : "Apriamo alle 18:00";
+    el.textContent = open ? L.openNow : L.openAt;
     el.prepend(dot);
   });
 
@@ -59,9 +94,9 @@
   function price(p) { return p == null ? "—" : "€ " + p; }
   function item(v) {
     var meta = [];
-    if (v.firma) meta.push('<span class="tag">Firma Bonora</span>');
+    if (v.firma) meta.push('<span class="tag">' + L.firma + '</span>');
     if (v.all === "verifica") meta.push("<span>allergeni in verifica</span>");
-    else if (v.all) meta.push('<span title="Allergeni">' + esc(v.all) + "</span>");
+    else if (v.all) meta.push('<span title="' + L.allTitle + '">' + esc(v.all) + "</span>");
     return '<div class="item"><div class="item-head"><span class="item-name">' + esc(v.nome) +
       '</span><span class="item-dots" aria-hidden="true"></span><span class="item-price">' + price(v.prezzo) + "</span></div>" +
       (v.desc ? '<p class="item-desc">' + esc(v.desc) + "</p>" : "") +
@@ -84,7 +119,7 @@
     return cols.map(function (c) { return '<div class="menu-col">' + c.join("") + "</div>"; }).join("");
   }
   function render(el) {
-    if (!M) { el.innerHTML = '<p class="note-line">Menu non disponibile.</p>'; return; }
+    if (!M) { el.innerHTML = '<p class="note-line">' + L.noMenu + '</p>'; return; }
     var key = el.getAttribute("data-menu"), n = +(el.getAttribute("data-cols") || 3), secs;
     if (key.indexOf("sala:") === 0) { var sala = key.slice(5); secs = M.sezioni.filter(function (s) { return s.sale.indexOf(sala) >= 0; }); }
     else secs = M.sezioni.filter(function (s) { return s.carta === key; });
@@ -163,37 +198,36 @@
       ev.preventDefault();
       var ok = true, v = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ""; };
       var checks = [
-        ["b-name", v("b-name").length >= 2, "Scrivi il tuo nome."],
-        ["b-phone", /^[+\d][\d\s.-]{7,}$/.test(v("b-phone")), "Serve un cellulare valido per confermarti."],
-        ["b-email", !v("b-email") || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("b-email")), "L'email non sembra corretta."],
-        ["b-people", +v("b-people") >= 1 && +v("b-people") <= 40, "Indica quante persone (da 1 a 40)."],
-        ["b-bday", !v("b-bday") || /^(0?[1-9]|[12]\d|3[01])[\/.-](0?[1-9]|1[0-2])$/.test(v("b-bday")), "Scrivilo come giorno/mese, per esempio 14/03."],
-        ["b-privacy", $("#b-privacy").checked, "Serve il consenso per gestire la prenotazione."]
+        ["b-name", v("b-name").length >= 2, L.eName],
+        ["b-phone", /^[+\d][\d\s.-]{7,}$/.test(v("b-phone")), L.ePhone],
+        ["b-email", !v("b-email") || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("b-email")), L.eMail],
+        ["b-people", +v("b-people") >= 1 && +v("b-people") <= 40, L.ePeople],
+        ["b-bday", !v("b-bday") || /^(0?[1-9]|[12]\d|3[01])[\/.-](0?[1-9]|1[0-2])$/.test(v("b-bday")), L.eBday],
+        ["b-privacy", $("#b-privacy").checked, L.ePriv]
       ];
       checks.forEach(function (c) { setErr(c[0], c[1] ? "" : c[2]); if (!c[1]) ok = false; });
       if (!ok) { var first = checks.filter(function (c) { return !c[1]; })[0]; var f = document.getElementById(first[0]); if (f) f.focus(); return; }
       var mom = (form.querySelector("input[name=momento]:checked") || {}).value || "tutto";
       var dove = (form.querySelector("input[name=dove]:checked") || {}).value || "indifferente";
-      var nm = { aperitivo: "aperitivo", cena: "cena", dopocena: "dopocena", tutto: "la serata intera" };
-      var nd = { dentro: "dentro", fuori: "fuori nel patio", indifferente: "dentro o fuori" };
+      var nm = L.mom, nd = L.dove;
       var d = day && day.value ? new Date(day.value + "T12:00:00") : null;
-      var when = d ? d.toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" }) : "";
-      var summary = v("b-name") + ", " + v("b-people") + " persone, " + when + " alle " + (time ? time.value : "") + ": " + nm[mom] + ", " + nd[dove] + ".";
+      var when = d ? d.toLocaleDateString(L.locale, { weekday: "long", day: "numeric", month: "long" }) : "";
+      var summary = L.summary(v("b-name"), v("b-people"), when, time ? time.value : "", nm[mom], nd[dove]);
       var hasMail = !!v("b-email");
       var finish = function (live) {
         $("#done-text").textContent = summary;
         $("#done-note").textContent = live
-          ? (hasMail ? "Ti arriva l'email di conferma appena il locale accetta. Per qualsiasi cosa: WhatsApp 349 506 9530." : "Ti confermiamo con un messaggio al cellulare che hai indicato. Per qualsiasi cosa: WhatsApp 349 506 9530.")
-          : "Questa è una demo: la richiesta non è stata inviata. Nel sito definitivo arriva al locale su Telegram con i tasti Accetta e Rifiuta, e a te parte l'email di conferma.";
+          ? (hasMail ? L.okMail : L.okPhone)
+          : L.demo;
         form.hidden = true; $("#done").hidden = false; $("#done").focus();
       };
       var API = window.BONORA_API;
       if (!API) { finish(false); return; }
       var send = form.querySelector("button[type=submit]"), label = send.textContent, fail = $("#send-err");
-      send.disabled = true; send.textContent = "Invio in corso…"; if (fail) fail.hidden = true;
+      send.disabled = true; send.textContent = L.sending; if (fail) fail.hidden = true;
       var payload = {
         action: "book", nome: v("b-name"), telefono: v("b-phone"), email: v("b-email"), persone: +v("b-people"),
-        data: day ? day.value : "", ora: time ? time.value : "", momento: mom, dove: dove, note: v("b-notes"),
+        data: day ? day.value : "", ora: time ? time.value : "", momento: mom, dove: dove, note: (L.tag + v("b-notes")).trim(),
         compleanno: v("b-bday"), privacy: $("#b-privacy").checked, mkt: !!($("#b-mkt") && $("#b-mkt").checked), hp: v("b-hp")
       };
       fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) })
@@ -203,7 +237,7 @@
           else throw new Error((res && res.error) || "errore");
         })
         .catch(function (err) {
-          if (fail) { fail.innerHTML = "Non siamo riusciti a inviare la richiesta" + (err && err.message && err.message !== "errore" && err.message.indexOf("fetch") < 0 ? " (" + err.message + ")" : "") + ". Riprova, oppure scrivici su <a href=\"https://wa.me/393495069530\">WhatsApp</a>."; fail.hidden = false; }
+          if (fail) { fail.innerHTML = L.fail + (err && err.message && err.message !== "errore" && err.message.indexOf("fetch") < 0 ? " (" + err.message + ")" : "") + L.retry + "<a href=\"https://wa.me/393495069530\">WhatsApp</a>."; fail.hidden = false; }
         })
         .then(function () { send.disabled = false; send.textContent = label; });
     });

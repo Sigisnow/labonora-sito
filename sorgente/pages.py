@@ -25,6 +25,7 @@ def header(cur):
     other = "".join(f'<a href="{h}"{" aria-current=" + chr(34) + "page" + chr(34) if h == cur else ""}>{t}</a>' for h, t in OTHER)
     return f'''<header class="top"><div class="wrap">
 <a class="logo" href="index.html">La Bonora<small>Laboratorio di Cibi e Alcolici</small></a>
+<div class="langs" role="group" aria-label="Lingua"><a href="@@L:it@@" hreflang="it" lang="it" @@C:it@@>IT</a><a href="@@L:en@@" hreflang="en" lang="en" @@C:en@@>EN</a><a href="@@L:zh@@" hreflang="zh-Hans" lang="zh-Hans" @@C:zh@@>中文</a></div>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
 <nav class="nav" id="nav" aria-label="Principale"><span class="ask">Che ti va stasera?</span><div class="want">{want}</div>{other}<a class="cta" href="prenota.html"{" aria-current=" + chr(34) + "page" + chr(34) if cur == "prenota.html" else ""}>Prenota</a></nav>
 </div></header>'''
