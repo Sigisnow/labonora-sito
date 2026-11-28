@@ -1,18 +1,22 @@
 /* La Bonora — impaginazione da rivista: beige carta, verde bottiglia, vinaccia. Titoli Anton, testo Instrument Serif + Inter. */
 :root{
-  --paper:#EEE8DD; --paper-2:#E3DACA; --ink:#1E3A2B; --ink-2:#2C4A3A; --wine:#7A1F3D; --wine-2:#5E1630;
-  --muted:#5C564D; --on-dark:#EEE8DD; --on-dark-muted:#C9C0B0;
-  --f-display:"Anton","Impact","Arial Narrow",sans-serif;
-  --f-serif:"Instrument Serif","Georgia","Times New Roman",serif;
+  --paper:#F2E4C9; --paper-2:#E8D4AE; --ink:#1D4540; --ink-2:#163632; --wine:#7B1E2B; --wine-2:#5F1520;
+  --mustard:#E9A92B; --orange:#D5582A; --teal:#1D4540;
+  --muted:#5E5244; --on-dark:#F6EBD5; --on-dark-muted:#D6C6A8;
+  --f-display:"Playfair Display","Georgia","Times New Roman",serif;
+  --f-serif:"Lora","Georgia","Times New Roman",serif;
   --f-sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   --rule:2px solid var(--ink); --hair:1px solid var(--ink);
   --max:1200px;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+  --wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='52' viewBox='0 0 400 52'%3E%3Cg fill='none' stroke-width='10'%3E%3Cpath d='M0 9 C100 -11 300 29 400 9' stroke='%237B1E2B'/%3E%3Cpath d='M0 19 C100 -1 300 39 400 19' stroke='%23E9A92B'/%3E%3Cpath d='M0 29 C100 9 300 49 400 29' stroke='%23D5582A'/%3E%3Cpath d='M0 39 C100 19 300 59 400 39' stroke='%231D4540'/%3E%3C/g%3E%3C/svg%3E");
+  --torn:polygon(0 3%,4% 0,9% 2.5%,15% .5%,21% 3%,27% 1%,33% 2.8%,40% .3%,46% 2.2%,53% .6%,59% 3%,66% 1.2%,72% 2.6%,79% .4%,85% 2.4%,91% .8%,96% 2.9%,100% 1%,100% 97%,95% 99.5%,89% 97.4%,83% 99.6%,77% 97.2%,70% 99.2%,64% 97.6%,57% 99.7%,51% 97.3%,44% 99.4%,38% 97.1%,31% 99.3%,25% 97.5%,18% 99.8%,12% 97.2%,6% 99.4%,0 97.6%);
   color-scheme:light;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--f-sans);-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--paper) var(--grain);color:var(--ink);font:16px/1.55 var(--f-sans);-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--paper)}
 a{color:inherit}
 a:hover{color:var(--wine)}
@@ -329,22 +333,22 @@ button[disabled]{opacity:.6;cursor:progress}
 .staff{--st-ok:#2E7D4F;--st-ok-bg:#DCEFE2;--st-pe:#B98900;--st-pe-bg:#FBF1CF;--st-no:#B3261E;--st-no-bg:#F6D9D6;min-height:100vh;padding-bottom:48px}
 .st-top{background:var(--ink);color:var(--paper)}
 .st-bar{display:flex;align-items:center;gap:16px;padding-block:14px}
-.st-bar .brand{font-family:Anton,Impact,sans-serif;font-size:24px;letter-spacing:.02em;text-transform:uppercase}
+.st-bar .brand{font-family:var(--f-display);font-size:24px;letter-spacing:.02em;text-transform:uppercase}
 .st-bar .sub{font-family:"Instrument Serif",serif;font-style:italic;font-size:20px;opacity:.85}
 .st-bar button{margin-left:auto;background:none;border:1px solid currentColor;color:inherit;font:600 13px/1 Inter,sans-serif;padding:8px 12px;border-radius:999px;cursor:pointer}
 .st-login{max-width:420px;padding-block:64px}
-.st-login h1{font-family:Anton,Impact,sans-serif;font-size:56px;line-height:1;text-transform:uppercase;color:var(--ink)}
+.st-login h1{font-family:var(--f-display);font-size:56px;line-height:1;text-transform:uppercase;color:var(--ink)}
 .st-login p{margin:12px 0 24px;color:var(--muted)}
 .st-login input[type=password]{width:100%;font:600 24px/1 Inter,sans-serif;letter-spacing:.2em;padding:14px 16px;border:2px solid var(--ink);background:#fff;border-radius:0}
 .st-login label.rem{display:flex;gap:8px;align-items:center;margin:14px 0 20px;font-size:15px}
 .st-login .err{color:var(--wine);margin-top:12px}
 .st-nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-top:28px}
-.st-nav h1{font-family:Anton,Impact,sans-serif;font-size:clamp(34px,6vw,56px);line-height:1;text-transform:uppercase;color:var(--ink);flex:1 1 100%;margin-bottom:6px}
+.st-nav h1{font-family:var(--f-display);font-size:clamp(34px,6vw,56px);line-height:1;text-transform:uppercase;color:var(--ink);flex:1 1 100%;margin-bottom:6px}
 .st-nav button,.st-nav input{font:600 14px/1 Inter,sans-serif;padding:10px 14px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;border-radius:0;min-height:42px}
 .st-nav input{background:#fff}
 .st-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}
 .st-sum div{padding:14px 16px;border-left:6px solid;display:grid;gap:2px}
-.st-sum b{font-family:Anton,Impact,sans-serif;font-size:40px;line-height:1;font-weight:400}
+.st-sum b{font-family:var(--f-display);font-size:40px;line-height:1;font-weight:400}
 .st-sum span{font-weight:600;font-size:14px}
 .st-sum small{font-size:13px;color:var(--muted)}
 .st-sum .ok{border-color:var(--st-ok);background:var(--st-ok-bg)}
@@ -361,7 +365,7 @@ button[disabled]{opacity:.6;cursor:progress}
 .st-card.pending{border-color:var(--st-pe);background:var(--st-pe-bg)}
 .st-card.no{border-color:var(--st-no);background:var(--st-no-bg)}
 .st-card.no .st-body h3{text-decoration:line-through;text-decoration-thickness:2px;opacity:.75}
-.st-time{font-family:Anton,Impact,sans-serif;font-size:32px;line-height:1;padding:16px 0 16px 14px;color:var(--ink)}
+.st-time{font-family:var(--f-display);font-size:32px;line-height:1;padding:16px 0 16px 14px;color:var(--ink)}
 .st-time small{display:block;font:600 14px/1.2 Inter,sans-serif;margin-top:6px}
 .st-body{padding:14px 16px 14px 4px;min-width:0}
 .st-head{display:flex;gap:10px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
@@ -389,7 +393,49 @@ button[disabled]{opacity:.6;cursor:progress}
 #st-list{display:grid;gap:10px}
 .st-dayblock{margin-top:22px}
 .st-dayblock h2{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:6px;margin:0 0 10px}
-.st-dayblock h2 button{font-family:Anton,Impact,sans-serif;font-size:28px;text-transform:uppercase;background:none;border:0;padding:0;color:var(--ink);cursor:pointer;text-align:left}
+.st-dayblock h2 button{font-family:var(--f-display);font-size:28px;text-transform:uppercase;background:none;border:0;padding:0;color:var(--ink);cursor:pointer;text-align:left}
 .st-dayblock h2 span{font:600 14px/1.3 Inter,sans-serif}
 .c-ok{color:var(--st-ok)}.c-pe{color:var(--st-pe)}
 @media (max-width:760px){.st-views{grid-template-columns:1fr 1fr}.st-views button:last-child{grid-column:1/-1}.st-nav{flex-direction:column;align-items:stretch}.st-step input{flex:1}}
+
+
+/* ================= Stile 2026: un accento del menu di carta (retrò, carta, onde anni '70) ================= */
+.d{font-family:var(--f-display);font-style:italic;font-weight:800;text-transform:none;line-height:.98;letter-spacing:-.012em}
+.logo{font-family:var(--f-display);font-style:normal;font-weight:900;font-size:28px;letter-spacing:-.01em}
+.top{background:var(--paper) var(--grain);border-bottom:none;box-shadow:0 2px 0 var(--ink),0 6px 0 var(--paper),0 7px 0 var(--ink)}
+.kick.wine{color:var(--wine)}
+/* titoli di sezione: sottolineatura a pennellata vinaccia */
+.sec-head h2.d{position:relative;padding-bottom:10px}
+.sec-head h2.d::after{content:"";position:absolute;left:2px;bottom:0;width:min(220px,60%);height:7px;background:var(--wine);transform:skewX(-18deg) rotate(-1.2deg);border-radius:2px}
+/* onde anni '70 */
+.wave{height:52px;background:var(--wave) repeat-x 0 50%/400px 52px;margin:0;border:0}
+.wave.flip{transform:scaleY(-1)}
+/* raggi di sole dietro la testata */
+.rays{position:absolute;right:-40px;top:-30px;width:min(520px,70vw);aspect-ratio:1;pointer-events:none;z-index:-1;opacity:.5;
+  background:repeating-conic-gradient(from 190deg at 100% 0,var(--mustard) 0 4deg,transparent 4deg 11deg);
+  -webkit-mask:radial-gradient(circle at 100% 0,#000 0 45%,transparent 72%);mask:radial-gradient(circle at 100% 0,#000 0 45%,transparent 72%)}
+/* foto e fascette con bordo strappato */
+.torn{clip-path:var(--torn)}
+.ribbon{display:inline-block;background:var(--teal);color:var(--on-dark);padding:.12em .55em .2em;clip-path:var(--torn);transform:rotate(-1.2deg)}
+.ribbon.wine{background:var(--wine)}
+/* testata della home, come la copertina */
+.mast{position:relative;isolation:isolate;padding-top:18px;overflow:clip}
+.mast-line{display:flex;justify-content:space-between;gap:12px;font:600 11px/1 var(--f-sans);letter-spacing:.22em;text-transform:uppercase;border-bottom:var(--rule);padding-bottom:10px}
+.mast-line span:last-child{font-family:var(--f-display);font-style:italic;letter-spacing:0;text-transform:none;font-size:15px;font-weight:700}
+.mast h1{font-family:var(--f-display);font-style:normal;font-weight:900;text-transform:uppercase;font-size:clamp(64px,13.5vw,178px);line-height:.86;letter-spacing:-.025em;margin:18px 0 0}
+.mast .motto-tag{font-family:var(--f-display);font-style:italic;font-weight:700;font-size:clamp(24px,3.2vw,40px);color:var(--wine);margin-top:6px}
+.mast .entrance-text{border-bottom:none;padding-top:10px}
+/* menu: titoli di sezione a fascetta, alternati */
+.menu-sec h3{display:inline-block;font-family:var(--f-display);font-style:italic;font-weight:800;font-size:30px;line-height:1.05;background:var(--teal);color:var(--on-dark);padding:.1em .5em .18em;clip-path:var(--torn);transform:rotate(-1deg);margin:6px 0 14px;text-transform:none;letter-spacing:0}
+.menu-col .menu-sec:nth-child(even) h3{background:var(--wine)}
+.item-name{font-family:var(--f-serif);font-weight:700}
+.item-price{font-family:var(--f-serif);font-weight:700}
+.item-desc{font-family:var(--f-serif)}
+/* piè di pagina con le onde sopra */
+.foot{position:relative;margin-top:52px}
+.foot::before{content:"";position:absolute;left:0;right:0;top:-52px;height:52px;background:var(--wave) repeat-x 0 50%/400px 52px}
+
+.mast .hero-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mast .hero-row .photo,.mast .hero-row .photo:first-child{aspect-ratio:4/5}
+@media (max-width:760px){.mast .hero-row{grid-template-columns:1fr 1fr}.mast .hero-row .photo:first-child{grid-column:1/-1;aspect-ratio:4/5}}
+@media (max-width:560px){.mast-line span:last-child{display:none}}

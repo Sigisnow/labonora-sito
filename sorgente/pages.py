@@ -4,13 +4,13 @@ import json
 SOULS = [  # ordine della serata
     dict(key="conviviale", file="conviviale.html", name="La Conviviale", moment="L'aperitivo", want="Un aperitivo", short="aperitivo",
          line="Stasera mi va qualcosa di sfizioso, e un bicchiere in compagnia.",
-         motto="Nella giungla dovrai stare finché un 5 o un 8 non compare.", photo="aperitivo", theme="wine"),
+         motto="Nella giungla dovrai stare finché un 5 o un 8 non compare.", photo="n-tagliere", theme="wine"),
     dict(key="salotto", file="salotto.html", name="Il Salotto", moment="La cena", want="Una cena", short="cena",
          line="Stasera mi va di sedermi a tavola e mangiare bene.",
-         motto="In amore e in cucina, ciò che è fatto troppo in fretta è fatto male.", photo="burger-q", theme="paper"),
+         motto="In amore e in cucina, ciò che è fatto troppo in fretta è fatto male.", photo="n-pancetta", theme="paper"),
     dict(key="giungla", file="giungla.html", name="La Giungla", moment="Il dopocena", want="Un drink", short="dopocena",
          line="Stasera mi va un bel drink, e di fare tardi.",
-         motto="Il bere vince sempre sul male.", photo="negroni-fiamma", theme="ink"),
+         motto="Il bere vince sempre sul male.", photo="n-negroni", theme="ink"),
 ]
 OTHER = [("menu.html", "Menu"), ("locale.html", "Il locale"), ("eventi.html", "Eventi")]
 
@@ -55,16 +55,18 @@ souls_cards = "".join(f'''<a class="soul" href="{s["file"]}">{photo(s["photo"], 
 page("index.html", "La Bonora · Cocktail bar e cucina a Cinecittà",
      "La Bonora, Laboratorio di Cibi e Alcolici a Cinecittà, Tuscolana: aperitivo, cena e cocktail bar fino alle 02. Tre anime in un solo locale, a Largo Appio Claudio.",
      f'''
-<section class="entrance" aria-label="L'ingresso"><div class="wrap">
-
+<section class="entrance mast" aria-label="L'ingresso"><div class="wrap" style="position:relative">
+<span class="rays" aria-hidden="true"></span>
+<p class="mast-line"><span>Appio Claudio · Roma</span><span>Laboratorio di Cibi e Alcolici</span></p>
+<h1>La Bonora</h1>
 <div class="entrance-text">
-<h1 class="d">Entra<br>alla Bonora</h1>
+<p class="motto-tag">Si mangia. Si beve. Si sta.</p>
 <div class="side">
 <p class="lead">Alla Bonora mettiamo al centro il gusto e la qualità: materie prime selezionate, distillati di prima scelta e passione in ogni dettaglio.</p>
 <div class="btns"><a class="btn fill" href="prenota.html">Prenota un tavolo</a><a class="btn" href="#anime">Che ti va stasera?</a></div>
 </div>
 </div>
-<div class="hero-row">{photo("fiamma", "Un cocktail flambato al bancone", sizes="(max-width:760px) 100vw, 40vw")}{photo("aperitivo", "Il tagliere dell'aperitivo con fritti e tacos", sizes="(max-width:760px) 50vw, 30vw")}{photo("tartare-firma", "Tartare di manzo con funghi e Grana", sizes="(max-width:760px) 50vw, 30vw")}</div>
+<div class="hero-row">{photo("n-burger", "Il burger con le patate, servito in padella", sizes="(max-width:760px) 100vw, 40vw")}{photo("n-rosa", "Un cocktail rosa nella coppa, al bancone", sizes="(max-width:760px) 50vw, 30vw")}{photo("n-bollito", "Le sfere romane di bollito su salsa di pomodoro", sizes="(max-width:760px) 50vw, 30vw")}</div>
 <div class="facts">
 <div><p class="kick">Stasera</p><p class="v" data-open-now>Ogni sera 18:00 – 02:00</p></div>
 <div><p class="kick">Dove</p><p class="v">Largo Appio Claudio 344/348</p></div>
@@ -72,6 +74,7 @@ page("index.html", "La Bonora · Cocktail bar e cucina a Cinecittà",
 <div><p class="kick">WhatsApp</p><p class="v"><a href="{WA}" style="text-decoration:none">{WA_TXT}</a></p></div>
 </div>
 </div></section>
+<div class="wave" aria-hidden="true" style="margin-top:40px"></div>
 
 <section class="sec" id="anime" aria-labelledby="anime-h"><div class="wrap">
 <div class="sec-head"><h2 class="d" id="anime-h">Che ti va stasera?</h2><p class="lead">Le tre anime della Bonora, una dopo l'altra, dalle 18 alle 02. Scegli tu da dove cominciare.</p></div>
@@ -95,14 +98,14 @@ page("index.html", "La Bonora · Cocktail bar e cucina a Cinecittà",
 
 <section class="sec" aria-label="Dal nostro Instagram"><div class="wrap">
 <div class="sec-head"><h2 class="d" style="font-size:clamp(40px,5vw,60px)">@lab_bonora</h2><a class="btn" href="https://www.instagram.com/lab_bonora/">Seguici su Instagram</a></div>
-<div class="strip">{photo("cocktail-chili","Un cocktail con fili di peperoncino",sizes="25vw")}{photo("burger-grande","Un burger con patate",sizes="25vw")}{photo("scimmia","La scimmia lampada appesa alla corda",sizes="25vw")}{photo("basilico","Un cocktail al basilico",sizes="25vw")}</div>
+<div class="strip">{photo("n-verde-close","Un cocktail verde con marshmallow tostato",sizes="25vw")}{photo("n-ragu","Fettuccine al ragù di cinghiale",sizes="25vw")}{photo("n-mojito-close","Un Mojito con lime e menta",sizes="25vw")}{photo("n-ricotta","La scomposta di ricotta e visciole",sizes="25vw")}</div>
 </div></section>
 
 <section class="band ink" style="margin-top:72px" aria-labelledby="qr-h"><div class="wrap band-grid">
 <div><p class="kick">Al tavolo</p><h2 class="d" id="qr-h" style="margin:8px 0 12px">Il menu è anche qui</h2><p class="s" style="font-size:22px;line-height:1.3">Sul tavolo trovi la carta e un QR: inquadralo per la carta del dopocena, sempre aggiornata.</p></div>
 <div class="qr-row"><div class="qr" aria-hidden="true">QR</div><div class="links-col"><a href="menu.html#p-dopocena">Carta del dopocena →</a><a href="menu.html#p-cucina">Menu di cucina →</a><a href="https://www.instagram.com/lab_bonora/">Seguici su Instagram →</a></div></div>
 </div></section>
-''', extra='\n<meta property="og:image" content="' + SITE + '/img/fiamma.jpg">\n<script type="application/ld+json">' + json.dumps(SCHEMA, ensure_ascii=False) + "</script>")
+''', extra='\n<meta property="og:image" content="' + SITE + '/img/n-burger.jpg">\n<script type="application/ld+json">' + json.dumps(SCHEMA, ensure_ascii=False) + "</script>")
 
 # ---------------- LE TRE ANIME ----------------
 def others_for(key):
@@ -139,42 +142,42 @@ def soul_page(key, title, desc, intro, gallery, features, menu_title, menu_lead,
 soul_page("conviviale", "Aperitivo e apericena a Cinecittà · La Conviviale · La Bonora",
     "L'aperitivo de La Bonora a Cinecittà, Tuscolana: fritti, taglieri e pinse da condividere, un drink e la compagnia giusta. Ogni sera dalle 18.",
     "La Conviviale è l'anima dello stare insieme: quadri alle pareti, musica, tavoli da condividere e qualcosa da mangiare con le mani.",
-    [("sala-viola", "La sala viola, con amici ai tavoli", "center 55%"), ("aperitivo", "Il tagliere dell'aperitivo"), ("stick", "Stick di pollo croccanti con salsa")],
-    [("Da prendere con le mani", "Fritti", "Supplì, montanarine, sfere di bollito e di Camembert."),
+    [("sala-viola", "La sala viola, con amici ai tavoli", "center 55%"), ("n-tagliere-close", "Il tagliere dei fritti con prosciutto e bruschetta"), ("n-birra-snack", "Una birra alla spina con patatine e arachidi")],
+    [("Da prendere con le mani", "Fritti e chips", "Supplì, montanarine, sfere di bollito, chips cacio e pepe."),
      ("Un impasto, molte idee", "Pinse", "Dalla Margherita alla mortadella, burrata e pistacchio."),
      ("Da condividere", "Taglieri", "Salumi e formaggi scelti, per due o per tutto il tavolo.")],
     "Da condividere", "Fritti, antipasti e pinse, da accompagnare con un drink.",
-    extra_section='<div class="strip" style="margin-top:16px">' + photo("drink-popcorn", "Drink con pop corn e formaggi", sizes="25vw") + photo("pinsa", "Una pinsa appena sfornata", sizes="25vw") + photo("conviviale-sala", "Il neon e la parete verde", sizes="25vw") + photo("stick-salsa", "Uno stick intinto nella salsa", sizes="25vw") + "</div>")
+    extra_section='<div class="strip" style="margin-top:16px">' + photo("n-bollito-close", "Una sfera romana di bollito", sizes="25vw") + photo("pinsa", "Una pinsa appena sfornata", sizes="25vw") + photo("n-negroni-close", "Un Negroni con la scorza d'arancia", sizes="25vw") + photo("aperitivo", "Il tagliere dell'aperitivo", sizes="25vw") + "</div>")
 
 soul_page("salotto", "Cena a Cinecittà, cucina romana e burger · Il Salotto · La Bonora",
-    "La cena de La Bonora a Cinecittà: primi della tradizione romana, Matriciana in cornucopia, tartare, burger fatti in casa e dolci. Prenota il tuo tavolo.",
+    "La cena de La Bonora a Cinecittà: primi della tradizione romana, Amatriciana in cornucopia, tartare, burger fatti in casa e dolci. Prenota il tuo tavolo.",
     "Il Salotto è l'anima della casa: la cucina di famiglia, la tradizione romana e i nostri burger, da gustare con calma, seduti a tavola.",
-    [("burger-grande", "Un burger con patate", "center 55%"), ("tartare-firma", "Tartare di manzo con funghi e Grana"), ("gnocchi", "Gnocchi al pesto con pomodorini")],
-    [("Tradizione", "Primi romani", "Matriciana in cornucopia, fettuccine al ragù di cinghiale."),
+    [("n-pancetta", "Pancetta di maiale laccata su purea di patate", "center 60%"), ("n-ragu", "Fettuccine al ragù di cinghiale"), ("n-ricotta-close", "La scomposta di ricotta e visciole")],
+    [("Tradizione", "Primi romani", "Amatriciana in cornucopia, fettuccine al ragù di cinghiale."),
      ("Fatti in casa", "Burger", "Otto burger con patatine fritte, anche vegetariani."),
      ("Per finire", "Dolci", "Tiramisù, Tarte Tatin, crema Maria Luisa.")],
     "La cena", "Tradizione romana e nuove idee. Tutti i burger con patatine fritte.",
-    extra_section='<div class="strip" style="margin-top:16px">' + photo("cornucopia", "La Matriciana in cornucopia", sizes="25vw") + photo("tagliata", "Una tagliata", sizes="25vw") + photo("cheesecake", "Cheesecake", sizes="25vw") + photo("tortino", "Tortino al cioccolato", sizes="25vw") + "</div>")
+    extra_section='<div class="strip" style="margin-top:16px">' + photo("n-burger-close", "Il burger da vicino", sizes="25vw") + photo("cornucopia", "L'Amatriciana in cornucopia", sizes="25vw") + photo("tartare-firma", "Tartare di manzo", sizes="25vw") + photo("tortino", "Tortino al cioccolato", sizes="25vw") + "</div>")
 
 soul_page("giungla", "Cocktail bar a Cinecittà aperto fino alle 02 · La Giungla · La Bonora",
     "Il dopocena de La Bonora a Cinecittà: cocktail della casa con infusi fatti da noi, drink affumicati e oltre 600 distillati. Aperti fino alle 02.",
     "La Giungla è l'anima del bancone: piante, luci basse, il divano Chesterfield e una bottigliera di oltre 600 distillati.",
-    [("giungla-sala", "La sala verde con le piante e i tavoli", "center 50%"), ("negroni-fiamma", "Un Negroni con la scorza flambata"), ("basilico-orologio", "Un cocktail al basilico accanto alla sveglia")],
-    [("Fatti da noi", "Liquori e infusi", "Liquore al cetriolo, vodka alle scorze di limone, tequila al basilico, gin al pepe rosa."),
+    [("giungla-sala", "La sala verde con le piante e i tavoli", "center 50%"), ("n-verde", "Un cocktail verde con marshmallow tostato"), ("n-rosa-close", "Un cocktail rosa con fili di peperoncino")],
+    [("Della casa", "Otto cocktail nostri", "Dal Valium al Dark Side, con infusi fatti da noi come il gin al pepe rosa."),
      ("Sotto la campana", "Affumicatura", "Su qualunque cocktail, con la spezia che preferisci."),
      ("Food pairing", "Cocktail e piatto", "Scegli il piatto: il bartender ti prepara il drink che lo esalta.")],
-    "Carta del dopocena", "I veri intenditori non bevono drink: degustano segreti.",
-    extra_section='<div class="strip" style="margin-top:16px">' + photo("fiamma", "Un cocktail flambato", sizes="25vw") + photo("tiki", "Un tiki drink blu", sizes="25vw") + photo("sour", "Due sour al bancone", sizes="25vw") + photo("bourbon", "Una bottiglia di bourbon", sizes="25vw") + "</div>")
+    "I Cocktail", "Della casa, classici e senza tempo, e anche zero alcol.",
+    extra_section='<div class="strip" style="margin-top:16px">' + photo("n-negroni", "Un Negroni al bancone", sizes="25vw") + photo("n-mojito", "Un Mojito con lime e menta", sizes="25vw") + photo("fiamma", "Un cocktail flambato", sizes="25vw") + photo("n-birra", "Una birra alla spina", sizes="25vw") + "</div>")
 
 # ---------------- MENU ----------------
 page("menu.html", "Menu · La Bonora", "Il menu de La Bonora a Cinecittà: fritti, pinse, primi romani, burger, dolci e la carta del dopocena con i cocktail della casa.", '''
-<div class="wrap">''' + big_title("Il menu", 'Cucina e dopocena. Aggiornato: <span data-menu-date>novembre 2026</span>.') + '''
+<div class="wrap">''' + big_title("Il menu", 'Cucina, cocktail e vini. Aggiornato: <span data-menu-date>novembre 2026</span>.') + '''
 <div style="padding-top:28px"><div class="tabs" role="tablist" aria-label="Carte">
 <button type="button" role="tab" id="t-cucina" aria-controls="p-cucina" aria-selected="true">Cucina</button>
-<button type="button" role="tab" id="t-dopocena" aria-controls="p-dopocena" aria-selected="false">Dopocena</button>
+<button type="button" role="tab" id="t-dopocena" aria-controls="p-dopocena" aria-selected="false">Drink e vini</button>
 </div></div>
 <section id="p-cucina" role="tabpanel" aria-labelledby="t-cucina"><div data-menu="cucina" data-cols="3"></div></section>
-<section id="p-dopocena" role="tabpanel" aria-labelledby="t-dopocena" hidden><div data-menu="dopocena" data-cols="3"></div><p class="note-line">Prezzi dei drink dalla nuova drink list, da completare</p></section>
+<section id="p-dopocena" role="tabpanel" aria-labelledby="t-dopocena" hidden><div data-menu="dopocena" data-cols="3"></div></section>
 <section class="sec" id="allergeni" aria-labelledby="all-h">
 <div class="sec-head"><h2 class="d" id="all-h" style="font-size:clamp(40px,5vw,60px)">Allergeni</h2><p class="lead">Accanto a ogni piatto trovi i numeri. Per intolleranze, chiedi al personale.</p></div>
 <div class="allergens" data-allergens></div>
