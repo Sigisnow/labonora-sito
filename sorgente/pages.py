@@ -101,9 +101,9 @@ page("index.html", "La Bonora · Cocktail bar e cucina a Cinecittà",
 <div class="strip">{photo("n-verde-close","Un cocktail verde con marshmallow tostato",sizes="25vw")}{photo("n-ragu","Fettuccine al ragù di cinghiale",sizes="25vw")}{photo("n-mojito-close","Un Mojito con lime e menta",sizes="25vw")}{photo("n-ricotta","La scomposta di ricotta e visciole",sizes="25vw")}</div>
 </div></section>
 
-<section class="band ink" style="margin-top:72px" aria-labelledby="qr-h"><div class="wrap band-grid">
-<div><p class="kick">Al tavolo</p><h2 class="d" id="qr-h" style="margin:8px 0 12px">Il menu è anche qui</h2><p class="s" style="font-size:22px;line-height:1.3">Sul tavolo trovi la carta e un QR: inquadralo per la carta del dopocena, sempre aggiornata.</p></div>
-<div class="qr-row"><div class="qr" aria-hidden="true">QR</div><div class="links-col"><a href="menu.html#p-dopocena">Carta del dopocena →</a><a href="menu.html#p-cucina">Menu di cucina →</a><a href="https://www.instagram.com/lab_bonora/">Seguici su Instagram →</a></div></div>
+<section class="band ink" style="margin-top:72px" aria-labelledby="menu-h"><div class="wrap band-grid">
+<div><p class="kick">La carta</p><h2 class="d" id="menu-h" style="margin:8px 0 12px">Cosa si mangia, cosa si beve</h2><p class="s" style="font-size:22px;line-height:1.3">Fritti, pinse, burger e primi romani. Otto cocktail della casa, i classici e i vini al calice.</p></div>
+<div class="links-col"><a href="menu.html#p-cucina">Menu di cucina →</a><a href="menu.html#p-dopocena">Cocktail e vini →</a></div>
 </div></section>
 ''', extra='\n<meta property="og:image" content="' + SITE + '/img/n-burger.jpg">\n<script type="application/ld+json">' + json.dumps(SCHEMA, ensure_ascii=False) + "</script>")
 
