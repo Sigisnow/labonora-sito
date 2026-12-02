@@ -510,3 +510,5 @@ html[lang^=zh] body{line-height:1.7}
 .item-dots.has-stamp{position:relative;min-width:56px}
 .item-dots .stamp{position:absolute;left:2px;top:-25px;width:44px;height:auto;transform:rotate(-10deg);mix-blend-mode:multiply;pointer-events:auto}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.item-dots.has-stamp{border-bottom-color:transparent}
+.item-dots.has-stamp::after{content:"";position:absolute;left:50px;right:0;bottom:-2px;border-bottom:2px dotted #8C857A}
