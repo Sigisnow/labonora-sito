@@ -130,7 +130,7 @@ def soul_page(key, title, desc, intro, gallery, features, menu_title, menu_lead,
 <section class="sec" aria-labelledby="carta-h">
 <div class="sec-head"><h2 class="d" id="carta-h">{menu_title}</h2><p class="lead">{menu_lead}</p></div>
 <div data-menu="sala:{key}" data-cols="3"><p class="note-line">Caricamento del menu…</p></div>
-<p class="note-line">Prezzi in euro · i numeri sono gli allergeni, elenco completo nella <a href="menu.html#allergeni">pagina Menu</a> · piatti vegani, vegetariani e senza glutine su richiesta</p>
+<p class="note-line">Prezzi in euro · servizio € 1 · i numeri sono gli allergeni, elenco completo nella <a href="menu.html#allergeni">pagina Menu</a> · piatti vegani, vegetariani e senza glutine su richiesta</p>
 </section>
 <section class="band wine" style="margin-top:64px" aria-label="Prenota"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))">
 <div><h2 class="d" style="font-size:clamp(36px,5vw,56px)">Ti va {s["want"].lower()}?</h2><p class="s" style="font-size:21px;margin-top:6px">Prenota il tavolo: dentro o fuori, nel patio.</p></div>
@@ -178,6 +178,7 @@ page("menu.html", "Menu · La Bonora", "Il menu de La Bonora a Cinecittà: fritt
 </div></div>
 <section id="p-cucina" role="tabpanel" aria-labelledby="t-cucina"><div data-menu="cucina" data-cols="3"></div></section>
 <section id="p-dopocena" role="tabpanel" aria-labelledby="t-dopocena" hidden><div data-menu="dopocena" data-cols="3"></div></section>
+<p class="menu-foot">Prezzi in euro · servizio € 1</p>
 <section class="sec" id="allergeni" aria-labelledby="all-h">
 <div class="sec-head"><h2 class="d" id="all-h" style="font-size:clamp(40px,5vw,60px)">Allergeni</h2><p class="lead">Accanto a ogni piatto trovi i riferimenti. Per qualsiasi dubbio, chiedi al personale.</p></div>
 <div class="allergens" data-allergens></div>

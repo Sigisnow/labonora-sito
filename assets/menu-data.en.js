@@ -25,7 +25,8 @@ window.BONORA_MENU = {
     "conviviale"
    ],
    "titolo": "Apericombo",
-   "sottotitolo": "Aperitivo deals · service charge € 1",
+   "sottotitolo": "Aperitivo deals",
+   "nota": "With a small beer, a glass of wine or a classic cocktail. With one of our house cocktails +€5.",
    "voci": [
     {
      "nome": "Double mini burger",

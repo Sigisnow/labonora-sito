@@ -49,7 +49,8 @@ T = {
 "La Giungla →": ("La Giungla →", "La Giungla →"),
 "La Conviviale →": ("La Conviviale →", "La Conviviale →"),
 "Caricamento del menu…": ("Loading the menu…", "菜单加载中……"),
-"Prezzi in euro · i numeri sono gli allergeni, elenco completo nella": ("Prices in euros · the numbers are allergens, full list on the", "价格单位为欧元 · 数字代表过敏原，完整列表见"),
+"Prezzi in euro · servizio € 1 · i numeri sono gli allergeni, elenco completo nella": ("Prices in euros · service charge € 1 · the numbers are allergens, full list on the", "价格单位为欧元 · 服务费 1 欧元 · 数字代表过敏原，完整列表见"),
+"Prezzi in euro · servizio € 1": ("Prices in euros · service charge € 1", "价格单位为欧元 · 服务费 1 欧元"),
 "pagina Menu": ("Menu page", "菜单页面"),
 "· piatti vegani, vegetariani e senza glutine su richiesta": ("· vegan, vegetarian and gluten-free dishes on request", "· 可应要求提供纯素、素食及无麸质菜品"),
 
@@ -317,7 +318,8 @@ SAME = {"html", "La Bonora", "La Conviviale", "Il Salotto", "La Giungla", "La", 
 # --- Menu: titoli, sottotitoli, descrizioni. I nomi dei piatti restano in italiano;
 #     per le voci senza descrizione si aggiunge una breve spiegazione (G = gloss). ---
 MENU = {
-"Apericombo": ("Apericombo", "开胃酒套餐"), "Le formule dell'aperitivo · servizio € 1": ("Aperitivo deals · service charge € 1", "开胃酒套餐 · 服务费 1 欧元"),
+"Apericombo": ("Apericombo", "开胃酒套餐"), "Le formule dell'aperitivo": ("Aperitivo deals", "开胃酒套餐"),
+"Con una birra piccola, un calice di vino o un cocktail classico. Con i nostri cocktail +5 €.": ("With a small beer, a glass of wine or a classic cocktail. With one of our house cocktails +€5.", "含一杯小杯啤酒、一杯葡萄酒或一杯经典鸡尾酒。换成本店特调鸡尾酒加 5 欧元。"),
 "Bruschette, formaggio e melanzana alla parmigiana.": ("Bruschetta, cheese and aubergine parmigiana.", "意式烤面包、奶酪和帕尔马焗茄子。"),
 "5 arrosticini e chips.": ("5 lamb skewers and chips.", "5 串羊肉串配薯片。"),
 "Toast, stick di pollo, bruschette, prosciutto, verdure pastellate, montanarine e involtino di verza.": ("Toast, chicken sticks, bruschetta, prosciutto, battered vegetables, montanarine and Savoy cabbage roll.", "吐司、鸡肉条、意式烤面包、火腿、炸蔬菜、Montanarine 炸面团和皱叶甘蓝卷。"),

@@ -5,7 +5,7 @@ window.BONORA_MENU = {
   aggiornato: "novembre 2026",
   allergeni: {1:"Cereali con glutine",2:"Crostacei",3:"Uova",4:"Pesce",5:"Arachidi",6:"Soia",7:"Latte e derivati",8:"Frutta a guscio",9:"Sedano",10:"Senape",11:"Semi di sesamo",12:"Anidride solforosa e solfiti",13:"Lupini",14:"Molluschi"},
   sezioni: [
-    {id:"apericombo", carta:"cucina", sale:["conviviale"], titolo:"Apericombo", sottotitolo:"Le formule dell'aperitivo · servizio € 1", voci:[
+    {id:"apericombo", carta:"cucina", sale:["conviviale"], titolo:"Apericombo", sottotitolo:"Le formule dell'aperitivo", nota:"Con una birra piccola, un calice di vino o un cocktail classico. Con i nostri cocktail +5 €.", voci:[
       {nome:"Double mini burger", desc:"", prezzo:10, all:"1·3·7·8·10·11"},
       {nome:"Veggy time", desc:"Bruschette, formaggio e melanzana alla parmigiana.", prezzo:12, all:"1·7·12"},
       {nome:"Abruzzese", desc:"5 arrosticini e chips.", prezzo:12, all:"1·8"},

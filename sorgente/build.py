@@ -104,7 +104,8 @@ def menu_files(dest):
         m["aggiornato"] = tr.MENU.get(m["aggiornato"], (m["aggiornato"],) * 2)[i]
         m["allergeni"] = {k: tr.ALLERGENI[int(k)][i] for k in m["allergeni"]}
         for s in m["sezioni"]:
-            for k in ("titolo", "sottotitolo"):
+            for k in ("titolo", "sottotitolo", "nota"):
+                if k not in s: continue
                 if s[k] in tr.MENU: s[k] = tr.MENU[s[k]][i]
                 else: missing.add(s[k])
             for v in s["voci"]:

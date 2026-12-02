@@ -104,7 +104,7 @@
   }
   function section(s, letter) {
     return '<section class="menu-sec" aria-labelledby="m-' + s.id + '"><p class="kick wine">' + esc(s.sottotitolo) +
-      '</p><h3 id="m-' + s.id + '">' + esc(s.titolo) + "</h3>" + s.voci.map(item).join("") + "</section>";
+      '</p><h3 id="m-' + s.id + '">' + esc(s.titolo) + "</h3>" + (s.nota ? '<p class="menu-nota">' + esc(s.nota) + "</p>" : "") + s.voci.map(item).join("") + "</section>";
   }
   /* divide le sezioni in colonne consecutive, bilanciando il numero di voci e mantenendo l'ordine */
   function columns(secs, n) {
