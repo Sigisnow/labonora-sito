@@ -5,7 +5,7 @@
   var LANG = (document.documentElement.lang || "it").slice(0, 2);
   var LL = {
     it: { close: "Chiudi", menu: "Menu", tel: "Telefono: ", mail: "Email: ", copied: " · copiato", openNow: "Aperti ora, fino alle 02:00", openAt: "Apriamo alle 18:00",
-      noMenu: "Menu non disponibile.", firma: "Firma Bonora", allTitle: "Allergeni", locale: "it-IT",
+      noMenu: "Menu non disponibile.", firma: "LAB consiglia", allTitle: "Allergeni", locale: "it-IT",
       eName: "Scrivi il tuo nome.", ePhone: "Serve un cellulare valido per confermarti.", eMail: "L'email non sembra corretta.", ePeople: "Indica quante persone (da 1 a 40).",
       eBday: "Scrivilo come giorno/mese, per esempio 14/03.", ePriv: "Serve il consenso per gestire la prenotazione.",
       mom: { aperitivo: "aperitivo", cena: "cena", dopocena: "dopocena", tutto: "la serata intera" }, dove: { dentro: "dentro", fuori: "fuori nel patio", indifferente: "dentro o fuori" },
@@ -15,7 +15,7 @@
       demo: "Questa è una demo: la richiesta non è stata inviata. Nel sito definitivo arriva al locale su Telegram con i tasti Accetta e Rifiuta, e a te parte l'email di conferma.",
       sending: "Invio in corso…", fail: "Non siamo riusciti a inviare la richiesta", retry: ". Riprova, oppure scrivici su ", tag: "" },
     en: { close: "Close", menu: "Menu", tel: "Phone: ", mail: "Email: ", copied: " · copied", openNow: "Open now, until 2 am", openAt: "We open at 6 pm",
-      noMenu: "Menu not available.", firma: "La Bonora signature", allTitle: "Allergens", locale: "en-GB",
+      noMenu: "Menu not available.", firma: "LAB recommends", allTitle: "Allergens", locale: "en-GB",
       eName: "Please enter your name.", ePhone: "We need a valid mobile number to confirm.", eMail: "That email doesn't look right.", ePeople: "How many people? (1 to 40)",
       eBday: "Write it as day/month, for example 14/03.", ePriv: "We need your consent to manage the booking.",
       mom: { aperitivo: "aperitivo", cena: "dinner", dopocena: "after dinner", tutto: "the whole evening" }, dove: { dentro: "inside", fuori: "outside on the patio", indifferente: "inside or outside" },
@@ -25,7 +25,7 @@
       demo: "This is a demo: the request was not sent. On the live site it reaches the team on Telegram, and you receive a confirmation email.",
       sending: "Sending…", fail: "We couldn't send your request", retry: ". Please try again, or message us on ", tag: "[EN] " },
     zh: { close: "关闭", menu: "菜单", tel: "电话：", mail: "电子邮箱：", copied: " · 已复制", openNow: "正在营业，至凌晨 2 点", openAt: "18:00 开门",
-      noMenu: "菜单暂不可用。", firma: "La Bonora 招牌", allTitle: "过敏原", locale: "zh-CN",
+      noMenu: "菜单暂不可用。", firma: "LAB 推荐", allTitle: "过敏原", locale: "zh-CN",
       eName: "请填写你的姓名。", ePhone: "请填写有效的手机号码，以便确认。", eMail: "电子邮箱格式似乎不正确。", ePeople: "请填写人数（1 至 40）。",
       eBday: "请按 日/月 填写，例如 14/03。", ePriv: "需要你的同意才能处理订位。",
       mom: { aperitivo: "开胃酒", cena: "晚餐", dopocena: "晚餐后", tutto: "整个晚上" }, dove: { dentro: "室内", fuori: "户外露台", indifferente: "室内或户外" },
@@ -90,11 +90,13 @@
 
   /* Menu */
   var M = window.BONORA_MENU;
+  /* cartella delle immagini, valida anche per le pagine in /en/ e /zh/ */
+  var IMG = (function () { var sc = document.querySelector('script[src*="assets/site.js"]'); return sc ? sc.src.replace(/assets\/site\.js.*$/, "img/") : "img/"; })();
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function price(p) { return p == null ? "—" : "€ " + p; }
   function item(v) {
     var meta = [];
-    if (v.firma) meta.push('<span class="tag">' + L.firma + '</span>');
+    if (v.firma) meta.push('<img class="stamp" src="' + IMG + 'lab-consiglia.png" alt="' + L.firma + '" title="' + L.firma + '" width="60" loading="lazy">');
     if (v.all === "verifica") meta.push("<span>allergeni in verifica</span>");
     else if (v.all) meta.push('<span title="' + L.allTitle + '">' + esc(v.all) + "</span>");
     return '<div class="item"><div class="item-head"><span class="item-name">' + esc(v.nome) +
