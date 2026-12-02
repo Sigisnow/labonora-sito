@@ -19,6 +19,41 @@ window.BONORA_MENU = {
  },
  "sezioni": [
   {
+   "id": "apericombo",
+   "carta": "cucina",
+   "sale": [
+    "conviviale"
+   ],
+   "titolo": "Apericombo",
+   "sottotitolo": "Aperitivo deals · service charge € 1",
+   "voci": [
+    {
+     "nome": "Double mini burger",
+     "desc": "Two mini burgers.",
+     "prezzo": 10,
+     "all": "1·3·7·8·10·11"
+    },
+    {
+     "nome": "Veggy time",
+     "desc": "Bruschetta, cheese and aubergine parmigiana.",
+     "prezzo": 12,
+     "all": "1·7·12"
+    },
+    {
+     "nome": "Abruzzese",
+     "desc": "5 lamb skewers and chips.",
+     "prezzo": 12,
+     "all": "1·8"
+    },
+    {
+     "nome": "Tagliere apelab",
+     "desc": "Toast, chicken sticks, bruschetta, prosciutto, battered vegetables, montanarine and Savoy cabbage roll.",
+     "prezzo": 28,
+     "all": "1·3·5·7·8·10·11"
+    }
+   ]
+  },
+  {
    "id": "fritti",
    "carta": "cucina",
    "sale": [
@@ -485,6 +520,30 @@ window.BONORA_MENU = {
     {
      "nome": "Sordatino, King, D'Artagnan",
      "desc": "Strawberry vodka, strawberry mix, banana purée, lemon juice.",
+     "prezzo": 12,
+     "all": ""
+    },
+    {
+     "nome": "Old Man",
+     "desc": "Jack Daniel's Honey, chamomile liqueur, vanilla red tea, Auchentoshan single malt Scotch.",
+     "prezzo": 12,
+     "all": ""
+    },
+    {
+     "nome": "Exotica",
+     "desc": "Gin, lime cordial, passion fruit, ginger beer.",
+     "prezzo": 12,
+     "all": ""
+    },
+    {
+     "nome": "Latte macchiato",
+     "desc": "Frangelico, banana, popcorn, coffee, crème fraîche, cinnamon.",
+     "prezzo": 12,
+     "all": ""
+    },
+    {
+     "nome": "Robin Hood e Little John",
+     "desc": "Maple, calvados, apple, Angostura.",
      "prezzo": 12,
      "all": ""
     }

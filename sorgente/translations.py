@@ -59,6 +59,8 @@ T = {
 "La Conviviale è l'anima dello stare insieme: quadri alle pareti, musica, tavoli da condividere e qualcosa da mangiare con le mani.": ("La Conviviale is the soul of being together: paintings on the walls, music, tables to share and something to eat with your hands.", "La Conviviale 是相聚的灵魂：墙上挂满画作，伴着音乐，大家围桌分享，用手拿着吃的小食。"),
 "Da prendere con le mani": ("Finger food", "用手拿着吃"),
 "Fritti e chips": ("Fried bites and chips", "炸物与薯片"),
+"Apericombo, fritti e chips": ("Apericombo, fried bites and chips", "开胃酒套餐、炸物与薯片"),
+"Apericombo con mini burger, arrosticini o il tagliere apelab; supplì, montanarine, chips.": ("Apericombo with mini burgers, lamb skewers or the apelab board; supplì, montanarine, chips.", "开胃酒套餐：迷你汉堡、羊肉串或 apelab 拼盘；还有 Supplì 炸饭团、Montanarine 炸面团和薯片。"),
 "Supplì, montanarine, sfere di bollito, chips cacio e pepe.": ("Supplì, montanarine, boiled-beef croquettes, cacio e pepe chips.", "Supplì 炸饭团、Montanarine 炸面团、炖牛肉炸球、芝士黑胡椒薯片。"),
 "Un impasto, molte idee": ("One dough, many ideas", "一种面团，多种创意"),
 "Pinse": ("Pinsa", "罗马 Pinsa 披萨"),
@@ -105,7 +107,7 @@ T = {
 "3 di 3 · Il dopocena · Un drink": ("3 of 3 · After dinner · A drink", "三之三 · 晚餐后 · 喝一杯"),
 "La Giungla è l'anima del bancone: piante, luci basse, il divano Chesterfield e una bottigliera di oltre 600 distillati.": ("La Giungla is the soul of the bar: plants, low lights, the Chesterfield sofa and a back bar of more than 600 spirits.", "La Giungla 是吧台的灵魂：绿植、昏暗灯光、切斯特菲尔德沙发，以及六百多种烈酒的酒墙。"),
 "Della casa": ("House", "本店特调"),
-"Otto cocktail nostri": ("Eight cocktails of our own", "八款原创鸡尾酒"),
+"Dodici cocktail nostri": ("Twelve cocktails of our own", "十二款原创鸡尾酒"),
 "Dal Valium al Dark Side, con infusi fatti da noi come il gin al pepe rosa.": ("From Valium to Dark Side, with our own infusions like pink-pepper gin.", "从 Valium 到 Dark Side，使用我们自制的浸泡酒，比如粉红胡椒金酒。"),
 "Sotto la campana": ("Under the cloche", "玻璃罩下"),
 "Affumicatura": ("Smoking", "烟熏"),
@@ -148,7 +150,7 @@ T = {
 "Seguici su Instagram": ("Follow us on Instagram", "在 Instagram 关注我们"),
 "La carta": ("The menu", "菜单"),
 "Cosa si mangia, cosa si beve": ("What to eat, what to drink", "吃什么，喝什么"),
-"Fritti, pinse, burger e primi romani. Otto cocktail della casa, i classici e i vini al calice.": ("Fried bites, pinsa, burgers and Roman pasta. Eight house cocktails, the classics and wines by the glass.", "炸物、Pinsa、汉堡和罗马意面。八款本店特调鸡尾酒、经典鸡尾酒和杯装葡萄酒。"),
+"Fritti, pinse, burger e primi romani. Dodici cocktail della casa, i classici e i vini al calice.": ("Fried bites, pinsa, burgers and Roman pasta. Twelve house cocktails, the classics and wines by the glass.", "炸物、Pinsa、汉堡和罗马意面。十二款本店特调鸡尾酒、经典鸡尾酒和杯装葡萄酒。"),
 "Menu di cucina →": ("Food menu →", "餐点菜单 →"),
 "Cocktail e vini →": ("Cocktails and wines →", "鸡尾酒与葡萄酒 →"),
 "La Bonora, Laboratorio di Cibi e Alcolici a Cinecittà, Tuscolana: aperitivo, cena e cocktail bar fino alle 02. Tre anime in un solo locale, a Largo Appio Claudio.": ("La Bonora, Food & Spirits Laboratory in Cinecittà, Rome: aperitivo, dinner and a cocktail bar until 2 am. Three souls in one place, on Largo Appio Claudio.", "La Bonora，位于罗马 Cinecittà 区的美食与烈酒实验室：开胃酒、晚餐和营业至凌晨 2 点的鸡尾酒吧。一家店，三个灵魂，就在 Largo Appio Claudio。"),
@@ -315,6 +317,14 @@ SAME = {"html", "La Bonora", "La Conviviale", "Il Salotto", "La Giungla", "La", 
 # --- Menu: titoli, sottotitoli, descrizioni. I nomi dei piatti restano in italiano;
 #     per le voci senza descrizione si aggiunge una breve spiegazione (G = gloss). ---
 MENU = {
+"Apericombo": ("Apericombo", "开胃酒套餐"), "Le formule dell'aperitivo · servizio € 1": ("Aperitivo deals · service charge € 1", "开胃酒套餐 · 服务费 1 欧元"),
+"Bruschette, formaggio e melanzana alla parmigiana.": ("Bruschetta, cheese and aubergine parmigiana.", "意式烤面包、奶酪和帕尔马焗茄子。"),
+"5 arrosticini e chips.": ("5 lamb skewers and chips.", "5 串羊肉串配薯片。"),
+"Toast, stick di pollo, bruschette, prosciutto, verdure pastellate, montanarine e involtino di verza.": ("Toast, chicken sticks, bruschetta, prosciutto, battered vegetables, montanarine and Savoy cabbage roll.", "吐司、鸡肉条、意式烤面包、火腿、炸蔬菜、Montanarine 炸面团和皱叶甘蓝卷。"),
+"Jack Daniel's al miele, liquore alla camomilla, Vanilla Red Tea, Auchentoshan single malt Scotch.": ("Jack Daniel's Honey, chamomile liqueur, vanilla red tea, Auchentoshan single malt Scotch.", "Jack Daniel's 蜂蜜威士忌、洋甘菊利口酒、香草红茶、Auchentoshan 单一麦芽苏格兰威士忌。"),
+"Gin, cordiale lime, passion fruit, ginger beer.": ("Gin, lime cordial, passion fruit, ginger beer.", "金酒、青柠糖浆、百香果、姜汁啤酒。"),
+"Frangelico, banana, popcorn, caffè, crème fraîche, cannella.": ("Frangelico, banana, popcorn, coffee, crème fraîche, cinnamon.", "Frangelico 榛子利口酒、香蕉、爆米花、咖啡、法式酸奶油、肉桂。"),
+"Acero, calvados, mela, angostura.": ("Maple, calvados, apple, Angostura.", "枫糖、卡尔瓦多斯苹果白兰地、苹果、安高天娜苦精。"),
 "I Fritti": ("Fried bites", "炸物"), "Da prendere con le mani": ("Finger food", "用手拿着吃"),
 "Chips & Nachos": ("Chips & Nachos", "薯片与玉米片"), "Per accompagnare il bicchiere": ("To go with your glass", "佐酒小食"),
 "Antipasti": ("Starters", "前菜"), "Per cominciare bene": ("A good start", "美好的开始"),
@@ -381,6 +391,7 @@ MENU = {
 
 # brevi spiegazioni per le voci senza descrizione (chiave: nome del piatto)
 GLOSS = {
+"Double mini burger": ("Two mini burgers.", "两个迷你汉堡。"),
 "Supplì": None,
 "Chips classica": ("Classic potato chips.", "原味薯片。"),
 "Chips alla paprika": ("Paprika potato chips.", "红椒粉薯片。"),

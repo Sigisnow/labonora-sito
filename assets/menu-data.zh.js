@@ -19,6 +19,41 @@ window.BONORA_MENU = {
  },
  "sezioni": [
   {
+   "id": "apericombo",
+   "carta": "cucina",
+   "sale": [
+    "conviviale"
+   ],
+   "titolo": "开胃酒套餐",
+   "sottotitolo": "开胃酒套餐 · 服务费 1 欧元",
+   "voci": [
+    {
+     "nome": "Double mini burger",
+     "desc": "两个迷你汉堡。",
+     "prezzo": 10,
+     "all": "1·3·7·8·10·11"
+    },
+    {
+     "nome": "Veggy time",
+     "desc": "意式烤面包、奶酪和帕尔马焗茄子。",
+     "prezzo": 12,
+     "all": "1·7·12"
+    },
+    {
+     "nome": "Abruzzese",
+     "desc": "5 串羊肉串配薯片。",
+     "prezzo": 12,
+     "all": "1·8"
+    },
+    {
+     "nome": "Tagliere apelab",
+     "desc": "吐司、鸡肉条、意式烤面包、火腿、炸蔬菜、Montanarine 炸面团和皱叶甘蓝卷。",
+     "prezzo": 28,
+     "all": "1·3·5·7·8·10·11"
+    }
+   ]
+  },
+  {
    "id": "fritti",
    "carta": "cucina",
    "sale": [
@@ -485,6 +520,30 @@ window.BONORA_MENU = {
     {
      "nome": "Sordatino, King, D'Artagnan",
      "desc": "草莓伏特加、草莓混合汁、香蕉果泥、柠檬汁。",
+     "prezzo": 12,
+     "all": ""
+    },
+    {
+     "nome": "Old Man",
+     "desc": "Jack Daniel's 蜂蜜威士忌、洋甘菊利口酒、香草红茶、Auchentoshan 单一麦芽苏格兰威士忌。",
+     "prezzo": 12,
+     "all": ""
+    },
+    {
+     "nome": "Exotica",
+     "desc": "金酒、青柠糖浆、百香果、姜汁啤酒。",
+     "prezzo": 12,
+     "all": ""
+    },
+    {
+     "nome": "Latte macchiato",
+     "desc": "Frangelico 榛子利口酒、香蕉、爆米花、咖啡、法式酸奶油、肉桂。",
+     "prezzo": 12,
+     "all": ""
+    },
+    {
+     "nome": "Robin Hood e Little John",
+     "desc": "枫糖、卡尔瓦多斯苹果白兰地、苹果、安高天娜苦精。",
      "prezzo": 12,
      "all": ""
     }

@@ -102,7 +102,7 @@ page("index.html", "La Bonora · Cocktail bar e cucina a Cinecittà",
 </div></section>
 
 <section class="band ink" style="margin-top:72px" aria-labelledby="menu-h"><div class="wrap band-grid">
-<div><p class="kick">La carta</p><h2 class="d" id="menu-h" style="margin:8px 0 12px">Cosa si mangia, cosa si beve</h2><p class="s" style="font-size:22px;line-height:1.3">Fritti, pinse, burger e primi romani. Otto cocktail della casa, i classici e i vini al calice.</p></div>
+<div><p class="kick">La carta</p><h2 class="d" id="menu-h" style="margin:8px 0 12px">Cosa si mangia, cosa si beve</h2><p class="s" style="font-size:22px;line-height:1.3">Fritti, pinse, burger e primi romani. Dodici cocktail della casa, i classici e i vini al calice.</p></div>
 <div class="links-col"><a href="menu.html#p-cucina">Menu di cucina →</a><a href="menu.html#p-dopocena">Cocktail e vini →</a></div>
 </div></section>
 ''', extra='\n<meta property="og:image" content="' + SITE + '/img/n-burger.jpg">\n<script type="application/ld+json">' + json.dumps(SCHEMA, ensure_ascii=False) + "</script>")
@@ -143,7 +143,7 @@ soul_page("conviviale", "Aperitivo e apericena a Cinecittà · La Conviviale · 
     "L'aperitivo de La Bonora a Cinecittà, Tuscolana: fritti, taglieri e pinse da condividere, un drink e la compagnia giusta. Ogni sera dalle 18.",
     "La Conviviale è l'anima dello stare insieme: quadri alle pareti, musica, tavoli da condividere e qualcosa da mangiare con le mani.",
     [("sala-viola", "La sala viola, con amici ai tavoli", "center 55%"), ("n-tagliere-close", "Il tagliere dei fritti con prosciutto e bruschetta"), ("n-birra-snack", "Una birra alla spina con patatine e arachidi")],
-    [("Da prendere con le mani", "Fritti e chips", "Supplì, montanarine, sfere di bollito, chips cacio e pepe."),
+    [("Da prendere con le mani", "Apericombo, fritti e chips", "Apericombo con mini burger, arrosticini o il tagliere apelab; supplì, montanarine, chips."),
      ("Un impasto, molte idee", "Pinse", "Dalla Margherita alla mortadella, burrata e pistacchio."),
      ("Da condividere", "Taglieri", "Salumi e formaggi scelti, per due o per tutto il tavolo.")],
     "Da condividere", "Fritti, antipasti e pinse, da accompagnare con un drink.",
@@ -163,7 +163,7 @@ soul_page("giungla", "Cocktail bar a Cinecittà aperto fino alle 02 · La Giungl
     "Il dopocena de La Bonora a Cinecittà: cocktail della casa con infusi fatti da noi, drink affumicati e oltre 600 distillati. Aperti fino alle 02.",
     "La Giungla è l'anima del bancone: piante, luci basse, il divano Chesterfield e una bottigliera di oltre 600 distillati.",
     [("giungla-sala", "La sala verde con le piante e i tavoli", "center 50%"), ("n-verde", "Un cocktail verde con marshmallow tostato"), ("n-rosa-close", "Un cocktail rosa con fili di peperoncino")],
-    [("Della casa", "Otto cocktail nostri", "Dal Valium al Dark Side, con infusi fatti da noi come il gin al pepe rosa."),
+    [("Della casa", "Dodici cocktail nostri", "Dal Valium al Dark Side, con infusi fatti da noi come il gin al pepe rosa."),
      ("Sotto la campana", "Affumicatura", "Su qualunque cocktail, con la spezia che preferisci."),
      ("Food pairing", "Cocktail e piatto", "Scegli il piatto: il bartender ti prepara il drink che lo esalta.")],
     "I Cocktail", "Della casa, classici e senza tempo, e anche zero alcol.",
