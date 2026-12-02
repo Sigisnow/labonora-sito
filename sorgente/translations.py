@@ -28,6 +28,7 @@ T = {
 "Ogni sera, 18:00 – 02:00": ("Every evening, 6 pm – 2 am", "每晚 18:00 – 02:00"),
 "La Bonora S.r.l. · Largo Appio Claudio 344 · 00174 Roma · P.IVA e C.F. 14928281006 · REA RM-1555959": ("La Bonora S.r.l. · Largo Appio Claudio 344 · 00174 Rome · VAT and tax code 14928281006 · REA RM-1555959", "La Bonora S.r.l. · Largo Appio Claudio 344 · 00174 罗马 · 增值税号及税号 14928281006 · REA RM-1555959"),
 "Privacy e cookie": ("Privacy and cookies", "隐私与 Cookie"),
+"Preferenze cookie": ("Cookie preferences", "Cookie 偏好设置"),
 "· La società ha ricevuto nel 2020 aiuti di stato pubblicati sul RNA, sezione trasparenza.": ("· In 2020 the company received state aid published in the National State Aid Register (RNA), transparency section.", "· 本公司于 2020 年获得国家援助，已公布于国家援助登记处（RNA）透明度栏目。"),
 "Le altre anime": ("The other souls", "另外两个灵魂"),
 
@@ -56,7 +57,7 @@ T = {
 
 # --- La Conviviale ---
 "Aperitivo e apericena a Cinecittà · La Conviviale · La Bonora": ("Aperitivo and apericena in Cinecittà, Rome · La Conviviale · La Bonora", "罗马 Cinecittà 开胃酒与餐前小食 · La Conviviale · La Bonora"),
-"1 di 3 · L'aperitivo · Un aperitivo": ("1 of 3 · Aperitivo · An aperitivo", "三之一 · 开胃酒时段 · 开胃酒"),
+"L'aperitivo · Un aperitivo": ("Aperitivo · An aperitivo", "开胃酒时段 · 开胃酒"),
 "La Conviviale è l'anima dello stare insieme: quadri alle pareti, musica, tavoli da condividere e qualcosa da mangiare con le mani.": ("La Conviviale is the soul of being together: paintings on the walls, music, tables to share and something to eat with your hands.", "La Conviviale 是相聚的灵魂：墙上挂满画作，伴着音乐，大家围桌分享，用手拿着吃的小食。"),
 "Da prendere con le mani": ("Finger food", "用手拿着吃"),
 "Fritti e chips": ("Fried bites and chips", "炸物与薯片"),
@@ -81,7 +82,7 @@ T = {
 
 # --- Il Salotto ---
 "Cena a Cinecittà, cucina romana e burger · Il Salotto · La Bonora": ("Dinner in Cinecittà, Roman cuisine and burgers · Il Salotto · La Bonora", "罗马 Cinecittà 晚餐：罗马菜与汉堡 · Il Salotto · La Bonora"),
-"2 di 3 · La cena · Una cena": ("2 of 3 · Dinner · Dinner", "三之二 · 晚餐时段 · 晚餐"),
+"La cena · Una cena": ("Dinner · A proper meal", "晚餐时段 · 晚餐"),
 "Il Salotto è l'anima della casa: la cucina di famiglia, la tradizione romana e i nostri burger, da gustare con calma, seduti a tavola.": ("Il Salotto is the soul of home: family cooking, Roman tradition and our burgers, to be enjoyed slowly, seated at the table.", "Il Salotto 是家的灵魂：家常菜、罗马传统风味和我们的汉堡，坐下来慢慢享用。"),
 "Tradizione": ("Tradition", "传统"),
 "Primi romani": ("Roman pasta", "罗马意面"),
@@ -105,7 +106,7 @@ T = {
 
 # --- La Giungla ---
 "Cocktail bar a Cinecittà aperto fino alle 02 · La Giungla · La Bonora": ("Cocktail bar in Cinecittà, Rome, open until 2 am · La Giungla · La Bonora", "罗马 Cinecittà 鸡尾酒吧，营业至凌晨 2 点 · La Giungla · La Bonora"),
-"3 di 3 · Il dopocena · Un drink": ("3 of 3 · After dinner · A drink", "三之三 · 晚餐后 · 喝一杯"),
+"Il dopocena · Un drink": ("After dinner · A drink", "晚餐后 · 喝一杯"),
 "La Giungla è l'anima del bancone: piante, luci basse, il divano Chesterfield e una bottigliera di oltre 600 distillati.": ("La Giungla is the soul of the bar: plants, low lights, the Chesterfield sofa and a back bar of more than 600 spirits.", "La Giungla 是吧台的灵魂：绿植、昏暗灯光、切斯特菲尔德沙发，以及六百多种烈酒的酒墙。"),
 "Della casa": ("House", "本店特调"),
 "Dodici cocktail nostri": ("Twelve cocktails of our own", "十二款原创鸡尾酒"),
@@ -308,6 +309,30 @@ T = {
 "Da completare prima della messa online: l'informativa va aggiornata con i nuovi trattamenti (prenotazioni, anagrafica clienti, auguri e comunicazioni). Fino ad allora vale quella del sito attuale:": ("To be completed before going live: the notice must be updated with the new processing (bookings, customer records, birthday wishes and communications). Until then, the notice on the current site applies:", "上线前待完善：隐私声明需加入新的数据处理内容（订位、客户资料、生日祝福和通讯）。在此之前，以现有网站的声明为准："),
 "Titolare del trattamento: La Bonora S.r.l., Largo Appio Claudio 344, 00174 Roma, P.IVA 14928281006, info@labonora.it.": ("Data controller: La Bonora S.r.l., Largo Appio Claudio 344, 00174 Rome, VAT 14928281006, info@labonora.it.", "数据控制者：La Bonora S.r.l.，罗马 Largo Appio Claudio 344，邮编 00174，增值税号 14928281006，info@labonora.it。"),
 "Informativa privacy e cookie de La Bonora S.r.l.": ("Privacy and cookie notice of La Bonora S.r.l.", "La Bonora S.r.l. 隐私与 Cookie 声明"),
+# --- privacy policy ---
+'Come trattiamo i tuoi dati quando visiti il sito e quando prenoti un tavolo.': ('How we handle your data when you visit the site and when you book a table.', '你访问本网站和订位时，我们如何处理你的数据。'),
+'Ultimo aggiornamento: dicembre 2026.': ('Last updated: December 2026.', '最后更新：2026 年 12 月。'),
+"Informativa privacy e cookie de La Bonora S.r.l.: prenotazioni, comunicazioni e cookie.": ("Privacy and cookie notice of La Bonora S.r.l.: bookings, messages and cookies.", "La Bonora S.r.l. 隐私与 Cookie 声明：订位、消息与 Cookie。"),
+'Chi tratta i tuoi dati': ('Who handles your data', '谁处理你的数据'),
+'Quali dati raccogliamo': ('What data we collect', '我们收集哪些数据'),
+'Perché li usiamo': ('Why we use them', '我们为何使用这些数据'),
+'Chi vede i tuoi dati': ('Who sees your data', '谁能看到你的数据'),
+'Per quanto tempo': ('How long we keep them', '保存多久'),
+'I tuoi diritti': ('Your rights', '你的权利'),
+'Cookie': ('Cookies', 'Cookie'),
+'Il titolare del trattamento è La Bonora S.r.l., Largo Appio Claudio 344, 00174 Roma, P.IVA 14928281006. Per qualsiasi domanda sui tuoi dati scrivi a info@labonora.it.': ('The data controller is La Bonora S.r.l., Largo Appio Claudio 344, 00174 Rome, VAT 14928281006. For any question about your data, write to info@labonora.it.', '数据控制者为 La Bonora S.r.l.，地址：罗马 Largo Appio Claudio 344，邮编 00174，增值税号 14928281006。如对你的数据有任何疑问，请发邮件至 info@labonora.it。'),
+'Quando prenoti: nome, numero di cellulare, email (facoltativa), giorno, ora, numero di persone, le tue preferenze (aperitivo, cena, dopocena, dentro o fuori) e le note che scrivi. Se vuoi, anche il giorno e il mese del tuo compleanno e il consenso a ricevere nostre comunicazioni.': ('When you book: name, mobile number, email (optional), day, time, number of people, your preferences (aperitivo, dinner, after dinner, inside or outside) and any notes you write. If you wish, also the day and month of your birthday and your consent to receive messages from us.', '订位时：姓名、手机号码、电子邮箱（选填）、日期、时间、人数、你的偏好（开胃酒、晚餐、晚餐后、室内或户外）以及你填写的备注。如你愿意，还包括生日的日期和月份，以及接收我们消息的同意。'),
+'Quando navighi: i dati tecnici che ogni sito riceve (indirizzo IP, tipo di browser), registrati dal servizio che ospita il sito. Solo se accetti i cookie, anche i dati di navigazione raccolti dagli strumenti di Google per statistiche e pubblicità.': ("When you browse: the technical data every website receives (IP address, browser type), logged by the service that hosts the site. Only if you accept cookies, also browsing data collected by Google's tools for statistics and advertising.", '浏览时：任何网站都会收到的技术数据（IP 地址、浏览器类型），由网站托管服务记录。仅在你同意 Cookie 后，才会由 Google 工具收集用于统计和广告的浏览数据。'),
+'Per gestire la tua prenotazione e contattarti per confermarla: è necessario per rispondere alla tua richiesta (art. 6.1.b del Regolamento UE 2016/679, GDPR).': ('To manage your booking and contact you to confirm it: this is necessary to respond to your request (Art. 6(1)(b) of EU Regulation 2016/679, GDPR).', '处理你的订位并联系你确认：这是回应你请求所必需的（欧盟第 2016/679 号条例 GDPR 第 6.1.b 条）。'),
+"Per farti gli auguri di compleanno e mandarti poche comunicazioni l'anno via email o WhatsApp, solo se ci hai dato il consenso (art. 6.1.a GDPR). Puoi revocarlo quando vuoi, anche rispondendo a un nostro messaggio.": ('To send you birthday wishes and a few messages a year by email or WhatsApp, only if you have given your consent (Art. 6(1)(a) GDPR). You can withdraw it at any time, including by replying to one of our messages.', '向你发送生日祝福以及每年少量的电子邮件或 WhatsApp 消息，仅在你同意的情况下进行（GDPR 第 6.1.a 条）。你可以随时撤回同意，包括直接回复我们的消息。'),
+"Per misurare le visite al sito e l'efficacia della pubblicità, solo se accetti i cookie (art. 6.1.a GDPR), e per rispettare gli obblighi di legge (art. 6.1.c GDPR).": ('To measure visits to the site and the effectiveness of advertising, only if you accept cookies (Art. 6(1)(a) GDPR), and to comply with legal obligations (Art. 6(1)(c) GDPR).', '统计网站访问量和广告效果，仅在你同意 Cookie 的情况下进行（GDPR 第 6.1.a 条）；以及履行法律义务（GDPR 第 6.1.c 条）。'),
+'Il personale de La Bonora e i fornitori che trattano i dati per nostro conto: Google (Fogli Google, dove sono archiviate le prenotazioni; Gmail, per le email di conferma; Google Tag Manager, Analytics e Ads, se accetti i cookie), Telegram (avvisa lo staff di ogni nuova prenotazione) e GitHub (ospita il sito).': ('La Bonora staff and the providers who process data on our behalf: Google (Google Sheets, where bookings are stored; Gmail, for confirmation emails; Google Tag Manager, Analytics and Ads, if you accept cookies), Telegram (notifies our staff of each new booking) and GitHub (hosts the site).', 'La Bonora 的员工，以及代表我们处理数据的服务商：Google（存储订位的 Google 表格；发送确认邮件的 Gmail；如你同意 Cookie，还包括 Google 跟踪代码管理器、Analytics 和 Ads）、Telegram（向员工推送每一笔新订位）以及 GitHub（托管本网站）。'),
+"Alcuni di questi fornitori possono trattare dati fuori dall'Unione europea, con le garanzie previste dal GDPR (decisione di adeguatezza UE-USA, clausole contrattuali tipo). Non vendiamo né cediamo i tuoi dati a nessuno.": ('Some of these providers may process data outside the European Union, with the safeguards required by the GDPR (EU-US adequacy decision, standard contractual clauses). We do not sell or pass on your data to anyone.', '部分服务商可能在欧盟以外处理数据，但均采取 GDPR 规定的保障措施（欧盟—美国充分性决定、标准合同条款）。我们不会出售或向任何人转让你的数据。'),
+'I dati delle prenotazioni per 24 mesi dalla data della prenotazione. I dati per gli auguri e le comunicazioni finché non revochi il consenso. I cookie di Google per la durata indicata da Google, al massimo 13 mesi.': ('Booking data for 24 months from the booking date. Data for birthday wishes and messages until you withdraw your consent. Google cookies for the period set by Google, at most 13 months.', '订位数据自订位日期起保存 24 个月。用于生日祝福和消息的数据保存至你撤回同意为止。Google Cookie 按 Google 规定的期限保存，最长 13 个月。'),
+"Puoi chiederci in ogni momento di vedere, correggere o cancellare i tuoi dati, di limitarne l'uso, di opporti al trattamento, di riceverli in un formato leggibile e di revocare il consenso. Basta scrivere a info@labonora.it. Se pensi che i tuoi dati siano trattati in modo scorretto puoi fare reclamo al Garante per la protezione dei dati personali (garanteprivacy.it).": ('You can ask us at any time to see, correct or delete your data, restrict its use, object to processing, receive it in a readable format and withdraw your consent. Just write to info@labonora.it. If you believe your data is being processed improperly, you can lodge a complaint with the Italian Data Protection Authority (garanteprivacy.it).', '你可以随时要求查看、更正或删除你的数据，限制其使用，反对数据处理，以可读格式获取数据，以及撤回同意。只需发邮件至 info@labonora.it。如你认为你的数据处理不当，可向意大利个人数据保护局（garanteprivacy.it）投诉。'),
+'Cookie tecnici: servono al funzionamento del sito e a ricordare la tua scelta sui cookie. Non richiedono il consenso.': ('Technical cookies: these are needed for the site to work and to remember your cookie choice. They do not require consent.', '技术性 Cookie：用于网站正常运行和记住你的 Cookie 选择，无需征得同意。'),
+'Cookie di statistica e pubblicità (Google): si attivano solo se clicchi «Accetta» nel banner. Puoi cambiare idea quando vuoi con «Preferenze cookie», in fondo a ogni pagina.': ('Statistics and advertising cookies (Google): these are only activated if you click “Accept” in the banner. You can change your mind at any time with “Cookie preferences” at the bottom of every page.', '统计和广告 Cookie（Google）：仅在你点击横幅中的“同意”后启用。你可以随时通过每页底部的“Cookie 偏好设置”更改选择。'),
+'I caratteri tipografici del sito sono serviti dal sito stesso, senza contattare servizi esterni.': ("The site's fonts are served by the site itself, without contacting external services.", '本网站的字体由网站自身提供，不会连接外部服务。'),
 }
 
 # Testi che restano uguali in tutte le lingue (nomi propri, contatti): non segnalarli come mancanti.

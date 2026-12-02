@@ -36,7 +36,7 @@ FOOTER = f'''<footer class="foot"><div class="wrap">
 <div><h4>Il locale</h4><ul><li><a href="menu.html">Menu</a></li><li><a href="locale.html">Il locale</a></li><li><a href="eventi.html">Eventi</a></li><li><a href="famiglia.html">La famiglia</a></li><li><a href="prenota.html">Prenota</a></li></ul></div>
 <div><h4>Contatti</h4><ul><li>Largo Appio Claudio 344/348, Roma</li><li>Ogni sera 18:00 – 02:00</li><li><a href="{TEL}">{TEL_TXT}</a></li><li><a href="{WA}">WhatsApp {WA_TXT}</a></li><li><a href="mailto:info@labonora.it">info@labonora.it</a></li><li><a href="https://www.instagram.com/lab_bonora/">@lab_bonora</a></li></ul></div>
 </div>
-<div class="legal"><span>La Bonora S.r.l. · Largo Appio Claudio 344 · 00174 Roma · P.IVA e C.F. 14928281006 · REA RM-1555959</span><span><a href="privacy.html">Privacy e cookie</a> · La società ha ricevuto nel 2020 aiuti di stato pubblicati sul RNA, sezione trasparenza.</span></div>
+<div class="legal"><span>La Bonora S.r.l. · Largo Appio Claudio 344 · 00174 Roma · P.IVA e C.F. 14928281006 · REA RM-1555959</span><span><a href="privacy.html">Privacy e cookie</a> · <button type="button" class="linkbtn" data-cookie-prefs>Preferenze cookie</button> · La società ha ricevuto nel 2020 aiuti di stato pubblicati sul RNA, sezione trasparenza.</span></div>
 </div></footer>
 <nav class="actionbar" aria-label="Azioni rapide"><a class="fill" href="prenota.html">Prenota</a><a href="{WA}">WhatsApp</a><a href="{TEL}">Chiama</a></nav>'''
 
@@ -119,7 +119,7 @@ def soul_page(key, title, desc, intro, gallery, features, menu_title, menu_lead,
         "".join(photo(p[0], p[1], pos=p[2] if len(p) > 2 else "center", sizes="(max-width:760px) 100vw, 33vw") for p in gallery[1:])
     page(s["file"], title, desc, f'''
 <section class="room-hero {s["theme"]}"><div class="wrap">
-<p class="kick">{i+1} di 3 · {s["moment"]} · {s["want"]}</p>
+<p class="kick">{s["moment"]} · {s["want"]}</p>
 <div class="room-hero-grid"><h1 class="d">{s["name"].replace(" ", "<br>", 1)}</h1><div><p class="lead">{s["line"]}</p><p class="s" style="font-size:19px;line-height:1.45;margin-top:14px;opacity:.9">{intro}</p></div></div>
 <p class="motto-big">“{s["motto"]}”</p>
 </div></section>
@@ -310,12 +310,20 @@ page("famiglia.html", "La famiglia · La Bonora", "La Bonora e N'Antro, calici e
 </div>''')
 
 # ---------------- PRIVACY ----------------
-page("privacy.html", "Privacy e cookie · La Bonora", "Informativa privacy e cookie de La Bonora S.r.l.", '''
+page("privacy.html", "Privacy e cookie · La Bonora", "Informativa privacy e cookie de La Bonora S.r.l.: prenotazioni, comunicazioni e cookie.", '''
 <div class="wrap" style="padding-block:44px 24px">
 <h1 class="d" style="font-size:clamp(56px,9vw,110px)">Privacy e cookie</h1>
-<p class="draft" style="margin-top:24px;max-width:70ch">Da completare prima della messa online: l'informativa va aggiornata con i nuovi trattamenti (prenotazioni, anagrafica clienti, auguri e comunicazioni). Fino ad allora vale quella del sito attuale: <a href="https://www.labonora.it/trattamento-dei-dati-cookie-policy/">labonora.it/trattamento-dei-dati-cookie-policy</a>.</p>
-<p class="body" style="margin-top:24px">Titolare del trattamento: La Bonora S.r.l., Largo Appio Claudio 344, 00174 Roma, P.IVA 14928281006, info@labonora.it.</p>
-</div>''')
+<p class="lead" style="max-width:60ch;margin-top:12px">Come trattiamo i tuoi dati quando visiti il sito e quando prenoti un tavolo.</p>
+<div class="policy">
+<section><h2>Chi tratta i tuoi dati</h2><p>Il titolare del trattamento è La Bonora S.r.l., Largo Appio Claudio 344, 00174 Roma, P.IVA 14928281006. Per qualsiasi domanda sui tuoi dati scrivi a info@labonora.it.</p></section>
+<section><h2>Quali dati raccogliamo</h2><p>Quando prenoti: nome, numero di cellulare, email (facoltativa), giorno, ora, numero di persone, le tue preferenze (aperitivo, cena, dopocena, dentro o fuori) e le note che scrivi. Se vuoi, anche il giorno e il mese del tuo compleanno e il consenso a ricevere nostre comunicazioni.</p><p>Quando navighi: i dati tecnici che ogni sito riceve (indirizzo IP, tipo di browser), registrati dal servizio che ospita il sito. Solo se accetti i cookie, anche i dati di navigazione raccolti dagli strumenti di Google per statistiche e pubblicità.</p></section>
+<section><h2>Perché li usiamo</h2><p>Per gestire la tua prenotazione e contattarti per confermarla: è necessario per rispondere alla tua richiesta (art. 6.1.b del Regolamento UE 2016/679, GDPR).</p><p>Per farti gli auguri di compleanno e mandarti poche comunicazioni l'anno via email o WhatsApp, solo se ci hai dato il consenso (art. 6.1.a GDPR). Puoi revocarlo quando vuoi, anche rispondendo a un nostro messaggio.</p><p>Per misurare le visite al sito e l'efficacia della pubblicità, solo se accetti i cookie (art. 6.1.a GDPR), e per rispettare gli obblighi di legge (art. 6.1.c GDPR).</p></section>
+<section><h2>Chi vede i tuoi dati</h2><p>Il personale de La Bonora e i fornitori che trattano i dati per nostro conto: Google (Fogli Google, dove sono archiviate le prenotazioni; Gmail, per le email di conferma; Google Tag Manager, Analytics e Ads, se accetti i cookie), Telegram (avvisa lo staff di ogni nuova prenotazione) e GitHub (ospita il sito).</p><p>Alcuni di questi fornitori possono trattare dati fuori dall'Unione europea, con le garanzie previste dal GDPR (decisione di adeguatezza UE-USA, clausole contrattuali tipo). Non vendiamo né cediamo i tuoi dati a nessuno.</p></section>
+<section><h2>Per quanto tempo</h2><p>I dati delle prenotazioni per 24 mesi dalla data della prenotazione. I dati per gli auguri e le comunicazioni finché non revochi il consenso. I cookie di Google per la durata indicata da Google, al massimo 13 mesi.</p></section>
+<section><h2>I tuoi diritti</h2><p>Puoi chiederci in ogni momento di vedere, correggere o cancellare i tuoi dati, di limitarne l'uso, di opporti al trattamento, di riceverli in un formato leggibile e di revocare il consenso. Basta scrivere a info@labonora.it. Se pensi che i tuoi dati siano trattati in modo scorretto puoi fare reclamo al Garante per la protezione dei dati personali (garanteprivacy.it).</p></section>
+<section><h2>Cookie</h2><p>Cookie tecnici: servono al funzionamento del sito e a ricordare la tua scelta sui cookie. Non richiedono il consenso.</p><p>Cookie di statistica e pubblicità (Google): si attivano solo se clicchi «Accetta» nel banner. Puoi cambiare idea quando vuoi con «Preferenze cookie», in fondo a ogni pagina.</p><p>I caratteri tipografici del sito sono serviti dal sito stesso, senza contattare servizi esterni.</p></section>
+<p class="note-line">Ultimo aggiornamento: dicembre 2026.</p>
+</div></div>''')
 
 # ---------------- STAFF (non collegata dal sito) ----------------
 PAGES["staff.html"] = (head("Prenotazioni · Staff La Bonora", "Area riservata allo staff.", "staff.html"), '''<main class="staff">

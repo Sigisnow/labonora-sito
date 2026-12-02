@@ -13,7 +13,8 @@
       okMail: "Ti arriva l'email di conferma appena il locale accetta. Per qualsiasi cosa: WhatsApp 349 506 9530.",
       okPhone: "Ti confermiamo con un messaggio al cellulare che hai indicato. Per qualsiasi cosa: WhatsApp 349 506 9530.",
       demo: "Questa è una demo: la richiesta non è stata inviata. Nel sito definitivo arriva al locale su Telegram con i tasti Accetta e Rifiuta, e a te parte l'email di conferma.",
-      sending: "Invio in corso…", fail: "Non siamo riusciti a inviare la richiesta", retry: ". Riprova, oppure scrivici su ", tag: "" },
+      sending: "Invio in corso…", fail: "Non siamo riusciti a inviare la richiesta", retry: ". Riprova, oppure scrivici su ", tag: "",
+      ckText: "Usiamo cookie tecnici e, solo se accetti, cookie di Google per misurare le visite e la pubblicità.", ckYes: "Accetta", ckNo: "Rifiuta", ckMore: "Privacy e cookie" },
     en: { close: "Close", menu: "Menu", tel: "Phone: ", mail: "Email: ", copied: " · copied", openNow: "Open now, until 2 am", openAt: "We open at 6 pm",
       noMenu: "Menu not available.", firma: "LAB recommends", allTitle: "Allergens", locale: "en-GB",
       eName: "Please enter your name.", ePhone: "We need a valid mobile number to confirm.", eMail: "That email doesn't look right.", ePeople: "How many people? (1 to 40)",
@@ -23,7 +24,8 @@
       okMail: "You'll get a confirmation email as soon as we accept. For anything else: WhatsApp +39 349 506 9530.",
       okPhone: "We'll confirm with a message to the mobile number you gave us. For anything else: WhatsApp +39 349 506 9530.",
       demo: "This is a demo: the request was not sent. On the live site it reaches the team on Telegram, and you receive a confirmation email.",
-      sending: "Sending…", fail: "We couldn't send your request", retry: ". Please try again, or message us on ", tag: "[EN] " },
+      sending: "Sending…", fail: "We couldn't send your request", retry: ". Please try again, or message us on ", tag: "[EN] ",
+      ckText: "We use technical cookies and, only if you accept, Google cookies to measure visits and advertising.", ckYes: "Accept", ckNo: "Reject", ckMore: "Privacy and cookies" },
     zh: { close: "关闭", menu: "菜单", tel: "电话：", mail: "电子邮箱：", copied: " · 已复制", openNow: "正在营业，至凌晨 2 点", openAt: "18:00 开门",
       noMenu: "菜单暂不可用。", firma: "LAB 推荐", allTitle: "过敏原", locale: "zh-CN",
       eName: "请填写你的姓名。", ePhone: "请填写有效的手机号码，以便确认。", eMail: "电子邮箱格式似乎不正确。", ePeople: "请填写人数（1 至 40）。",
@@ -33,7 +35,8 @@
       okMail: "我们确认后，你会收到确认邮件。如有其他问题：WhatsApp +39 349 506 9530。",
       okPhone: "我们会发短信到你填写的手机号码进行确认。如有其他问题：WhatsApp +39 349 506 9530。",
       demo: "这是演示版：请求并未发送。正式网站上，请求会通过 Telegram 发送给店家，你也会收到确认邮件。",
-      sending: "发送中……", fail: "请求发送失败", retry: "。请重试，或通过以下方式联系我们：", tag: "[中文] " }
+      sending: "发送中……", fail: "请求发送失败", retry: "。请重试，或通过以下方式联系我们：", tag: "[中文] ",
+      ckText: "我们使用必要的技术性 Cookie；仅在你同意后，才会使用 Google Cookie 统计访问量和广告效果。", ckYes: "同意", ckNo: "拒绝", ckMore: "隐私与 Cookie" }
   };
   var L = LL[LANG] || LL.it;
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -157,6 +160,32 @@
     window.addEventListener("hashchange", function () { var h = location.hash.slice(1); if (document.getElementById(h) && h.indexOf("p-") === 0) showTab(h); });
   }
 
+
+  /* Banner cookie: Google Tag Manager parte con il consenso negato; qui il cliente sceglie */
+  (function () {
+    var KEY = "bonora-consent";
+    var get = function () { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
+    var set = function (v) { try { localStorage.setItem(KEY, v); } catch (e) {} };
+    var apply = function (yes) {
+      if (typeof window.gtag === "function") window.gtag("consent", "update", { ad_storage: yes ? "granted" : "denied", ad_user_data: yes ? "granted" : "denied", ad_personalization: yes ? "granted" : "denied", analytics_storage: yes ? "granted" : "denied" });
+    };
+    var box;
+    function open() {
+      if (box) { box.hidden = false; return; }
+      box = document.createElement("div");
+      box.className = "cookie"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", L.ckMore);
+      box.innerHTML = '<p>' + L.ckText + ' <a href="privacy.html">' + L.ckMore + '</a></p><div class="cookie-btns"><button type="button" class="btn" data-ck="no">' + L.ckNo + '</button><button type="button" class="btn fill" data-ck="si">' + L.ckYes + "</button></div>";
+      document.body.appendChild(box);
+      box.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-ck]"); if (!b) return;
+        var yes = b.getAttribute("data-ck") === "si"; set(yes ? "si" : "no"); apply(yes); box.hidden = true;
+      });
+    }
+    if (!window.google_tag_manager && !window.dataLayer) return; // anteprima senza GTM: niente banner
+    if (!get()) open();
+    $$("[data-cookie-prefs]").forEach(function (b) { b.addEventListener("click", open); });
+  })();
+
   /* Movimento: gli elementi sotto la piega entrano mentre si scorre (niente se l'utente riduce le animazioni) */
   var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!calm && "IntersectionObserver" in window) {
@@ -234,7 +263,8 @@
       fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) })
         .then(function (r) { return r.json(); })
         .then(function (res) {
-          if (res && res.ok) { form.reset(); if (day) day.value = iso(today); finish(true); }
+          if (res && res.ok) { if (window.dataLayer) window.dataLayer.push({ event: "prenotazione_inviata", momento: mom, persone: +payload.persone, lingua: LANG });
+            form.reset(); if (day) day.value = iso(today); finish(true); }
           else throw new Error((res && res.error) || "errore");
         })
         .catch(function (err) {
