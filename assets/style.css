@@ -506,5 +506,7 @@ html[lang^=zh] body{line-height:1.7}
 .menu-nota{font-family:var(--f-serif);font-style:italic;font-size:17px;line-height:1.4;margin:-4px 0 14px;padding:8px 12px;border-left:3px solid var(--mustard);background:rgba(233,169,43,.12)}
 .menu-foot{margin:28px 0 0;padding-top:14px;border-top:var(--hair);font:600 12px/1.4 var(--f-sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 .item{position:relative}
-.item .stamp{width:64px;height:auto;transform:rotate(-10deg);margin:4px 2px 2px 0;mix-blend-mode:multiply;opacity:.92}
 .item-meta{align-items:center}
+.item-dots.has-stamp{position:relative;min-width:56px}
+.item-dots .stamp{position:absolute;left:2px;top:-25px;width:44px;height:auto;transform:rotate(-10deg);mix-blend-mode:multiply;pointer-events:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

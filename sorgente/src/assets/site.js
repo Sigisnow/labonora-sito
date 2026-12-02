@@ -96,11 +96,10 @@
   function price(p) { return p == null ? "—" : "€ " + p; }
   function item(v) {
     var meta = [];
-    if (v.firma) meta.push('<img class="stamp" src="' + IMG + 'lab-consiglia.png" alt="' + L.firma + '" title="' + L.firma + '" width="60" loading="lazy">');
     if (v.all === "verifica") meta.push("<span>allergeni in verifica</span>");
     else if (v.all) meta.push('<span title="' + L.allTitle + '">' + esc(v.all) + "</span>");
     return '<div class="item"><div class="item-head"><span class="item-name">' + esc(v.nome) +
-      '</span><span class="item-dots" aria-hidden="true"></span><span class="item-price">' + price(v.prezzo) + "</span></div>" +
+      (v.firma ? '<span class="sr"> · ' + L.firma + "</span>" : "") + '</span><span class="item-dots' + (v.firma ? " has-stamp" : "") + '" aria-hidden="true">' + (v.firma ? '<img class="stamp" src="' + IMG + 'lab-consiglia.png" alt="" title="' + L.firma + '" width="44">' : "") + "</span>" + '<span class="item-price">' + price(v.prezzo) + "</span></div>" +
       (v.desc ? '<p class="item-desc">' + esc(v.desc) + "</p>" : "") +
       (meta.length ? '<div class="item-meta">' + meta.join("") + "</div>" : "") + "</div>";
   }
