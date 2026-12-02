@@ -20,7 +20,7 @@ window.BONORA_MENU = {
       {nome:"Camembert bites", desc:"Fritte e dorate, con il Camembert dal cuore morbido.", prezzo:6, all:"1·3·5·7·8·11·12"},
       {nome:"Sfera romana di bollito", desc:"Il bollito della tradizione, in una sfera croccante.", prezzo:8, all:"1·3·7·9·12"}
     ]},
-    {id:"chips", carta:"cucina", sale:["conviviale","giungla"], titolo:"Chips & Nachos", sottotitolo:"Per accompagnare il bicchiere", voci:[
+    {id:"chips", carta:"cucina", sale:["conviviale"], titolo:"Chips & Nachos", sottotitolo:"Per accompagnare il bicchiere", voci:[
       {nome:"Chips classica", desc:"", prezzo:6, all:"1"},
       {nome:"Chips alla paprika", desc:"", prezzo:6, all:"1"},
       {nome:"Chips cacio e pepe", desc:"", prezzo:6, all:"1·7"},
@@ -81,7 +81,7 @@ window.BONORA_MENU = {
       {nome:"Scomposta di ricotta e visciole", desc:"", prezzo:7, all:"1·3·7·8"}
     ]},
 
-    {id:"cocktail", carta:"dopocena", sale:["giungla"], titolo:"I Cocktail", sottotitolo:"Della casa", voci:[
+    {id:"cocktail", carta:"dopocena", sale:["giungla"], titolo:"LAB DRINK", sottotitolo:"I nostri cocktail", voci:[
       {nome:"Valium", desc:"Vodka al passion fruit, succo di ananas, Passoa, limone.", prezzo:12, all:""},
       {nome:"STG Pepper", desc:"Gin infuso al pepe rosa, succo di limone, purea di fragola, vegetal foamer.", prezzo:12, all:""},
       {nome:"Dark Side", desc:"Mezcal, succo di lime, falernum, cannella, sciroppo d'agave, demerara.", prezzo:12, all:""},

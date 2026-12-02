@@ -111,8 +111,7 @@ window.BONORA_MENU = {
    "id": "chips",
    "carta": "cucina",
    "sale": [
-    "conviviale",
-    "giungla"
+    "conviviale"
    ],
    "titolo": "Chips & Nachos",
    "sottotitolo": "To go with your glass",
@@ -473,8 +472,8 @@ window.BONORA_MENU = {
    "sale": [
     "giungla"
    ],
-   "titolo": "House cocktails",
-   "sottotitolo": "Our own creations",
+   "titolo": "LAB DRINK",
+   "sottotitolo": "Our cocktails",
    "voci": [
     {
      "nome": "Valium",

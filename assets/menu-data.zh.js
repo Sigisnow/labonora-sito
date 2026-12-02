@@ -111,8 +111,7 @@ window.BONORA_MENU = {
    "id": "chips",
    "carta": "cucina",
    "sale": [
-    "conviviale",
-    "giungla"
+    "conviviale"
    ],
    "titolo": "薯片与玉米片",
    "sottotitolo": "佐酒小食",
@@ -473,8 +472,8 @@ window.BONORA_MENU = {
    "sale": [
     "giungla"
    ],
-   "titolo": "本店特调",
-   "sottotitolo": "我们的原创",
+   "titolo": "LAB DRINK",
+   "sottotitolo": "我们的鸡尾酒",
    "voci": [
     {
      "nome": "Valium",

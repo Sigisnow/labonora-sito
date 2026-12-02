@@ -336,7 +336,7 @@ MENU = {
 "Secondi": ("Mains", "主菜"), "I piatti forti": ("The main event", "重头戏"),
 "Contorni": ("Sides", "配菜"), "A completare il piatto": ("To complete your plate", "搭配主菜"),
 "I Dolci": ("Desserts", "甜点"), "C'è sempre posto": ("There's always room", "总还有位置留给甜点"),
-"I Cocktail": ("House cocktails", "本店特调"), "Della casa": ("Our own creations", "我们的原创"),
+"LAB DRINK": ("LAB DRINK", "LAB DRINK"), "I nostri cocktail": ("Our cocktails", "我们的鸡尾酒"),
 "Zero alcol": ("Alcohol-free", "无酒精"), "Tutto il gusto, niente gradi": ("All the taste, none of the alcohol", "只有味道，没有酒精"),
 "Cocktail classic": ("Classic cocktails", "经典鸡尾酒"), "Classici, iconici e senza tempo": ("Classic, iconic and timeless", "经典、标志性、永不过时"),
 "Enoteca": ("Sparkling", "起泡酒"), "Bollicine, al calice": ("By the glass", "按杯"),
