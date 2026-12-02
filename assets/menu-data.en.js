@@ -26,7 +26,7 @@ window.BONORA_MENU = {
    ],
    "titolo": "Apericombo",
    "sottotitolo": "Aperitivo deals",
-   "nota": "With a small beer, a glass of wine or a classic cocktail. With one of our house cocktails +€5.",
+   "nota": "Included: a small beer, a glass of wine or a classic cocktail. With one of our house cocktails +€5.",
    "voci": [
     {
      "nome": "Double mini burger",

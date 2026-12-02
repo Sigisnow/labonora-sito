@@ -319,7 +319,7 @@ SAME = {"html", "La Bonora", "La Conviviale", "Il Salotto", "La Giungla", "La", 
 #     per le voci senza descrizione si aggiunge una breve spiegazione (G = gloss). ---
 MENU = {
 "Apericombo": ("Apericombo", "开胃酒套餐"), "Le formule dell'aperitivo": ("Aperitivo deals", "开胃酒套餐"),
-"Con una birra piccola, un calice di vino o un cocktail classico. Con i nostri cocktail +5 €.": ("With a small beer, a glass of wine or a classic cocktail. With one of our house cocktails +€5.", "含一杯小杯啤酒、一杯葡萄酒或一杯经典鸡尾酒。换成本店特调鸡尾酒加 5 欧元。"),
+"Incluso: una birra piccola, un calice di vino o un cocktail classico. Con i nostri cocktail +5 €.": ("Included: a small beer, a glass of wine or a classic cocktail. With one of our house cocktails +€5.", "包含：一杯小杯啤酒、一杯葡萄酒或一杯经典鸡尾酒。换成本店特调鸡尾酒加 5 欧元。"),
 "Bruschette, formaggio e melanzana alla parmigiana.": ("Bruschetta, cheese and aubergine parmigiana.", "意式烤面包、奶酪和帕尔马焗茄子。"),
 "5 arrosticini e chips.": ("5 lamb skewers and chips.", "5 串羊肉串配薯片。"),
 "Toast, stick di pollo, bruschette, prosciutto, verdure pastellate, montanarine e involtino di verza.": ("Toast, chicken sticks, bruschetta, prosciutto, battered vegetables, montanarine and Savoy cabbage roll.", "吐司、鸡肉条、意式烤面包、火腿、炸蔬菜、Montanarine 炸面团和皱叶甘蓝卷。"),

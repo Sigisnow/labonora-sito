@@ -26,7 +26,7 @@ window.BONORA_MENU = {
    ],
    "titolo": "开胃酒套餐",
    "sottotitolo": "开胃酒套餐",
-   "nota": "含一杯小杯啤酒、一杯葡萄酒或一杯经典鸡尾酒。换成本店特调鸡尾酒加 5 欧元。",
+   "nota": "包含：一杯小杯啤酒、一杯葡萄酒或一杯经典鸡尾酒。换成本店特调鸡尾酒加 5 欧元。",
    "voci": [
     {
      "nome": "Double mini burger",
