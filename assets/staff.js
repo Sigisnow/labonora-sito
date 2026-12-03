@@ -147,7 +147,7 @@
   function set(v, d) { view = v; if (d) day = d; render(); load(); }
   function start() {
     show("#st-app"); view = "giorno"; day = tonight(); render(); load();
-    clearInterval(timer); timer = setInterval(function () { load(true); }, 60000);
+    clearInterval(timer); timer = setInterval(refresh, 60000);
   }
 
   $("#st-login-form").addEventListener("submit", function (e) {
@@ -170,7 +170,9 @@
   $("#st-date").addEventListener("change", function () { if (this.value) set(view === "prossime" ? "giorno" : view, this.value); });
   $("#st-filter").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; filter = b.getAttribute("data-f"); render(); });
   document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("button[data-go]"); if (!b) return; set("giorno", b.getAttribute("data-go")); window.scrollTo(0, 0); });
-  document.addEventListener("visibilitychange", function () { if (!document.hidden && day && (pin || DEMO)) load(true); });
+  /* aggiorna la scheda che si sta guardando: prenotazioni o rubrica */
+  function refresh() { if (!$("#st-rub").hidden) loadClients(true); else load(true); }
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && day && (pin || DEMO)) refresh(); });
 
 
   /* ---------- Rubrica clienti ---------- */
@@ -192,16 +194,15 @@
     if (d < t) d = new Date(y + 1, +m[2] - 1, +m[1], 12);
     return Math.round((d - t) / 86400000);
   }
-  function loadClients(force) {
-    if (clients && !force) { renderClients(); return; }
-    $("#st-rlist").innerHTML = '<li class="st-empty">Carico…</li>';
+  function loadClients(quiet) {
+    if (clients) renderClients(); else $("#st-rlist").innerHTML = '<li class="st-empty">Carico…</li>';
     if (DEMO) { clients = demoClients(); renderClients(); return; }
     fetch(API + "?action=clients&pin=" + encodeURIComponent(pin) + "&t=" + Date.now()).then(function (r) { return r.json(); }).then(function (res) {
       if (!res.ok && res.error === "pin") { store.del("bonora-pin"); pin = ""; show("#st-login"); $("#st-pin-err").hidden = false; return; }
       if (!res.ok) throw new Error(res.error);
       if (!res.clienti) { $("#st-rlist").innerHTML = '<li class="st-empty">La rubrica si attiva dopo l\'aggiornamento dello script Google.</li>'; return; }
-      clients = res.clienti; renderClients();
-    }).catch(function () { $("#st-rlist").innerHTML = '<li class="st-empty">Non riesco a leggere la rubrica. Controlla la connessione.</li>'; });
+      clients = res.clienti; renderClients(); stamp();
+    }).catch(function () { if (!quiet || !clients) $("#st-rlist").innerHTML = '<li class="st-empty">Non riesco a leggere la rubrica. Controlla la connessione.</li>'; });
   }
   function renderClients() {
     var q = rq.toLowerCase().replace(/\s+/g, ""), list = clients.filter(function (c) {
@@ -229,7 +230,7 @@
     $$(".st-tabs [role=tab]").forEach(function (b) { b.setAttribute("aria-selected", b.getAttribute("data-tab") === which ? "true" : "false"); });
     $("#st-pren").hidden = which !== "p"; $("#st-rub").hidden = which !== "r";
     store.set("bonora-tab", which);
-    if (which === "r") loadClients();
+    if (which === "r") loadClients(); else load(true);
   }
   $(".st-tabs").addEventListener("click", function (e) { var b = e.target.closest("[data-tab]"); if (b) tab(b.getAttribute("data-tab")); });
   $("#st-q").addEventListener("input", function () { rq = this.value; if (clients) renderClients(); });
