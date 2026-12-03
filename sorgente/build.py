@@ -15,12 +15,22 @@ FONTS = '<link rel="preload" href="assets/fonts/playfair-display-latin-900-norma
 API_URL = os.environ.get("BONORA_API_TEST", "https://script.google.com/macros/s/AKfycbwBWhMcpWKMKW-WkmyquVJ0OcdDrXVG7q4vhqIcb7bNOMID-pIekJxQ5zXmHfZaMXQc/exec")
 WA, WA_TXT, TEL, TEL_TXT = "https://wa.me/393495069530", "349 506 9530", "tel:+390688376508", "06 8837 6508"
 
-SCHEMA = {"@context": "https://schema.org", "@type": "BarOrPub", "name": "La Bonora – Laboratorio di Cibi e Alcolici",
+SCHEMA = {"@context": "https://schema.org", "@type": ["BarOrPub", "Restaurant"], "@id": SITE + "/#locale",
+          "name": "La Bonora – Laboratorio di Cibi e Alcolici", "alternateName": "La Bonora",
           "url": SITE + "/", "telephone": "+39 06 8837 6508", "email": "info@labonora.it",
+          "image": [SITE + "/img/n-burger.jpg", SITE + "/img/bancone.jpg", SITE + "/img/ingresso-luci.jpg"],
+          "logo": SITE + "/icons/icon-512.png",
           "address": {"@type": "PostalAddress", "streetAddress": "Largo Appio Claudio 344/348", "postalCode": "00174", "addressLocality": "Roma", "addressRegion": "RM", "addressCountry": "IT"},
+          "geo": {"@type": "GeoCoordinates", "latitude": 41.8546203, "longitude": 12.5639724},
+          "hasMap": "https://www.google.com/maps/place/?q=place_id:ChIJg1xokRWJJRMR7pb60-X4AUU",
           "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "18:00", "closes": "02:00"}],
-          "servesCuisine": ["Romana", "Burger", "Pinsa", "Cocktail"], "acceptsReservations": SITE + "/prenota.html", "hasMenu": SITE + "/menu.html",
+          "priceRange": "10-20 €", "currenciesAccepted": "EUR",
+          "servesCuisine": ["Italiana", "Romana", "Burger", "Pinsa", "Cocktail"],
+          "acceptsReservations": SITE + "/prenota.html", "hasMenu": SITE + "/menu.html",
+          "potentialAction": {"@type": "ReserveAction", "target": {"@type": "EntryPoint", "urlTemplate": SITE + "/prenota.html", "inLanguage": ["it", "en", "zh-Hans"]}, "result": {"@type": "FoodEstablishmentReservation", "name": "Prenota un tavolo"}},
           "sameAs": ["https://www.instagram.com/lab_bonora/", "https://www.facebook.com/labonora/"]}
+ICONS = ('<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">'
+         '<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><link rel="manifest" href="/icons/site.webmanifest"><meta name="theme-color" content="#1D4540">')
 
 def head(title, desc, path, extra=""):
     return f'''<title>{title}</title>
@@ -30,7 +40,7 @@ def head(title, desc, path, extra=""):
 <link rel="canonical" href="{SITE}/{"" if path == "index.html" else path}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:locale" content="it_IT">
 {FONTS}
-<link rel="stylesheet" href="assets/style.css">{extra}'''
+<link rel="stylesheet" href="assets/style.css">{ICONS}{extra}'''
 
 exec(open(os.path.join(ROOT, "pages.py"), encoding="utf-8").read())
 
@@ -130,6 +140,44 @@ def menu_files(dest):
                 "/* Generato dal build da menu-data.js: non modificare a mano. */\nwindow.BONORA_MENU = " + json.dumps(m, ensure_ascii=False, indent=1) + ";\n")
     return missing
 
+# ---- menu scritto nell'HTML (per Google e per chi ha JavaScript spento); site.js poi lo ridisegna uguale ----
+MENU_UI = {"it": ("LAB consiglia", "Allergeni"), "en": ("LAB recommends", "Allergens"), "zh": ("LAB 推荐", "过敏原")}
+_MENU_CACHE = {}
+def menu_data(lang):
+    if lang not in _MENU_CACHE:
+        import subprocess
+        f = os.path.join(DIST, "assets", "menu-data.js" if lang == "it" else f"menu-data.{lang}.js")
+        _MENU_CACHE[lang] = json.loads(subprocess.check_output(["node", "-e", "const w={};new Function('window',require('fs').readFileSync(process.argv[1],'utf8'))(w);process.stdout.write(JSON.stringify(w.BONORA_MENU))", f]))
+    return _MENU_CACHE[lang]
+
+def render_menu(html, lang):
+    import html as H
+    M = menu_data(lang); firma, allt = MENU_UI[lang]; img = "img/" if lang == "it" else "../img/"
+    e = lambda x: H.escape(str(x), quote=True)
+    def price(p): return "—" if p is None else "€ " + str(p)
+    def item(v):
+        meta = []
+        if v.get("all") == "verifica": meta.append("<span>allergeni in verifica</span>")
+        elif v.get("all"): meta.append(f'<span title="{allt}">{e(v["all"])}</span>')
+        stamp = f'<img class="stamp" src="{img}lab-consiglia.png" alt="" title="{firma}" width="44">' if v.get("firma") else ""
+        return (f'<div class="item"><div class="item-head"><span class="item-name">{e(v["nome"])}' + (f'<span class="sr"> · {firma}</span>' if v.get("firma") else "") +
+                f'</span><span class="item-dots{" has-stamp" if v.get("firma") else ""}" aria-hidden="true">{stamp}</span><span class="item-price">{price(v.get("prezzo"))}</span></div>' +
+                (f'<p class="item-desc">{e(v["desc"])}</p>' if v.get("desc") else "") + (f'<div class="item-meta">{"".join(meta)}</div>' if meta else "") + "</div>")
+    def section(x):
+        return (f'<section class="menu-sec" aria-labelledby="m-{x["id"]}"><p class="kick wine">{e(x["sottotitolo"])}</p><h3 id="m-{x["id"]}">{e(x["titolo"])}</h3>' +
+                (f'<p class="menu-nota">{e(x["nota"])}</p>' if x.get("nota") else "") + "".join(item(v) for v in x["voci"]) + "</section>")
+    def columns(secs, n):
+        w = [len(x["voci"]) + 3 for x in secs]; total = sum(w); cols = [[]]; acc = 0
+        for i, x in enumerate(secs):
+            if cols[-1] and n - len(cols) > 0 and acc + w[i] / 2 > total * len(cols) / n: cols.append([])
+            cols[-1].append(section(x)); acc += w[i]
+        return "".join(f'<div class="menu-col">{"".join(c)}</div>' for c in cols)
+    def fill(m):
+        tag = m.group(1); key = re.search(r'data-menu="([^"]+)"', tag).group(1); n = int(re.search(r'data-cols="(\d)"', tag).group(1))
+        secs = [x for x in M["sezioni"] if key[5:] in x["sale"]] if key.startswith("sala:") else [x for x in M["sezioni"] if x["carta"] == key]
+        return f'<div class="menu-grid{" two" if n == 2 else ""}" data-menu="{key}" data-cols="{n}">{columns(secs, n)}</div>'
+    return re.sub(r'(<div[^>]*data-menu="[^"]+"[^>]*>).*?</div>(?=\s*(?:</section>|<p class="note-line))', fill, html, flags=re.S)
+
 def bust(html):
     """Aggiunge ?v=<impronta> a fogli di stile e script: dopo ogni aggiornamento il browser li riscarica."""
     import hashlib
@@ -144,6 +192,7 @@ def bust(html):
 def build():
     for d in (DIST, ART):
         shutil.rmtree(d, ignore_errors=True); shutil.copytree(os.path.join(SRC, "assets"), os.path.join(d, "assets")); shutil.copytree(os.path.join(SRC, "img"), os.path.join(d, "img"))
+        shutil.copytree(os.path.join(SRC, "icons"), os.path.join(d, "icons")); shutil.copy(os.path.join(SRC, "icons", "favicon.ico"), os.path.join(d, "favicon.ico"))
         for l in LANGS: os.makedirs(os.path.join(d, l), exist_ok=True)
     def doc(h, b, sc, live=False):
         gh, gb = (GTM_HEAD, GTM_BODY) if live else ("", "")
@@ -155,9 +204,9 @@ def build():
             it = doc(h, b, scripts(path, api), live=bool(api) and path != "staff.html")
             if path == "staff.html":
                 open(os.path.join(d, path), "w", encoding="utf-8").write(bust(it)); continue
-            open(os.path.join(d, path), "w", encoding="utf-8").write(bust(lang_links(it, "it", path)))
+            open(os.path.join(d, path), "w", encoding="utf-8").write(bust(render_menu(lang_links(it, "it", path), "it")))
             for l in LANGS:
-                open(os.path.join(d, l, path), "w", encoding="utf-8").write(bust(lang_links(translate_doc(it, l, path, missing), l, path)))
+                open(os.path.join(d, l, path), "w", encoding="utf-8").write(bust(render_menu(lang_links(translate_doc(it, l, path, missing), l, path), l)))
     if LAUNCH: unblock()
     extras()
     print("pagine:", ", ".join(PAGES), "· lingue: it, " + ", ".join(LANGS), "· LANCIO" if LAUNCH else "· demo (noindex)")

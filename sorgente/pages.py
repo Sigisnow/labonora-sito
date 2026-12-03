@@ -17,8 +17,10 @@ OTHER = [("menu.html", "Menu"), ("locale.html", "Il locale"), ("eventi.html", "E
 def photo(name, alt, cap=None, pos="center", sizes="(max-width:760px) 100vw, 50vw", cls="", style=""):
     c = f'<figcaption>{cap}</figcaption>' if cap else ""
     st = f' style="{style}"' if style else ""
-    return (f'<figure class="photo {cls}"{st}><img src="img/{name}-s.jpg" srcset="img/{name}-s.jpg 800w, img/{name}.jpg 1600w" '
-            f'sizes="{sizes}" alt="{alt}" loading="lazy" decoding="async" style="object-position:{pos}">{c}</figure>')
+    # WebP (più leggero) con JPG di riserva per i browser vecchi
+    return (f'<figure class="photo {cls}"{st}><picture><source type="image/webp" srcset="img/{name}-s.webp 800w, img/{name}.webp 1600w" sizes="{sizes}">'
+            f'<img src="img/{name}-s.jpg" srcset="img/{name}-s.jpg 800w, img/{name}.jpg 1600w" '
+            f'sizes="{sizes}" alt="{alt}" loading="lazy" decoding="async" style="object-position:{pos}"></picture>{c}</figure>')
 
 def header(cur):
     want = "".join(f'<a href="{s["file"]}"{" aria-current=" + chr(34) + "page" + chr(34) if s["file"] == cur else ""}><span>{s["want"]}</span><small>{s["name"]}</small></a>' for s in SOULS)
