@@ -343,12 +343,14 @@ PAGES["disdici.html"] = (head("Disdici la prenotazione · La Bonora", "Disdici l
 LINK_UTILI = [
     ("📝", "Spese", "Modulo Google per caricare una spesa", "https://forms.gle/815oT8VD1MoverPn9"),
     ("🕐", "Turni", "Modulo Google per segnare i turni", "https://forms.gle/CnPdvxax7qXCtMus6"),
-    ("📅", "Agenda", "", ""),
+    ("📅", "Agenda prenotazioni", "Chi ha prenotato, giorno per giorno", "tab:p"),
 ]
 def links_utili():
     out = []
     for ico, nome, desc, url in LINK_UTILI:
         body = f'<span class="ico" aria-hidden="true">{ico}</span><span><b>{nome}</b>' + (f'<small>{desc}</small>' if desc else '') + '</span>'
+        if url.startswith("tab:"):  # apre una scheda di questa stessa pagina
+            out.append(f'<li><button type="button" class="st-lnk" data-goto="{url[4:]}">{body}<span class="go" aria-hidden="true">→</span></button></li>'); continue
         out.append(f'<li><a class="st-lnk" href="{url}" target="_blank" rel="noopener">{body}<span class="go" aria-hidden="true">↗</span></a></li>' if url
                    else f'<li><span class="st-lnk off">{body}<small class="go">link in arrivo</small></span></li>')
     return "".join(out)

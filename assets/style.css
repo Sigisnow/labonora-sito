@@ -578,3 +578,4 @@ html[lang^=zh] body{line-height:1.7}
 .st-lnk .go{margin-left:auto;font-size:22px}
 .st-lnk.off{opacity:.45;border-style:dashed}
 .st-lnk.off .go{font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+button.st-lnk{width:100%;text-align:left;font:inherit;cursor:pointer}

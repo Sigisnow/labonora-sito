@@ -233,6 +233,7 @@
     store.set("bonora-tab", which);
     if (which === "r") loadClients(); else if (which === "p") load(true);
   }
+  $(".st-links").addEventListener("click", function (e) { var b = e.target.closest("[data-goto]"); if (b) { tab(b.getAttribute("data-goto")); window.scrollTo(0, 0); } });
   $(".st-tabs").addEventListener("click", function (e) { var b = e.target.closest("[data-tab]"); if (b) tab(b.getAttribute("data-tab")); });
   $("#st-q").addEventListener("input", function () { rq = this.value; if (clients) renderClients(); });
   $("#st-rfilter").addEventListener("click", function (e) { var b = e.target.closest("[data-rf]"); if (!b) return; rf = b.getAttribute("data-rf"); if (clients) renderClients(); });
