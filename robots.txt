@@ -1,5 +1,0 @@
-User-agent: *
-Disallow: /staff.html
-Disallow: /disdici.html
-
-Sitemap: https://www.labonora.it/sitemap.xml

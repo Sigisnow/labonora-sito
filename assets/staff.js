@@ -172,7 +172,7 @@
   $("#st-filter").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; filter = b.getAttribute("data-f"); render(); });
   document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("button[data-go]"); if (!b) return; set("giorno", b.getAttribute("data-go")); window.scrollTo(0, 0); });
   /* aggiorna la scheda che si sta guardando: prenotazioni o rubrica */
-  function refresh() { if (!$("#st-rub").hidden) loadClients(true); else load(true); }
+  function refresh() { if (!$("#st-rub").hidden) loadClients(true); else if (!$("#st-pren").hidden) load(true); }
   document.addEventListener("visibilitychange", function () { if (!document.hidden && day && (pin || DEMO)) refresh(); });
 
 
@@ -229,9 +229,9 @@
   }
   function tab(which) {
     $$(".st-tabs [role=tab]").forEach(function (b) { b.setAttribute("aria-selected", b.getAttribute("data-tab") === which ? "true" : "false"); });
-    $("#st-pren").hidden = which !== "p"; $("#st-rub").hidden = which !== "r";
+    $("#st-pren").hidden = which !== "p"; $("#st-rub").hidden = which !== "r"; $("#st-link").hidden = which !== "l";
     store.set("bonora-tab", which);
-    if (which === "r") loadClients(); else load(true);
+    if (which === "r") loadClients(); else if (which === "p") load(true);
   }
   $(".st-tabs").addEventListener("click", function (e) { var b = e.target.closest("[data-tab]"); if (b) tab(b.getAttribute("data-tab")); });
   $("#st-q").addEventListener("input", function () { rq = this.value; if (clients) renderClients(); });
