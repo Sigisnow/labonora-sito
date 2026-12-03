@@ -343,7 +343,7 @@ PAGES["disdici.html"] = (head("Disdici la prenotazione · La Bonora", "Disdici l
 LINK_UTILI = [
     ("📝", "Spese", "Modulo Google per caricare una spesa", "https://forms.gle/815oT8VD1MoverPn9"),
     ("🕐", "Turni", "Modulo Google per segnare i turni", "https://forms.gle/CnPdvxax7qXCtMus6"),
-    ("📅", "Agenda prenotazioni", "Chi ha prenotato, giorno per giorno", "tab:p"),
+    ("📅", "Prenotazioni staff", "Chi ha prenotato, giorno per giorno", "tab:p"),
 ]
 def links_utili():
     out = []
