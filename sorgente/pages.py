@@ -327,6 +327,18 @@ page("privacy.html", "Privacy e cookie · La Bonora", "Informativa privacy e coo
 <p class="note-line">Ultimo aggiornamento: dicembre 2026.</p>
 </div></div>''')
 
+# ---------------- DISDETTA (raggiunta solo dal link nell'email di conferma) ----------------
+PAGES["disdici.html"] = (head("Disdici la prenotazione · La Bonora", "Disdici la tua prenotazione a La Bonora.", "disdici.html"), f'''<header class="top"><div class="wrap">
+<a class="logo" href="index.html">La Bonora<small>Laboratorio di Cibi e Alcolici</small></a></div></header>
+<main class="wrap dis">
+<p class="kick wine">La tua prenotazione</p>
+<h1 class="d" id="dis-t">Un attimo…</h1>
+<p class="lead" id="dis-p">Sto cercando la tua prenotazione.</p>
+<div class="dis-box" id="dis-box" hidden></div>
+<div class="btns" id="dis-btns" hidden><button class="btn fill" type="button" id="dis-ok">Sì, disdici</button><a class="btn" href="index.html">No, ci vediamo</a></div>
+<p class="dis-help">Per cambiare giorno, orario o numero di persone scrivici su <a href="{WA}">WhatsApp {WA_TXT}</a> o chiama lo <a href="{TEL}">{TEL_TXT}</a>.</p>
+</main>''')
+
 # ---------------- STAFF (non collegata dal sito) ----------------
 PAGES["staff.html"] = (head("Prenotazioni · Staff La Bonora", "Area riservata allo staff.", "staff.html"), '''<main class="staff">
 <header class="st-top"><div class="wrap st-bar"><span class="brand">La Bonora</span><span class="sub">prenotazioni</span><button type="button" id="st-logout" hidden>Esci</button></div></header>
@@ -343,7 +355,7 @@ PAGES["staff.html"] = (head("Prenotazioni · Staff La Bonora", "Area riservata a
 <div class="st-nav"><h1 id="st-day"></h1><div class="st-step" id="st-step"><button type="button" id="st-prev">←</button><input type="date" id="st-date" aria-label="Scegli la data"><button type="button" id="st-next">→</button></div></div>
 <div class="st-sum" id="st-sum"></div>
 <p class="st-later" id="st-later"></p>
-<div id="st-filter" role="group" aria-label="Filtra"><button type="button" data-f="tutte">Tutte</button><button type="button" data-f="pending">In attesa</button><button type="button" data-f="ok">Accettate</button><button type="button" data-f="no">Rifiutate</button></div>
+<div id="st-filter" role="group" aria-label="Filtra"><button type="button" data-f="tutte">Tutte</button><button type="button" data-f="pending">In attesa</button><button type="button" data-f="ok">Accettate</button><button type="button" data-f="no">Rifiutate</button><button type="button" data-f="annul">Disdette</button></div>
 <ol id="st-list"></ol>
 </div>
 <div id="st-rub" hidden>

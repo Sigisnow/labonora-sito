@@ -5,6 +5,7 @@
  * Proprietà dello script (Impostazioni progetto > Proprietà script):
  *   TELEGRAM_TOKEN   il token del bot, dato da @BotFather
  *   STAFF_PIN        il codice per la dashboard e per collegare Telegram (almeno 6 cifre)
+ * Dopo un aggiornamento dello script conviene rieseguire setup(): non tocca i dati, aggiorna intestazioni e colori.
  * Se nel foglio Clienti ci sono doppioni (stesso cellulare su più righe), eseguire unisciDoppioni().
  * Da eseguire a mano, una volta:
  *   1. setup()            crea i fogli, i colori e le chiavi interne
@@ -15,8 +16,9 @@
 var TZ = "Europe/Rome";
 var FOGLIO_P = "Prenotazioni", FOGLIO_C = "Clienti";
 var COL_P = ["ID", "Ricevuta", "Data", "Ora", "Nome", "Telefono", "Email", "Persone", "Momento", "Dove", "Note", "Stato", "Deciso da", "Deciso il", "Compleanno", "Marketing", "Fonte", "Telegram"];
-var COL_C = ["Telefono", "Nome", "Email", "Compleanno", "Marketing", "Consenso il", "Primo contatto", "Ultima richiesta", "Ultima visita", "Richieste", "Accettate", "Rifiutate"];
-var STATO = { attesa: "In attesa", ok: "Accettata", no: "Rifiutata" };
+var COL_C = ["Telefono", "Nome", "Email", "Compleanno", "Marketing", "Consenso il", "Primo contatto", "Ultima richiesta", "Ultima visita", "Richieste", "Accettate", "Rifiutate", "Disdette"];
+var STATO = { attesa: "In attesa", ok: "Accettata", no: "Rifiutata", annul: "Annullata" };
+var SITO = "https://www.labonora.it";
 var LOCALE = { nome: "La Bonora", indirizzo: "Largo Appio Claudio 344/348, Roma", tel: "06 8837 6508", waTxt: "349 506 9530", email: "info@labonora.it" };
 var MOMENTI = { aperitivo: "Aperitivo", cena: "Cena", dopocena: "Dopocena", tutto: "Serata intera" };
 var DOVE = { dentro: "dentro", fuori: "fuori nel patio", indifferente: "dentro o fuori" };
@@ -35,15 +37,16 @@ function setup() {
   var sp = foglio(book, FOGLIO_P, COL_P), sc = foglio(book, FOGLIO_C, COL_C);
   // tutto testo, tranne le persone e i contatori: così telefoni e date non vengono "corretti" da Fogli
   sp.getRange("A:Q").setNumberFormat("@"); sp.getRange("H:H").setNumberFormat("0");
-  sc.getRange("A:I").setNumberFormat("@"); sc.getRange("J:L").setNumberFormat("0");
+  sc.getRange("A:I").setNumberFormat("@"); sc.getRange("J:M").setNumberFormat("0");
   [70, 120, 90, 55, 160, 130, 190, 70, 100, 110, 220, 95, 90, 120, 85, 80, 60, 120].forEach(function (w, i) { sp.setColumnWidth(i + 1, w); });
 
-  // righe colorate per stato: gialla in attesa, verde accettata, rossa rifiutata
+  // righe colorate per stato: gialla in attesa, verde accettata, rossa rifiutata, grigia disdetta
   var r = sp.getRange("A2:R"), col = "$L2";
   sp.setConditionalFormatRules([
     SpreadsheetApp.newConditionalFormatRule().whenFormulaSatisfied("=" + col + "=\"" + STATO.attesa + "\"").setBackground("#FBF1CF").setRanges([r]).build(),
     SpreadsheetApp.newConditionalFormatRule().whenFormulaSatisfied("=" + col + "=\"" + STATO.ok + "\"").setBackground("#DCEFE2").setRanges([r]).build(),
-    SpreadsheetApp.newConditionalFormatRule().whenFormulaSatisfied("=" + col + "=\"" + STATO.no + "\"").setBackground("#F6D9D6").setRanges([r]).build()
+    SpreadsheetApp.newConditionalFormatRule().whenFormulaSatisfied("=" + col + "=\"" + STATO.no + "\"").setBackground("#F6D9D6").setRanges([r]).build(),
+    SpreadsheetApp.newConditionalFormatRule().whenFormulaSatisfied("=" + col + "=\"" + STATO.annul + "\"").setBackground("#E4E2DE").setFontColor("#77736C").setStrikethrough(true).setRanges([r]).build()
   ]);
   var vuoto = book.getSheetByName("Foglio1") || book.getSheetByName("Sheet1");
   if (vuoto && vuoto.getLastRow() === 0 && book.getSheets().length > 2) book.deleteSheet(vuoto);
@@ -77,6 +80,7 @@ function doPost(e) {
   try {
     var d = JSON.parse((e && e.postData && e.postData.contents) || "{}");
     if (d.action === "book") return json(prenota(d));
+    if (d.action === "cancel") return json(disdici(d.id, d.k));
     return json({ ok: false, error: "Richiesta non valida." });
   } catch (err) {
     console.error(err);
@@ -94,6 +98,7 @@ function doGet(e) {
     if (!pinOk(q.pin)) return json({ ok: false, error: "pin" });
     return json({ ok: true, clienti: rubrica() });
   }
+  if (q.action === "booking") return json(perCliente(q.id, q.k));
   return json({ ok: true, servizio: "La Bonora prenotazioni" });
 }
 
@@ -146,7 +151,7 @@ function cliente(b) {
   var r = rigaCliente(sc, b.telefono);
   var oggi = adesso().slice(0, 10);
   if (!r) {
-    sc.appendRow(["'" + b.telefono, b.nome, b.email, b.compleanno, b.marketing ? "Sì" : "No", b.marketing ? oggi : "", oggi, b.data, "", 1, 0, 0]);
+    sc.appendRow(["'" + b.telefono, b.nome, b.email, b.compleanno, b.marketing ? "Sì" : "No", b.marketing ? oggi : "", oggi, b.data, "", 1, 0, 0, 0]);
     return 0;
   }
   var v = sc.getRange(r, 1, 1, COL_C.length).getValues()[0];
@@ -194,9 +199,76 @@ function mailCliente(b) {
   var ok = b.stato === STATO.ok;
   var oggetto = ok ? "Tavolo confermato · La Bonora, " + quando : "La tua richiesta a La Bonora, " + quando;
   var corpo = ok
-    ? "<p>Ciao " + esc(b.nome) + ",</p><p>il tuo tavolo è confermato: <b>" + quando + "</b>, " + b.persone + (b.persone == 1 ? " persona" : " persone") + ", " + MOMENTI[b.momento].toLowerCase() + ", " + DOVE[b.dove] + ".</p><p>Se cambia qualcosa scrivici su WhatsApp al " + LOCALE.waTxt + " o chiama lo " + LOCALE.tel + ".</p>"
+    ? "<p>Ciao " + esc(b.nome) + ",</p><p>il tuo tavolo è confermato: <b>" + quando + "</b>, " + b.persone + (b.persone == 1 ? " persona" : " persone") + ", " + MOMENTI[b.momento].toLowerCase() + ", " + DOVE[b.dove] + ".</p><p>Se cambia qualcosa scrivici su WhatsApp al " + LOCALE.waTxt + " o chiama lo " + LOCALE.tel + ".</p>" +
+      "<p>Non riesci più a venire? <a href=\"" + linkDisdetta(b) + "\">Disdici la prenotazione</a>: il tavolo torna libero per qualcun altro.</p>"
     : "<p>Ciao " + esc(b.nome) + ",</p><p>ci dispiace: per " + quando + " non abbiamo posto.</p><p>Scrivici su WhatsApp al " + LOCALE.waTxt + ": proviamo a trovarti un altro orario.</p>";
   MailApp.sendEmail({ to: b.email, subject: oggetto, htmlBody: corpo + firma, name: "La Bonora", replyTo: LOCALE.email });
+}
+
+/* ---------------- disdetta dal cliente (link nell'email di conferma) ---------------- */
+
+/* firma del link: solo chi ha ricevuto l'email può disdire quella prenotazione */
+function chiaveDisdetta(id) {
+  var sig = Utilities.computeHmacSha256Signature("disdici:" + id, prop("WEBHOOK_SECRET"));
+  return sig.slice(0, 12).map(function (x) { return ("0" + (x & 255).toString(16)).slice(-2); }).join("");
+}
+function linkDisdetta(b) { return SITO + "/disdici.html?id=" + b.id + "&k=" + chiaveDisdetta(b.id); }
+function firmaOk(id, k) { return /^\d+$/.test(String(id || "")) && !!k && String(k) === chiaveDisdetta(+id); }
+function passata(b) { return b.data + " " + pad(b.ora) < adesso().slice(0, 10) + " " + pad(adesso().slice(11)); }
+
+function trovaRiga(sp, id) {
+  var f = sp.getRange("A:A").createTextFinder(String(id)).matchEntireCell(true).findNext();
+  return f ? f.getRow() : 0;
+}
+
+/* cosa vede il cliente sulla pagina di disdetta, prima di confermare */
+function perCliente(id, k) {
+  if (!firmaOk(id, k)) return { ok: false, error: "link" };
+  var sp = libro().getSheetByName(FOGLIO_P), r = trovaRiga(sp, +id);
+  if (!r) return { ok: false, error: "link" };
+  var b = daRiga(sp.getRange(r, 1, 1, COL_P.length).getValues()[0]);
+  return { ok: true, nome: b.nome.split(" ")[0], quando: cap(quandoTxt(b.data)), ora: b.ora, persone: b.persone, stato: b.stato, passata: passata(b) };
+}
+
+function disdici(id, k) {
+  if (!firmaOk(id, k)) return { ok: false, error: "link" };
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  var b;
+  try {
+    var sp = libro().getSheetByName(FOGLIO_P), r = trovaRiga(sp, +id);
+    if (!r) return { ok: false, error: "link" };
+    b = daRiga(sp.getRange(r, 1, 1, COL_P.length).getValues()[0]);
+    if (b.stato === STATO.annul) return { ok: true, gia: true };
+    if (b.stato === STATO.no) return { ok: false, error: "rifiutata" };
+    if (passata(b)) return { ok: false, error: "passata" };
+    var era = b.stato;
+    b.stato = STATO.annul; b.decisoDa = "Cliente"; b.decisoIl = adesso();
+    sp.getRange(r, 12, 1, 3).setValues([[b.stato, b.decisoDa, b.decisoIl]]);
+    var sc = libro().getSheetByName(FOGLIO_C);
+    if (!sc.getRange(1, 13).getValue()) sc.getRange(1, 13).setValue("Disdette");
+    var rc = rigaCliente(sc, b.telefono);
+    if (rc) {
+      sc.getRange(rc, 13).setValue((+sc.getRange(rc, 13).getValue() || 0) + 1);
+      if (era === STATO.ok) sc.getRange(rc, 11).setValue(Math.max((+sc.getRange(rc, 11).getValue() || 0) - 1, 0)); // non conta più come visita
+    }
+  } finally { lock.releaseLock(); }
+  try { aggiornaMessaggi(b); avvisaDisdetta(b); } catch (err) { console.error("Telegram: " + err); }
+  try { mailDisdetta(b); } catch (err) { console.error("Email: " + err); }
+  return { ok: true };
+}
+
+function avvisaDisdetta(b) {
+  if (!prop("TELEGRAM_TOKEN")) return;
+  var t = "⚪ <b>Disdetta #" + b.id + "</b>\n<b>" + esc(b.nome) + "</b> ha disdetto: " + quandoTxt(b.data) + " alle <b>" + b.ora + "</b>, " + b.persone + (b.persone == 1 ? " persona" : " persone") + ".\nIl tavolo è di nuovo libero.";
+  chatList().forEach(function (c) { tg("sendMessage", { chat_id: c, text: t, parse_mode: "HTML", disable_web_page_preview: true }); });
+}
+
+function mailDisdetta(b) {
+  if (!b.email) return;
+  var quando = quandoTxt(b.data) + " alle " + b.ora;
+  MailApp.sendEmail({ to: b.email, subject: "Prenotazione disdetta · La Bonora, " + quando, name: "La Bonora", replyTo: LOCALE.email,
+    htmlBody: "<p>Ciao " + esc(b.nome.split(" ")[0]) + ",</p><p>abbiamo disdetto la tua prenotazione di <b>" + quando + "</b>. Grazie per avercelo fatto sapere.</p><p>Quando vuoi tornare, prenoti da <a href=\"" + SITO + "/prenota.html\">labonora.it</a>.</p>" +
+      "<p>A presto,<br>La Bonora · Laboratorio di Cibi e Alcolici<br>" + LOCALE.indirizzo + "<br>WhatsApp " + LOCALE.waTxt + " · Tel. " + LOCALE.tel + "</p>" });
 }
 
 /* ---------------- Telegram ---------------- */
@@ -255,8 +327,8 @@ function aggiornaMessaggi(b) {
 }
 
 function testoTg(b, visite) {
-  var pallino = b.stato === STATO.ok ? "🟢" : b.stato === STATO.no ? "🔴" : "🟡";
-  var titolo = b.stato === STATO.ok ? "Accettata" : b.stato === STATO.no ? "Rifiutata" : "Nuova richiesta";
+  var pallino = icona(b.stato);
+  var titolo = b.stato === STATO.ok ? "Accettata" : b.stato === STATO.no ? "Rifiutata" : b.stato === STATO.annul ? "Disdetta" : "Nuova richiesta";
   var righe = [
     pallino + " <b>" + titolo + " #" + b.id + "</b>",
     "<b>" + esc(b.nome) + "</b> · " + b.persone + (b.persone == 1 ? " persona" : " persone"),
@@ -267,13 +339,15 @@ function testoTg(b, visite) {
   if (b.note) righe.push("📝 " + esc(b.note));
   if (b.compleanno) righe.push("🎂 compleanno " + b.compleanno + (compieQuelGiorno(b) ? " · <b>compie gli anni quel giorno</b>" : ""));
   if (visite) righe.push("👤 ha già prenotato " + visite + (visite == 1 ? " volta" : " volte"));
-  if (b.stato !== STATO.attesa) righe.push("\n" + (b.stato === STATO.ok ? "✅" : "❌") + " " + b.stato + " da " + esc(b.decisoDa) + " alle " + String(b.decisoIl).slice(11, 16) + (b.email ? " · email inviata" : " · nessuna email, scrivigli su WhatsApp"));
+  if (b.stato === STATO.annul) righe.push("\n⚪ Disdetta dal cliente alle " + String(b.decisoIl).slice(11, 16) + " · tavolo libero");
+  else if (b.stato !== STATO.attesa) righe.push("\n" + (b.stato === STATO.ok ? "✅" : "❌") + " " + b.stato + " da " + esc(b.decisoDa) + " alle " + String(b.decisoIl).slice(11, 16) + (b.email ? " · email inviata" : " · nessuna email, scrivigli su WhatsApp"));
   return righe.join("\n");
 }
 
 function tasti(b) {
   var nome = b.nome.split(" ")[0], quando = quandoTxt(b.data) + " alle " + b.ora;
   var testo = b.stato === STATO.ok ? "Ciao " + nome + ", ti confermiamo il tavolo per " + b.persone + " " + quando + " a La Bonora. A presto!"
+    : b.stato === STATO.annul ? "Ciao " + nome + ", abbiamo ricevuto la tua disdetta per " + quando + ". Ti aspettiamo un'altra volta!"
     : b.stato === STATO.no ? "Ciao " + nome + ", purtroppo " + quando + " siamo al completo. Se vuoi ti proponiamo un altro orario."
     : "Ciao " + nome + ", ti scriviamo da La Bonora per la tua richiesta di " + quando + ".";
   var wa = [{ text: "💬 WhatsApp al cliente", url: "https://wa.me/" + b.telefono.replace(/\D/g, "") + "?text=" + encodeURIComponent(testo) }];
@@ -286,8 +360,10 @@ function riepilogo(giorno) {
   if (!l.length) return "Nessuna prenotazione per " + quandoTxt(giorno) + ".";
   var tot = function (s) { return l.filter(function (b) { return b.stato === s; }).reduce(function (a, b) { return a + (+b.persone || 0); }, 0); };
   return cap(quandoTxt(giorno)) + ": " + tot(STATO.ok) + " coperti confermati, " + tot(STATO.attesa) + " in attesa\n\n" +
-    l.map(function (b) { return (b.stato === STATO.ok ? "🟢" : b.stato === STATO.no ? "🔴" : "🟡") + " " + b.ora + "  " + b.nome + " · " + b.persone + " · " + MOMENTI[b.momento].toLowerCase(); }).join("\n");
+    l.map(function (b) { return icona(b.stato) + " " + b.ora + "  " + b.nome + " · " + b.persone + " · " + MOMENTI[b.momento].toLowerCase(); }).join("\n");
 }
+
+function icona(s) { return s === STATO.ok ? "🟢" : s === STATO.no ? "🔴" : s === STATO.annul ? "⚪" : "🟡"; }
 
 function reply(chat, text) { tg("sendMessage", { chat_id: chat, text: text }); }
 
@@ -331,7 +407,7 @@ function clientiUniti() {
     var k = chiaveTel(v[0]); if (!k) return;
     var c = { telefono: mostraTel(v[0]), nome: String(v[1]), email: String(v[2]), compleanno: testo(v[3], "dd/MM"), marketing: v[4] === "Sì" || v[4] === true,
       consensoIl: testo(v[5], "yyyy-MM-dd"), primo: testo(v[6], "yyyy-MM-dd"), ultimaRichiesta: testo(v[7], "yyyy-MM-dd"), ultimaVisita: testo(v[8], "yyyy-MM-dd"),
-      richieste: +v[9] || 0, accettate: +v[10] || 0, rifiutate: +v[11] || 0 };
+      richieste: +v[9] || 0, accettate: +v[10] || 0, rifiutate: +v[11] || 0, disdette: +v[12] || 0 };
     var o = per[k];
     if (!o) { per[k] = c; ordine.push(k); return; }
     if (c.ultimaRichiesta >= o.ultimaRichiesta) { if (c.nome) o.nome = c.nome; if (c.email) o.email = c.email; }
@@ -341,7 +417,7 @@ function clientiUniti() {
     if (c.primo && (!o.primo || c.primo < o.primo)) o.primo = c.primo;
     if (c.ultimaRichiesta > o.ultimaRichiesta) o.ultimaRichiesta = c.ultimaRichiesta;
     if (c.ultimaVisita > o.ultimaVisita) o.ultimaVisita = c.ultimaVisita;
-    o.richieste += c.richieste; o.accettate += c.accettate; o.rifiutate += c.rifiutate;
+    o.richieste += c.richieste; o.accettate += c.accettate; o.rifiutate += c.rifiutate; o.disdette += c.disdette;
   });
   return ordine.map(function (k) { return per[k]; });
 }
@@ -354,7 +430,7 @@ function unisciDoppioni() {
   var lista = clientiUniti();
   if (prima) sc.getRange(2, 1, prima, COL_C.length).clearContent();
   if (lista.length) sc.getRange(2, 1, lista.length, COL_C.length).setValues(lista.map(function (c) {
-    return ["'" + c.telefono, c.nome, c.email, c.compleanno, c.marketing ? "Sì" : "No", c.consensoIl, c.primo, c.ultimaRichiesta, c.ultimaVisita, c.richieste, c.accettate, c.rifiutate];
+    return ["'" + c.telefono, c.nome, c.email, c.compleanno, c.marketing ? "Sì" : "No", c.consensoIl, c.primo, c.ultimaRichiesta, c.ultimaVisita, c.richieste, c.accettate, c.rifiutate, c.disdette];
   }));
   Logger.log("Clienti: da " + prima + " righe a " + lista.length + ".");
 }

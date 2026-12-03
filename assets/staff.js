@@ -9,7 +9,7 @@
   var MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
   var MOM = { aperitivo: "Aperitivo", cena: "Cena", dopocena: "Dopocena", tutto: "Serata intera" };
   var DOVE = { dentro: "Dentro", fuori: "Fuori, patio", indifferente: "Dentro o fuori" };
-  var CLS = { "In attesa": "pending", "Accettata": "ok", "Rifiutata": "no" };
+  var CLS = { "In attesa": "pending", "Accettata": "ok", "Rifiutata": "no", "Annullata": "annul" };
   var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
                 set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
                 del: function (k) { try { localStorage.removeItem(k); } catch (e) {} } };
@@ -48,12 +48,12 @@
     var people = [["Giulia Ferri", 4, "aperitivo", "fuori", "19:30"], ["Marco Rinaldi", 2, "cena", "dentro", "20:30"], ["Sara Conti", 6, "cena", "indifferente", "21:00"],
       ["Luca Bianchi", 12, "tutto", "dentro", "21:30"], ["Andrea Russo", 3, "dopocena", "fuori", "22:30"], ["Elisa Marino", 2, "cena", "dentro", "21:00"],
       ["Paolo Greco", 5, "aperitivo", "dentro", "19:00"], ["Chiara Gallo", 8, "cena", "fuori", "20:00"]];
-    var st = ["Accettata", "Accettata", "In attesa", "Rifiutata", "In attesa", "In attesa", "Accettata", "In attesa"];
+    var st = ["Accettata", "Accettata", "In attesa", "Rifiutata", "In attesa", "Annullata", "Accettata", "In attesa"];
     for (var g = 0; g < 12; g++) {
       for (var i = 0; i < (g % 3) + 1 + (g === 0 ? 2 : 0); i++) {
         var p = people[(g + i) % people.length], s = g > 1 && st[(g + i) % st.length] === "Rifiutata" ? "Accettata" : st[(g + i) % st.length];
         b.push({ id: ++n, data: shift(t, g), ora: p[4], nome: p[0], telefono: "+39333" + (1000000 + n * 7919 % 9000000), email: "", persone: p[1], momento: p[2], dove: p[3],
-          note: g === 0 && i === 1 ? "Anniversario, tavolo tranquillo" : (g === 0 && i === 2 ? "Una persona celiaca" : ""), stato: s, decisoDa: s === "In attesa" ? "" : "Flavio",
+          note: g === 0 && i === 1 ? "Anniversario, tavolo tranquillo" : (g === 0 && i === 2 ? "Una persona celiaca" : ""), stato: s, decisoDa: s === "In attesa" ? "" : s === "Annullata" ? "Cliente" : "Flavio",
           decisoIl: s === "In attesa" ? "" : t + " 17:40", compleanno: g === 0 && i === 2 ? t.slice(8, 10) + "/" + t.slice(5, 7) : "", storico: { richieste: 1 + (i % 3), accettate: i % 3 } });
       }
     }
@@ -79,7 +79,7 @@
   function stamp() { var d = new Date(); $("#st-upd").textContent = (DEMO ? "Anteprima con prenotazioni di esempio · " : "") + "Aggiornato alle " + ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2) + " · si aggiorna da solo ogni minuto"; }
 
   function totals(list) {
-    var t = { ok: { n: 0, p: 0 }, pending: { n: 0, p: 0 }, no: { n: 0, p: 0 } };
+    var t = { ok: { n: 0, p: 0 }, pending: { n: 0, p: 0 }, no: { n: 0, p: 0 }, annul: { n: 0, p: 0 } };
     list.forEach(function (b) { var k = CLS[b.stato] || "pending"; t[k].n++; t[k].p += +b.persone || 0; });
     return t;
   }
@@ -106,7 +106,8 @@
     $("#st-sum").innerHTML =
       '<div class="ok"><b>' + t.ok.p + '</b><span>coperti confermati</span><small>' + t.ok.n + (t.ok.n === 1 ? " tavolo" : " tavoli") + '</small></div>' +
       '<div class="pending"><b>' + t.pending.n + '</b><span>da decidere</span><small>' + t.pending.p + ' persone</small></div>' +
-      '<div class="no"><b>' + t.no.n + '</b><span>rifiutate</span><small>' + t.no.p + ' persone</small></div>';
+      '<div class="no"><b>' + t.no.n + '</b><span>rifiutate</span><small>' + t.no.p + ' persone</small></div>' +
+      '<div class="annul"><b>' + t.annul.n + '</b><span>disdette</span><small>' + t.annul.p + ' persone</small></div>';
 
     // richieste in attesa nei giorni dopo (solo nella vista giorno)
     var later = view === "giorno" ? data.filter(function (b) { return b.data > day && b.stato === "In attesa"; }) : [];
@@ -124,7 +125,7 @@
     $("#st-list").innerHTML = Object.keys(days).sort().map(function (d) {
       var all = inRange.filter(function (b) { return b.data === d; }), tt = totals(all), dn = dayName(d);
       return '<section class="st-dayblock"><h2><button type="button" data-go="' + d + '">' + esc(cap((dn ? dn + ", " : "") + label(d))) + '</button>' +
-        '<span><b class="c-ok">' + tt.ok.p + ' confermati</b>' + (tt.pending.n ? ' · <b class="c-pe">' + tt.pending.n + ' da decidere</b>' : "") + "</span></h2>" +
+        '<span><b class="c-ok">' + tt.ok.p + ' confermati</b>' + (tt.pending.n ? ' · <b class="c-pe">' + tt.pending.n + ' da decidere</b>' : "") + (tt.annul.n ? ' · <b class="c-an">' + tt.annul.n + (tt.annul.n === 1 ? ' disdetta' : ' disdette') + '</b>' : "") + "</span></h2>" +
         '<ol class="st-cards">' + days[d].map(card).join("") + "</ol></section>";
     }).join("");
   }
@@ -133,7 +134,7 @@
     var cls = CLS[b.stato] || "pending", wa = String(b.telefono).replace(/\D/g, "");
     var bday = b.compleanno && b.compleanno === b.data.slice(8, 10) + "/" + b.data.slice(5, 7);
     var visits = b.storico && b.storico.accettate > 1 ? '<span class="st-chip">' + b.storico.accettate + "ª volta da noi</span>" : (b.storico && b.storico.richieste <= 1 ? '<span class="st-chip">prima volta</span>' : "");
-    var who = b.stato === "In attesa" ? "da decidere su Telegram" : (b.stato === "Accettata" ? "accettata" : "rifiutata") + (b.decisoDa ? " da " + esc(b.decisoDa) : "") + (b.decisoIl ? " alle " + esc(String(b.decisoIl).slice(11, 16)) : "");
+    var who = b.stato === "In attesa" ? "da decidere su Telegram" : b.stato === "Annullata" ? "disdetta" + (b.decisoDa === "Cliente" ? " dal cliente" : b.decisoDa ? " da " + esc(b.decisoDa) : "") + (b.decisoIl ? " alle " + esc(String(b.decisoIl).slice(11, 16)) : "") : (b.stato === "Accettata" ? "accettata" : "rifiutata") + (b.decisoDa ? " da " + esc(b.decisoDa) : "") + (b.decisoIl ? " alle " + esc(String(b.decisoIl).slice(11, 16)) : "");
     return '<li class="st-card ' + cls + '">' +
       '<div class="st-time">' + esc(b.ora) + '<small>' + esc(b.persone) + ' pers.</small></div>' +
       '<div class="st-body"><div class="st-head"><h3>' + esc(b.nome) + '</h3><span class="st-state">' + esc(b.stato) + '</span></div>' +
@@ -182,7 +183,7 @@
     return [
       { telefono: "+393331112233", nome: "Giulia Ferri", email: "giulia@example.com", compleanno: dd(4), marketing: true, primo: "2026-11-14", ultimaRichiesta: t, ultimaVisita: t, richieste: 3, accettate: 3, rifiutate: 0 },
       { telefono: "+393401234567", nome: "Marco Rinaldi", email: "", compleanno: "", marketing: false, primo: "2026-11-20", ultimaRichiesta: t, ultimaVisita: t, richieste: 1, accettate: 1, rifiutate: 0 },
-      { telefono: "+393387654321", nome: "Sara Conti", email: "sara@example.com", compleanno: dd(0), marketing: true, primo: "2026-11-12", ultimaRichiesta: t, ultimaVisita: "2026-11-28", richieste: 4, accettate: 3, rifiutate: 1 },
+      { telefono: "+393387654321", nome: "Sara Conti", email: "sara@example.com", compleanno: dd(0), marketing: true, primo: "2026-11-12", ultimaRichiesta: t, ultimaVisita: "2026-11-28", richieste: 5, accettate: 3, rifiutate: 1, disdette: 1 },
       { telefono: "+393209988776", nome: "Luca Bianchi", email: "", compleanno: "02/05", marketing: false, primo: "2026-11-25", ultimaRichiesta: t, ultimaVisita: "", richieste: 1, accettate: 0, rifiutate: 1 },
       { telefono: "+393475551234", nome: "Andrea Russo", email: "andrea@example.com", compleanno: dd(21), marketing: true, primo: "2026-11-30", ultimaRichiesta: t, ultimaVisita: "", richieste: 1, accettate: 0, rifiutate: 0 }
     ];
@@ -220,7 +221,7 @@
       var bd = c.compleanno ? '<span class="st-chip' + (n !== null && n <= 7 ? " bday" : "") + '">🎂 ' + esc(c.compleanno) + (n === 0 ? " · oggi!" : n !== null && n <= 30 ? " · tra " + n + (n === 1 ? " giorno" : " giorni") : "") + "</span>" : "";
       var last = c.ultimaVisita ? "ultima visita " + esc(label(c.ultimaVisita)) : (c.ultimaRichiesta ? "ultima richiesta " + esc(label(c.ultimaRichiesta)) : "");
       return '<li class="st-client"><div class="st-cmain"><h3>' + esc(c.nome) + "</h3>" +
-        '<p class="st-cmeta">' + (c.accettate ? c.accettate + (c.accettate === 1 ? " visita" : " visite") : "nessuna visita confermata") + (last ? " · " + last : "") + "</p>" +
+        '<p class="st-cmeta">' + (c.accettate ? c.accettate + (c.accettate === 1 ? " visita" : " visite") : "nessuna visita confermata") + (c.disdette ? " · " + c.disdette + (c.disdette === 1 ? " disdetta" : " disdette") : "") + (last ? " · " + last : "") + "</p>" +
         '<div class="st-meta">' + bd + (c.marketing ? '<span class="st-chip ok">consenso messaggi</span>' : "") + "</div></div>" +
         '<div class="st-cact"><a href="tel:' + esc(c.telefono) + '">' + esc(telTxt(c.telefono)) + '</a><a href="https://wa.me/' + wa + '" target="_blank" rel="noopener">WhatsApp</a>' +
         (c.email ? '<a href="mailto:' + esc(c.email) + '">' + esc(c.email) + "</a>" : "") + "</div></li>";

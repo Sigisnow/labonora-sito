@@ -45,6 +45,7 @@ def head(title, desc, path, extra=""):
 
 exec(open(os.path.join(ROOT, "pages.py"), encoding="utf-8").read())
 
+SOLO_IT = ("staff.html", "disdici.html")  # pagine di servizio: niente traduzioni, niente Google, fuori da sitemap
 SCRIPTS = '<script src="assets/menu-data.js"></script><script src="assets/site.js"></script>'
 GTM_ID = "GTM-PKMNS8J5"
 # Consent Mode v2: tutto negato finché il cliente non accetta nel banner (scelta salvata nel browser)
@@ -59,6 +60,7 @@ GTM_BODY = f'<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=
 def scripts(path, api):
     cfg = f'<script>window.BONORA_API={json.dumps(api)};</script>'
     if path == "staff.html": return cfg + '<script src="assets/staff.js"></script>'
+    if path == "disdici.html": return cfg + '<script src="assets/disdici.js"></script>'
     return cfg + SCRIPTS
 
 LANGS = {"en": ("en", "en_GB", "English"), "zh": ("zh-Hans", "zh_CN", "中文")}
@@ -202,8 +204,8 @@ def build():
     for path, (h, b) in PAGES.items():
         # il sito vero parla con il servizio Google; l'anteprima su Claude resta in demo
         for d, api in ((DIST, API_URL), (ART, "")):
-            it = doc(h, b, scripts(path, api), live=bool(api) and path != "staff.html")
-            if path == "staff.html":
+            it = doc(h, b, scripts(path, api), live=bool(api) and path not in SOLO_IT)
+            if path in SOLO_IT:
                 open(os.path.join(d, path), "w", encoding="utf-8").write(bust(it)); continue
             open(os.path.join(d, path), "w", encoding="utf-8").write(bust(render_menu(lang_links(it, "it", path), "it")))
             for l in LANGS:
@@ -217,7 +219,7 @@ def unblock():
     """Lancio: le pagine pubbliche diventano indicizzabili (la pagina staff no)."""
     for root, _, files in os.walk(DIST):
         for f in files:
-            if not f.endswith(".html") or f == "staff.html": continue
+            if not f.endswith(".html") or f in SOLO_IT: continue
             fp = os.path.join(root, f); h = open(fp, encoding="utf-8").read()
             h = re.sub(r'<meta[^>]*name="robots"[^>]*>', '<meta name="robots" content="index, follow">', h)
             open(fp, "w", encoding="utf-8").write(h)
@@ -251,10 +253,10 @@ def extras():
     open(os.path.join(DIST, "404.html"), "w", encoding="utf-8").write(nf)
     if not LAUNCH: return
     open(os.path.join(DIST, "CNAME"), "w").write("www.labonora.it\n")
-    open(os.path.join(DIST, "robots.txt"), "w").write(f"User-agent: *\nDisallow: /staff.html\n\nSitemap: {SITE}/sitemap.xml\n")
+    open(os.path.join(DIST, "robots.txt"), "w").write(f"User-agent: *\nDisallow: /staff.html\nDisallow: /disdici.html\n\nSitemap: {SITE}/sitemap.xml\n")
     urls = []
     for path in PAGES:
-        if path == "staff.html": continue
+        if path in SOLO_IT: continue
         alts = "".join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{page_url(l, path)}"/>' for l, h in (("it", "it"), ("en", "en"), ("zh", "zh-Hans")))
         for l in ("it", "en", "zh"):
             urls.append(f"<url><loc>{page_url(l, path)}</loc>{alts}</url>")
