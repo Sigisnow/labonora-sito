@@ -8,7 +8,7 @@ SRC, DIST, ART = (os.path.join(ROOT, d) for d in ("src", "dist", "artifact"))
 
 SITE = "https://www.labonora.it"
 # Lancio: BONORA_LAUNCH=1 toglie il blocco ai motori di ricerca, scrive CNAME, sitemap e robots per www.labonora.it
-LAUNCH = os.environ.get("BONORA_LAUNCH") == "1"
+LAUNCH = os.environ.get("BONORA_LAUNCH", "1") == "1"  # sito online: sempre versione di lancio (BONORA_LAUNCH=0 per la demo)
 BASE = "/" if LAUNCH else "/labonora-sito/"
 FONTS = '<link rel="preload" href="assets/fonts/playfair-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>'
 # indirizzo dell'App web Google (finisce con /exec). Vuoto = modulo in modalità demo.
