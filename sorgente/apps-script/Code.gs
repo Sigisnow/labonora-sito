@@ -5,6 +5,7 @@
  * Proprietà dello script (Impostazioni progetto > Proprietà script):
  *   TELEGRAM_TOKEN   il token del bot, dato da @BotFather
  *   STAFF_PIN        il codice per la dashboard e per collegare Telegram (almeno 6 cifre)
+ * Se nel foglio Clienti ci sono doppioni (stesso cellulare su più righe), eseguire unisciDoppioni().
  * Da eseguire a mano, una volta:
  *   1. setup()            crea i fogli, i colori e le chiavi interne
  *   2. (Distribuisci > Nuova distribuzione > App web, esegui come Me, accesso Chiunque)
@@ -130,7 +131,7 @@ function prenota(d) {
     var p = props(); b.id = +(p.getProperty("ULTIMO_ID") || 0) + 1; p.setProperty("ULTIMO_ID", String(b.id));
     b.ricevuta = adesso();
     var sp = libro().getSheetByName(FOGLIO_P);
-    var riga = [String(b.id), b.ricevuta, b.data, b.ora, b.nome, b.telefono, b.email, b.persone, b.momento, b.dove, b.note, STATO.attesa, "", "", b.compleanno, b.marketing ? "Sì" : "No", b.fonte, ""];
+    var riga = [String(b.id), b.ricevuta, b.data, b.ora, b.nome, "'" + b.telefono, b.email, b.persone, b.momento, b.dove, b.note, STATO.attesa, "", "", b.compleanno, b.marketing ? "Sì" : "No", b.fonte, ""];
     sp.appendRow(riga);
     visite = cliente(b);
   } finally { lock.releaseLock(); }
@@ -142,13 +143,14 @@ function prenota(d) {
 /* aggiorna o crea il cliente; restituisce quante richieste ha fatto prima di questa */
 function cliente(b) {
   var sc = libro().getSheetByName(FOGLIO_C);
-  var f = sc.getRange("A:A").createTextFinder(b.telefono).matchEntireCell(true).findNext();
+  var r = rigaCliente(sc, b.telefono);
   var oggi = adesso().slice(0, 10);
-  if (!f) {
-    sc.appendRow([b.telefono, b.nome, b.email, b.compleanno, b.marketing ? "Sì" : "No", b.marketing ? oggi : "", oggi, b.data, "", 1, 0, 0]);
+  if (!r) {
+    sc.appendRow(["'" + b.telefono, b.nome, b.email, b.compleanno, b.marketing ? "Sì" : "No", b.marketing ? oggi : "", oggi, b.data, "", 1, 0, 0]);
     return 0;
   }
-  var r = f.getRow(), v = sc.getRange(r, 1, 1, COL_C.length).getValues()[0];
+  var v = sc.getRange(r, 1, 1, COL_C.length).getValues()[0];
+  v[0] = "'" + b.telefono;
   var prima = +v[9] || 0;
   v[1] = b.nome;
   if (b.email) v[2] = b.email;
@@ -175,9 +177,8 @@ function decidi(id, stato, chi) {
     b.stato = stato; b.decisoDa = chi; b.decisoIl = adesso();
     sp.getRange(r, 12, 1, 3).setValues([[b.stato, b.decisoDa, b.decisoIl]]);
     var sc = libro().getSheetByName(FOGLIO_C);
-    var fc = sc.getRange("A:A").createTextFinder(b.telefono).matchEntireCell(true).findNext();
-    if (fc) {
-      var rc = fc.getRow();
+    var rc = rigaCliente(sc, b.telefono);
+    if (rc) {
       if (stato === STATO.ok) { sc.getRange(rc, 11).setValue((+sc.getRange(rc, 11).getValue() || 0) + 1); if (b.data > String(sc.getRange(rc, 9).getValue())) sc.getRange(rc, 9).setValue(b.data); }
       else sc.getRange(rc, 12).setValue((+sc.getRange(rc, 12).getValue() || 0) + 1);
     }
@@ -306,26 +307,82 @@ function elenco(da, a) {
   if (n < 2) return [];
   var visite = {};
   var sc = libro().getSheetByName(FOGLIO_C), nc = sc.getLastRow();
-  if (nc >= 2) sc.getRange(2, 1, nc - 1, 11).getValues().forEach(function (v) { visite[String(v[0])] = { richieste: +v[9] || 0, accettate: +v[10] || 0 }; });
+  if (nc >= 2) sc.getRange(2, 1, nc - 1, 11).getValues().forEach(function (v) {
+    var k = chiaveTel(v[0]), o = visite[k] || { richieste: 0, accettate: 0 };
+    o.richieste += +v[9] || 0; o.accettate += +v[10] || 0; visite[k] = o;
+  });
   return sp.getRange(2, 1, n - 1, COL_P.length).getValues().map(daRiga)
     .filter(function (b) { return b.data >= da && b.data <= a; })
-    .map(function (b) { b.storico = visite[b.telefono] || null; delete b.tg; return b; })
+    .map(function (b) { b.storico = visite[chiaveTel(b.telefono)] || null; delete b.tg; return b; })
     .sort(function (x, y) { return (x.data + pad(x.ora)).localeCompare(y.data + pad(y.ora)); });
 }
 
 /* rubrica clienti per la dashboard dello staff */
 function rubrica() {
+  return clientiUniti().sort(function (a, b) { return a.nome.localeCompare(b.nome, "it"); });
+}
+
+/* legge il foglio Clienti e unisce le righe con lo stesso cellulare */
+function clientiUniti() {
   var sc = libro().getSheetByName(FOGLIO_C), n = sc.getLastRow();
   if (n < 2) return [];
-  return sc.getRange(2, 1, n - 1, COL_C.length).getValues().filter(function (v) { return String(v[0]).trim(); }).map(function (v) {
-    return { telefono: String(v[0]), nome: String(v[1]), email: String(v[2]), compleanno: testo(v[3], "dd/MM"), marketing: v[4] === "Sì",
-      primo: testo(v[6], "yyyy-MM-dd"), ultimaRichiesta: testo(v[7], "yyyy-MM-dd"), ultimaVisita: testo(v[8], "yyyy-MM-dd"),
+  var per = {}, ordine = [];
+  sc.getRange(2, 1, n - 1, COL_C.length).getValues().forEach(function (v) {
+    var k = chiaveTel(v[0]); if (!k) return;
+    var c = { telefono: mostraTel(v[0]), nome: String(v[1]), email: String(v[2]), compleanno: testo(v[3], "dd/MM"), marketing: v[4] === "Sì" || v[4] === true,
+      consensoIl: testo(v[5], "yyyy-MM-dd"), primo: testo(v[6], "yyyy-MM-dd"), ultimaRichiesta: testo(v[7], "yyyy-MM-dd"), ultimaVisita: testo(v[8], "yyyy-MM-dd"),
       richieste: +v[9] || 0, accettate: +v[10] || 0, rifiutate: +v[11] || 0 };
-  }).sort(function (a, b) { return a.nome.localeCompare(b.nome, "it"); });
+    var o = per[k];
+    if (!o) { per[k] = c; ordine.push(k); return; }
+    if (c.ultimaRichiesta >= o.ultimaRichiesta) { if (c.nome) o.nome = c.nome; if (c.email) o.email = c.email; }
+    if (!o.email) o.email = c.email;
+    if (c.compleanno && !o.compleanno) o.compleanno = c.compleanno;
+    if (c.marketing) { o.marketing = true; if (!o.consensoIl || (c.consensoIl && c.consensoIl < o.consensoIl)) o.consensoIl = c.consensoIl; }
+    if (c.primo && (!o.primo || c.primo < o.primo)) o.primo = c.primo;
+    if (c.ultimaRichiesta > o.ultimaRichiesta) o.ultimaRichiesta = c.ultimaRichiesta;
+    if (c.ultimaVisita > o.ultimaVisita) o.ultimaVisita = c.ultimaVisita;
+    o.richieste += c.richieste; o.accettate += c.accettate; o.rifiutate += c.rifiutate;
+  });
+  return ordine.map(function (k) { return per[k]; });
+}
+
+/* Da eseguire a mano una volta: riscrive il foglio Clienti con una sola riga per cellulare.
+   Prima fa una copia di sicurezza del foglio (scheda "Clienti backup …"). */
+function unisciDoppioni() {
+  var book = libro(), sc = book.getSheetByName(FOGLIO_C), prima = Math.max(sc.getLastRow() - 1, 0);
+  sc.copyTo(book).setName("Clienti backup " + adesso().replace(":", "."));
+  var lista = clientiUniti();
+  if (prima) sc.getRange(2, 1, prima, COL_C.length).clearContent();
+  if (lista.length) sc.getRange(2, 1, lista.length, COL_C.length).setValues(lista.map(function (c) {
+    return ["'" + c.telefono, c.nome, c.email, c.compleanno, c.marketing ? "Sì" : "No", c.consensoIl, c.primo, c.ultimaRichiesta, c.ultimaVisita, c.richieste, c.accettate, c.rifiutate];
+  }));
+  Logger.log("Clienti: da " + prima + " righe a " + lista.length + ".");
+}
+
+/* cellulare ridotto alle sole cifre, senza prefisso italiano: "333 123 4567", "+39 3331234567" e "0039…" diventano uguali */
+function chiaveTel(t) {
+  var d = String(t == null ? "" : t).replace(/\D/g, "");
+  if (d.indexOf("0039") === 0) d = d.slice(4);
+  else if (d.indexOf("39") === 0 && d.length >= 11) d = d.slice(2);
+  return d;
+}
+function mostraTel(t) {
+  var s = String(t == null ? "" : t).replace(/^'/, "").trim(), d = s.replace(/\D/g, "");
+  if (!d) return s;
+  if (s.charAt(0) === "+") return "+" + d;
+  if (d.indexOf("0039") === 0) return "+" + d.slice(2);
+  if (d.indexOf("39") === 0 && d.length >= 11) return "+" + d;
+  return "+39" + d;
+}
+function rigaCliente(sc, tel) {
+  var n = sc.getLastRow(); if (n < 2) return 0;
+  var k = chiaveTel(tel), col = sc.getRange(2, 1, n - 1, 1).getValues();
+  for (var i = 0; i < col.length; i++) if (chiaveTel(col[i][0]) === k) return i + 2;
+  return 0;
 }
 
 function daRiga(v) {
-  return { id: +v[0], ricevuta: testo(v[1], "yyyy-MM-dd HH:mm"), data: testo(v[2], "yyyy-MM-dd"), ora: testo(v[3], "HH:mm"), nome: String(v[4]), telefono: String(v[5]), email: String(v[6]),
+  return { id: +v[0], ricevuta: testo(v[1], "yyyy-MM-dd HH:mm"), data: testo(v[2], "yyyy-MM-dd"), ora: testo(v[3], "HH:mm"), nome: String(v[4]), telefono: mostraTel(v[5]), email: String(v[6]),
     persone: +v[7] || 0, momento: MOMENTI[v[8]] ? String(v[8]) : "tutto", dove: DOVE[v[9]] ? String(v[9]) : "indifferente", note: String(v[10]), stato: String(v[11]) || STATO.attesa,
     decisoDa: String(v[12]), decisoIl: testo(v[13], "yyyy-MM-dd HH:mm"), compleanno: String(v[14]), marketing: v[15] === "Sì", fonte: String(v[16]), tg: String(v[17]) };
 }
