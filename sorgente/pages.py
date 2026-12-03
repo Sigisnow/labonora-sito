@@ -337,12 +337,21 @@ PAGES["staff.html"] = (head("Prenotazioni · Staff La Bonora", "Area riservata a
 <button class="btn fill" type="submit">Entra</button><p class="err" id="st-pin-err" hidden>Codice non valido.</p></form>
 </section>
 <section class="wrap" id="st-app" hidden>
+<div class="st-tabs" role="tablist" aria-label="Sezioni"><button type="button" role="tab" id="st-tab-p" aria-selected="true" data-tab="p">Prenotazioni</button><button type="button" role="tab" id="st-tab-r" aria-selected="false" data-tab="r">Rubrica clienti</button></div>
+<div id="st-pren">
 <div id="st-views" class="st-views" role="group" aria-label="Cosa vuoi vedere"><button type="button" data-v="stasera">Stasera</button><button type="button" data-v="domani">Domani</button><button type="button" data-v="sett">Questa settimana</button><button type="button" data-v="prossima">Prossima settimana</button><button type="button" data-v="prossime">Tutte le prossime</button></div>
 <div class="st-nav"><h1 id="st-day"></h1><div class="st-step" id="st-step"><button type="button" id="st-prev">←</button><input type="date" id="st-date" aria-label="Scegli la data"><button type="button" id="st-next">→</button></div></div>
 <div class="st-sum" id="st-sum"></div>
 <p class="st-later" id="st-later"></p>
 <div id="st-filter" role="group" aria-label="Filtra"><button type="button" data-f="tutte">Tutte</button><button type="button" data-f="pending">In attesa</button><button type="button" data-f="ok">Accettate</button><button type="button" data-f="no">Rifiutate</button></div>
 <ol id="st-list"></ol>
+</div>
+<div id="st-rub" hidden>
+<div class="st-search"><input type="search" id="st-q" placeholder="Cerca per nome, telefono o email" aria-label="Cerca cliente" autocomplete="off"></div>
+<div id="st-rfilter" class="st-rfilter" role="group" aria-label="Filtra rubrica"><button type="button" data-rf="tutti" aria-pressed="true">Tutti</button><button type="button" data-rf="compleanni" aria-pressed="false">Compleanni nei prossimi 30 giorni</button><button type="button" data-rf="mkt" aria-pressed="false">Con consenso messaggi</button><button type="button" data-rf="abituali" aria-pressed="false">Clienti abituali</button></div>
+<p class="st-rcount" id="st-rcount"></p>
+<ul id="st-rlist" class="st-rlist"></ul>
+</div>
 <p class="st-upd" id="st-upd"></p>
 </section>
 </main>''')

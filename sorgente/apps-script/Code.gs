@@ -89,6 +89,10 @@ function doGet(e) {
     if (!pinOk(q.pin)) return json({ ok: false, error: "pin" });
     return json({ ok: true, oggi: serata(), prenotazioni: elenco(q.from, q.to) });
   }
+  if (q.action === "clients") {
+    if (!pinOk(q.pin)) return json({ ok: false, error: "pin" });
+    return json({ ok: true, clienti: rubrica() });
+  }
   return json({ ok: true, servizio: "La Bonora prenotazioni" });
 }
 
@@ -307,6 +311,17 @@ function elenco(da, a) {
     .filter(function (b) { return b.data >= da && b.data <= a; })
     .map(function (b) { b.storico = visite[b.telefono] || null; delete b.tg; return b; })
     .sort(function (x, y) { return (x.data + pad(x.ora)).localeCompare(y.data + pad(y.ora)); });
+}
+
+/* rubrica clienti per la dashboard dello staff */
+function rubrica() {
+  var sc = libro().getSheetByName(FOGLIO_C), n = sc.getLastRow();
+  if (n < 2) return [];
+  return sc.getRange(2, 1, n - 1, COL_C.length).getValues().filter(function (v) { return String(v[0]).trim(); }).map(function (v) {
+    return { telefono: String(v[0]), nome: String(v[1]), email: String(v[2]), compleanno: testo(v[3], "dd/MM"), marketing: v[4] === "Sì",
+      primo: testo(v[6], "yyyy-MM-dd"), ultimaRichiesta: testo(v[7], "yyyy-MM-dd"), ultimaVisita: testo(v[8], "yyyy-MM-dd"),
+      richieste: +v[9] || 0, accettate: +v[10] || 0, rifiutate: +v[11] || 0 };
+  }).sort(function (a, b) { return a.nome.localeCompare(b.nome, "it"); });
 }
 
 function daRiga(v) {

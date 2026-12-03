@@ -155,7 +155,7 @@
     if ($("#st-remember").checked) store.set("bonora-pin", pin);
     $("#st-pin-err").hidden = true; start();
   });
-  $("#st-logout").addEventListener("click", function () { store.del("bonora-pin"); pin = ""; clearInterval(timer); show("#st-login"); });
+  $("#st-logout").addEventListener("click", function () { store.del("bonora-pin"); pin = ""; clients = null; clearInterval(timer); show("#st-login"); });
   $("#st-views").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
     var t = tonight(), v = b.getAttribute("data-v");
@@ -172,5 +172,68 @@
   document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("button[data-go]"); if (!b) return; set("giorno", b.getAttribute("data-go")); window.scrollTo(0, 0); });
   document.addEventListener("visibilitychange", function () { if (!document.hidden && day && (pin || DEMO)) load(true); });
 
-  if (DEMO || pin) start(); else show("#st-login");
+
+  /* ---------- Rubrica clienti ---------- */
+  var clients = null, rq = "", rf = "tutti";
+  function demoClients() {
+    var t = tonight(), dd = function (n) { var d = shift(t, n); return d.slice(8, 10) + "/" + d.slice(5, 7); };
+    return [
+      { telefono: "+393331112233", nome: "Giulia Ferri", email: "giulia@example.com", compleanno: dd(4), marketing: true, primo: "2026-11-14", ultimaRichiesta: t, ultimaVisita: t, richieste: 3, accettate: 3, rifiutate: 0 },
+      { telefono: "+393401234567", nome: "Marco Rinaldi", email: "", compleanno: "", marketing: false, primo: "2026-11-20", ultimaRichiesta: t, ultimaVisita: t, richieste: 1, accettate: 1, rifiutate: 0 },
+      { telefono: "+393387654321", nome: "Sara Conti", email: "sara@example.com", compleanno: dd(0), marketing: true, primo: "2026-11-12", ultimaRichiesta: t, ultimaVisita: "2026-11-28", richieste: 4, accettate: 3, rifiutate: 1 },
+      { telefono: "+393209988776", nome: "Luca Bianchi", email: "", compleanno: "02/05", marketing: false, primo: "2026-11-25", ultimaRichiesta: t, ultimaVisita: "", richieste: 1, accettate: 0, rifiutate: 1 },
+      { telefono: "+393475551234", nome: "Andrea Russo", email: "andrea@example.com", compleanno: dd(21), marketing: true, primo: "2026-11-30", ultimaRichiesta: t, ultimaVisita: "", richieste: 1, accettate: 0, rifiutate: 0 }
+    ];
+  }
+  /* giorni che mancano al prossimo compleanno (gg/mm), oppure null */
+  function daysToBday(c) {
+    var m = /^(\d{2})\/(\d{2})$/.exec(c.compleanno || ""); if (!m) return null;
+    var t = parse(tonight()), y = t.getFullYear(), d = new Date(y, +m[2] - 1, +m[1], 12);
+    if (d < t) d = new Date(y + 1, +m[2] - 1, +m[1], 12);
+    return Math.round((d - t) / 86400000);
+  }
+  function loadClients(force) {
+    if (clients && !force) { renderClients(); return; }
+    $("#st-rlist").innerHTML = '<li class="st-empty">Carico…</li>';
+    if (DEMO) { clients = demoClients(); renderClients(); return; }
+    fetch(API + "?action=clients&pin=" + encodeURIComponent(pin) + "&t=" + Date.now()).then(function (r) { return r.json(); }).then(function (res) {
+      if (!res.ok && res.error === "pin") { store.del("bonora-pin"); pin = ""; show("#st-login"); $("#st-pin-err").hidden = false; return; }
+      if (!res.ok) throw new Error(res.error);
+      if (!res.clienti) { $("#st-rlist").innerHTML = '<li class="st-empty">La rubrica si attiva dopo l\'aggiornamento dello script Google.</li>'; return; }
+      clients = res.clienti; renderClients();
+    }).catch(function () { $("#st-rlist").innerHTML = '<li class="st-empty">Non riesco a leggere la rubrica. Controlla la connessione.</li>'; });
+  }
+  function renderClients() {
+    var q = rq.toLowerCase().replace(/\s+/g, ""), list = clients.filter(function (c) {
+      if (q && (c.nome + c.telefono + c.email).toLowerCase().replace(/\s+/g, "").indexOf(q) < 0) return false;
+      if (rf === "mkt") return c.marketing;
+      if (rf === "abituali") return c.accettate >= 2;
+      if (rf === "compleanni") { var n = daysToBday(c); return n !== null && n <= 30; }
+      return true;
+    });
+    if (rf === "compleanni") list.sort(function (a, b) { return daysToBday(a) - daysToBday(b); });
+    $$("#st-rfilter button").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-rf") === rf ? "true" : "false"); });
+    $("#st-rcount").textContent = list.length + (list.length === 1 ? " cliente" : " clienti") + (list.length !== clients.length ? " su " + clients.length : "");
+    $("#st-rlist").innerHTML = list.length ? list.map(function (c) {
+      var n = daysToBday(c), wa = String(c.telefono).replace(/\D/g, "");
+      var bd = c.compleanno ? '<span class="st-chip' + (n !== null && n <= 7 ? " bday" : "") + '">🎂 ' + esc(c.compleanno) + (n === 0 ? " · oggi!" : n !== null && n <= 30 ? " · tra " + n + (n === 1 ? " giorno" : " giorni") : "") + "</span>" : "";
+      var last = c.ultimaVisita ? "ultima visita " + esc(label(c.ultimaVisita)) : (c.ultimaRichiesta ? "ultima richiesta " + esc(label(c.ultimaRichiesta)) : "");
+      return '<li class="st-client"><div class="st-cmain"><h3>' + esc(c.nome) + "</h3>" +
+        '<p class="st-cmeta">' + (c.accettate ? c.accettate + (c.accettate === 1 ? " visita" : " visite") : "nessuna visita confermata") + (last ? " · " + last : "") + "</p>" +
+        '<div class="st-meta">' + bd + (c.marketing ? '<span class="st-chip ok">consenso messaggi</span>' : "") + "</div></div>" +
+        '<div class="st-cact"><a href="tel:' + esc(c.telefono) + '">' + esc(telTxt(c.telefono)) + '</a><a href="https://wa.me/' + wa + '" target="_blank" rel="noopener">WhatsApp</a>' +
+        (c.email ? '<a href="mailto:' + esc(c.email) + '">' + esc(c.email) + "</a>" : "") + "</div></li>";
+    }).join("") : '<li class="st-empty">' + (clients.length ? "Nessun cliente con questi criteri." : "La rubrica è ancora vuota: si riempie da sola con le prenotazioni.") + "</li>";
+  }
+  function tab(which) {
+    $$(".st-tabs [role=tab]").forEach(function (b) { b.setAttribute("aria-selected", b.getAttribute("data-tab") === which ? "true" : "false"); });
+    $("#st-pren").hidden = which !== "p"; $("#st-rub").hidden = which !== "r";
+    store.set("bonora-tab", which);
+    if (which === "r") loadClients();
+  }
+  $(".st-tabs").addEventListener("click", function (e) { var b = e.target.closest("[data-tab]"); if (b) tab(b.getAttribute("data-tab")); });
+  $("#st-q").addEventListener("input", function () { rq = this.value; if (clients) renderClients(); });
+  $("#st-rfilter").addEventListener("click", function (e) { var b = e.target.closest("[data-rf]"); if (!b) return; rf = b.getAttribute("data-rf"); if (clients) renderClients(); });
+
+  if (DEMO || pin) { start(); if (store.get("bonora-tab") === "r") tab("r"); } else show("#st-login");
 })();
