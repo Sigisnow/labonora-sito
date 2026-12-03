@@ -4,7 +4,7 @@
   /* Lingua della pagina: it, en, zh. I testi dell'interfaccia sono qui; quelli delle pagine li scrive il build. */
   var LANG = (document.documentElement.lang || "it").slice(0, 2);
   var LL = {
-    it: { close: "Chiudi", menu: "Menu", tel: "Telefono: ", mail: "Email: ", copied: " · copiato", openNow: "Aperti ora, fino alle 02:00", openAt: "Apriamo alle 18:00",
+    it: { close: "Chiudi", menu: "Menu", tel: "Telefono: ", mail: "Email: ", copied: " · copiato", openNow: "Aperti ora, fino alle 02:00", openAt: "Apriamo alle 18:00", openAt12: "Apriamo alle 12:00",
       noMenu: "Menu non disponibile.", firma: "LAB consiglia", allTitle: "Allergeni", locale: "it-IT",
       eName: "Scrivi il tuo nome.", ePhone: "Serve un cellulare valido per confermarti.", eMail: "L'email non sembra corretta.", ePeople: "Indica quante persone (da 1 a 40).",
       eBday: "Scrivilo come giorno/mese, per esempio 14/03.", ePriv: "Serve il consenso per gestire la prenotazione.",
@@ -15,7 +15,7 @@
       demo: "Questa è una demo: la richiesta non è stata inviata. Nel sito definitivo arriva al locale su Telegram con i tasti Accetta e Rifiuta, e a te parte l'email di conferma.",
       sending: "Invio in corso…", fail: "Non siamo riusciti a inviare la richiesta", retry: ". Riprova, oppure scrivici su ", tag: "",
       ckText: "Usiamo cookie tecnici e, solo se accetti, cookie di Google per misurare le visite e la pubblicità.", ckYes: "Accetta", ckNo: "Rifiuta", ckMore: "Privacy e cookie" },
-    en: { close: "Close", menu: "Menu", tel: "Phone: ", mail: "Email: ", copied: " · copied", openNow: "Open now, until 2 am", openAt: "We open at 6 pm",
+    en: { close: "Close", menu: "Menu", tel: "Phone: ", mail: "Email: ", copied: " · copied", openNow: "Open now, until 2 am", openAt: "We open at 6 pm", openAt12: "We open at 12 noon",
       noMenu: "Menu not available.", firma: "LAB recommends", allTitle: "Allergens", locale: "en-GB",
       eName: "Please enter your name.", ePhone: "We need a valid mobile number to confirm.", eMail: "That email doesn't look right.", ePeople: "How many people? (1 to 40)",
       eBday: "Write it as day/month, for example 14/03.", ePriv: "We need your consent to manage the booking.",
@@ -26,7 +26,7 @@
       demo: "This is a demo: the request was not sent. On the live site it reaches the team on Telegram, and you receive a confirmation email.",
       sending: "Sending…", fail: "We couldn't send your request", retry: ". Please try again, or message us on ", tag: "[EN] ",
       ckText: "We use technical cookies and, only if you accept, Google cookies to measure visits and advertising.", ckYes: "Accept", ckNo: "Reject", ckMore: "Privacy and cookies" },
-    zh: { close: "关闭", menu: "菜单", tel: "电话：", mail: "电子邮箱：", copied: " · 已复制", openNow: "正在营业，至凌晨 2 点", openAt: "18:00 开门",
+    zh: { close: "关闭", menu: "菜单", tel: "电话：", mail: "电子邮箱：", copied: " · 已复制", openNow: "正在营业，至凌晨 2 点", openAt: "18:00 开门", openAt12: "12:00 开门",
       noMenu: "菜单暂不可用。", firma: "LAB 推荐", allTitle: "过敏原", locale: "zh-CN",
       eName: "请填写你的姓名。", ePhone: "请填写有效的手机号码，以便确认。", eMail: "电子邮箱格式似乎不正确。", ePeople: "请填写人数（1 至 40）。",
       eBday: "请按 日/月 填写，例如 14/03。", ePriv: "需要你的同意才能处理订位。",
@@ -73,21 +73,22 @@
     });
   }
 
-  /* Aperto ora? Ogni sera 18:00–02:00, ora di Roma */
-  function romeHour() {
+  /* Aperto ora? Lun–Gio 18:00–02:00, Ven–Dom 12:00–02:00, ora di Roma */
+  function romeNow() {
     try {
-      var parts = new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date());
-      var h = 0, m = 0;
-      parts.forEach(function (p) { if (p.type === "hour") h = +p.value % 24; if (p.type === "minute") m = +p.value; });
-      return h + m / 60;
-    } catch (e) { return new Date().getHours(); }
+      var o = {};
+      new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Rome", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false })
+        .formatToParts(new Date()).forEach(function (p) { o[p.type] = p.value; });
+      return { day: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(o.weekday), h: (+o.hour % 24) + (+o.minute) / 60 };
+    } catch (e) { var d = new Date(); return { day: d.getDay(), h: d.getHours() + d.getMinutes() / 60 }; }
   }
+  var weekend = function (day) { return day === 5 || day === 6 || day === 0; }; // venerdì, sabato, domenica
   $$("[data-open-now]").forEach(function (el) {
-    var h = romeHour(), open = h >= 18 || h < 2;
+    var n = romeNow(), open = n.h < 2 || n.h >= 18 || (weekend(n.day) && n.h >= 12);
     var dot = document.createElement("span");
     dot.className = "dot-open" + (open ? " on" : "");
     dot.setAttribute("aria-hidden", "true");
-    el.textContent = open ? L.openNow : L.openAt;
+    el.textContent = open ? L.openNow : (weekend(n.day) ? L.openAt12 : L.openAt);
     el.prepend(dot);
   });
 
@@ -214,11 +215,18 @@
     var day = $("#b-day"), time = $("#b-time");
     var today = new Date(); var iso = function (d) { return d.toISOString().slice(0, 10); };
     if (day) { day.min = iso(today); day.value = iso(today); }
-    if (time) {
-      for (var h = 18; h <= 23; h++) ["00", "30"].forEach(function (m) {
-        var o = document.createElement("option"); o.value = o.textContent = h + ":" + m; if (h === 21 && m === "00") o.selected = true; time.appendChild(o);
+    /* orari prenotabili: dalle 18, o dalle 12 venerdì, sabato e domenica */
+    function fillTimes() {
+      if (!time) return;
+      var keep = time.value || "21:00", d = day && day.value ? new Date(day.value + "T12:00:00") : new Date();
+      time.innerHTML = "";
+      for (var h = weekend(d.getDay()) ? 12 : 18; h <= 23; h++) ["00", "30"].forEach(function (m) {
+        var o = document.createElement("option"); o.value = o.textContent = h + ":" + m; time.appendChild(o);
       });
+      time.value = keep; if (!time.value) time.value = "21:00";
     }
+    fillTimes();
+    if (day) day.addEventListener("change", fillTimes);
     var pre = (location.hash || "").slice(1);
     var preset = form.querySelector('input[name=momento][value="' + pre + '"]');
     if (preset) preset.checked = true;

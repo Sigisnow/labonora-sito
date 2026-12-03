@@ -36,7 +36,7 @@ FOOTER = f'''<footer class="foot"><div class="wrap">
 <div><p class="d" style="font-size:44px">La Bonora</p><p class="s it" style="font-size:20px;margin-top:8px">Laboratorio di Cibi e Alcolici. Aperitivo, cena e dopocena a Cinecittà, Roma.</p></div>
 <div><h4>Che ti va stasera?</h4><ul>{"".join(f'<li><a href="{s["file"]}">{s["want"]} · {s["name"]}</a></li>' for s in SOULS)}</ul></div>
 <div><h4>Il locale</h4><ul><li><a href="menu.html">Menu</a></li><li><a href="locale.html">Il locale</a></li><li><a href="eventi.html">Eventi</a></li><li><a href="famiglia.html">La famiglia</a></li><li><a href="prenota.html">Prenota</a></li></ul></div>
-<div><h4>Contatti</h4><ul><li>Largo Appio Claudio 344/348, Roma</li><li>Ogni sera 18:00 – 02:00</li><li><a href="{TEL}">{TEL_TXT}</a></li><li><a href="{WA}">WhatsApp {WA_TXT}</a></li><li><a href="mailto:info@labonora.it">info@labonora.it</a></li><li><a href="https://www.instagram.com/lab_bonora/">@lab_bonora</a></li></ul></div>
+<div><h4>Contatti</h4><ul><li>Largo Appio Claudio 344/348, Roma</li><li>Lun–Gio 18:00 – 02:00 · Ven–Dom 12:00 – 02:00</li><li><a href="{TEL}">{TEL_TXT}</a></li><li><a href="{WA}">WhatsApp {WA_TXT}</a></li><li><a href="mailto:info@labonora.it">info@labonora.it</a></li><li><a href="https://www.instagram.com/lab_bonora/">@lab_bonora</a></li></ul></div>
 </div>
 <div class="legal"><span>La Bonora S.r.l. · Largo Appio Claudio 344 · 00174 Roma · P.IVA e C.F. 14928281006 · REA RM-1555959</span><span><a href="privacy.html">Privacy e cookie</a> · <button type="button" class="linkbtn" data-cookie-prefs>Preferenze cookie</button> · La società ha ricevuto nel 2020 aiuti di stato pubblicati sul RNA, sezione trasparenza.</span></div>
 </div></footer>
@@ -70,7 +70,7 @@ page("index.html", "La Bonora · Cocktail bar e cucina a Cinecittà",
 </div>
 <div class="hero-row">{photo("n-burger", "Il burger con le patate, servito in padella", sizes="(max-width:760px) 100vw, 40vw")}{photo("n-rosa", "Un cocktail rosa nella coppa, al bancone", sizes="(max-width:760px) 50vw, 30vw")}{photo("n-bollito", "Le sfere romane di bollito su salsa di pomodoro", sizes="(max-width:760px) 50vw, 30vw")}</div>
 <div class="facts">
-<div><p class="kick">Stasera</p><p class="v" data-open-now>Ogni sera 18:00 – 02:00</p></div>
+<div><p class="kick">Stasera</p><p class="v" data-open-now>Lun–Gio 18:00 – 02:00 · Ven–Dom 12:00 – 02:00</p></div>
 <div><p class="kick">Dove</p><p class="v">Largo Appio Claudio 344/348</p></div>
 <div><p class="kick">Telefono</p><p class="v"><a href="{TEL}" style="text-decoration:none">{TEL_TXT}</a></p></div>
 <div><p class="kick">WhatsApp</p><p class="v"><a href="{WA}" style="text-decoration:none">{WA_TXT}</a></p></div>
@@ -290,7 +290,7 @@ page("prenota.html", "Prenota · La Bonora", "Prenota un tavolo a La Bonora, Lar
 <div class="quick"><a class="ink" href="{WA}"><span>WhatsApp</span><span>{WA_TXT} →</span></a><a href="{TEL}"><span>Telefono</span><span>{TEL_TXT} →</span></a></div>
 <div style="border-top:var(--rule)">
 <div class="contact"><p class="kick">Indirizzo</p><p class="v">Largo Appio Claudio 344/348, 00174 Roma</p></div>
-<div class="contact"><p class="kick">Orari</p><p class="v">Ogni sera, 18:00 – 02:00</p></div>
+<div class="contact"><p class="kick">Orari</p><p class="v">Lun–Gio 18:00 – 02:00 · Ven–Dom 12:00 – 02:00</p></div>
 <div class="contact"><p class="kick">Email</p><p class="v"><a href="mailto:info@labonora.it">info@labonora.it</a></p></div>
 <div class="contact"><p class="kick">Parcheggio</p><p class="v">In zona ci sono parcheggi coperti convenzionati.</p></div>
 </div>
