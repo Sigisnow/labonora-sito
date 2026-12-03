@@ -142,6 +142,7 @@ function prenota(d) {
   } finally { lock.releaseLock(); }
 
   try { avvisa(b, visite); } catch (err) { console.error("Telegram: " + err); }
+  try { mailRicevuta(b); } catch (err) { console.error("Email: " + err); }
   return { ok: true, id: b.id };
 }
 
@@ -190,6 +191,17 @@ function decidi(id, stato, chi) {
   } finally { lock.releaseLock(); }
   try { mailCliente(b); } catch (err) { console.error("Email: " + err); }
   return { ok: true, b: b };
+}
+
+/* subito, appena arriva la richiesta dal sito */
+function mailRicevuta(b) {
+  if (!b.email) return;
+  var quando = quandoTxt(b.data) + " alle " + b.ora;
+  MailApp.sendEmail({ to: b.email, subject: "Richiesta ricevuta · La Bonora, " + quando, name: "La Bonora", replyTo: LOCALE.email,
+    htmlBody: "<p>Ciao " + esc(b.nome.split(" ")[0]) + ",</p><p>abbiamo ricevuto la tua richiesta: <b>" + quando + "</b>, " + b.persone + (b.persone == 1 ? " persona" : " persone") + ", " + MOMENTI[b.momento].toLowerCase() + ", " + DOVE[b.dove] + ".</p>" +
+      "<p>La stiamo guardando: ti scriviamo a breve per confermarti il tavolo.</p>" +
+      "<p>Hai cambiato idea? <a href=\"" + linkDisdetta(b) + "\">Annulla la richiesta</a>.</p>" +
+      "<p>A presto,<br>La Bonora · Laboratorio di Cibi e Alcolici<br>" + LOCALE.indirizzo + "<br>WhatsApp " + LOCALE.waTxt + " · Tel. " + LOCALE.tel + "</p>" });
 }
 
 function mailCliente(b) {
@@ -252,6 +264,7 @@ function disdici(id, k) {
       if (era === STATO.ok) sc.getRange(rc, 11).setValue(Math.max((+sc.getRange(rc, 11).getValue() || 0) - 1, 0)); // non conta più come visita
     }
   } finally { lock.releaseLock(); }
+  b.era = era;
   try { aggiornaMessaggi(b); avvisaDisdetta(b); } catch (err) { console.error("Telegram: " + err); }
   try { mailDisdetta(b); } catch (err) { console.error("Email: " + err); }
   return { ok: true };
@@ -259,15 +272,15 @@ function disdici(id, k) {
 
 function avvisaDisdetta(b) {
   if (!prop("TELEGRAM_TOKEN")) return;
-  var t = "⚪ <b>Disdetta #" + b.id + "</b>\n<b>" + esc(b.nome) + "</b> ha disdetto: " + quandoTxt(b.data) + " alle <b>" + b.ora + "</b>, " + b.persone + (b.persone == 1 ? " persona" : " persone") + ".\nIl tavolo è di nuovo libero.";
+  var t = "⚪ <b>Disdetta #" + b.id + "</b>\n<b>" + esc(b.nome) + "</b> " + (b.era === STATO.attesa ? "ha annullato la richiesta (non era ancora decisa): " : "ha disdetto: ") + quandoTxt(b.data) + " alle <b>" + b.ora + "</b>, " + b.persone + (b.persone == 1 ? " persona" : " persone") + ".\n" + (b.era === STATO.attesa ? "Non serve fare niente." : "Il tavolo è di nuovo libero.");
   chatList().forEach(function (c) { tg("sendMessage", { chat_id: c, text: t, parse_mode: "HTML", disable_web_page_preview: true }); });
 }
 
 function mailDisdetta(b) {
   if (!b.email) return;
   var quando = quandoTxt(b.data) + " alle " + b.ora;
-  MailApp.sendEmail({ to: b.email, subject: "Prenotazione disdetta · La Bonora, " + quando, name: "La Bonora", replyTo: LOCALE.email,
-    htmlBody: "<p>Ciao " + esc(b.nome.split(" ")[0]) + ",</p><p>abbiamo disdetto la tua prenotazione di <b>" + quando + "</b>. Grazie per avercelo fatto sapere.</p><p>Quando vuoi tornare, prenoti da <a href=\"" + SITO + "/prenota.html\">labonora.it</a>.</p>" +
+  MailApp.sendEmail({ to: b.email, subject: (b.era === STATO.attesa ? "Richiesta annullata" : "Prenotazione disdetta") + " · La Bonora, " + quando, name: "La Bonora", replyTo: LOCALE.email,
+    htmlBody: "<p>Ciao " + esc(b.nome.split(" ")[0]) + ",</p><p>abbiamo annullato la tua " + (b.era === STATO.attesa ? "richiesta" : "prenotazione") + " di <b>" + quando + "</b>. Grazie per avercelo fatto sapere.</p><p>Quando vuoi tornare, prenoti da <a href=\"" + SITO + "/prenota.html\">labonora.it</a>.</p>" +
       "<p>A presto,<br>La Bonora · Laboratorio di Cibi e Alcolici<br>" + LOCALE.indirizzo + "<br>WhatsApp " + LOCALE.waTxt + " · Tel. " + LOCALE.tel + "</p>" });
 }
 
@@ -339,7 +352,7 @@ function testoTg(b, visite) {
   if (b.note) righe.push("📝 " + esc(b.note));
   if (b.compleanno) righe.push("🎂 compleanno " + b.compleanno + (compieQuelGiorno(b) ? " · <b>compie gli anni quel giorno</b>" : ""));
   if (visite) righe.push("👤 ha già prenotato " + visite + (visite == 1 ? " volta" : " volte"));
-  if (b.stato === STATO.annul) righe.push("\n⚪ Disdetta dal cliente alle " + String(b.decisoIl).slice(11, 16) + " · tavolo libero");
+  if (b.stato === STATO.annul) righe.push("\n⚪ Disdetta dal cliente alle " + String(b.decisoIl).slice(11, 16) + (b.era === STATO.attesa ? " · era ancora in attesa" : " · tavolo libero"));
   else if (b.stato !== STATO.attesa) righe.push("\n" + (b.stato === STATO.ok ? "✅" : "❌") + " " + b.stato + " da " + esc(b.decisoDa) + " alle " + String(b.decisoIl).slice(11, 16) + (b.email ? " · email inviata" : " · nessuna email, scrivigli su WhatsApp"));
   return righe.join("\n");
 }

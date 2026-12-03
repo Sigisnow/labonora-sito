@@ -7,7 +7,7 @@
   function show(t, p, box) { $("dis-t").textContent = t; $("dis-p").textContent = p; $("dis-box").hidden = !box; if (box) $("dis-box").innerHTML = box; }
   function fail() { $("dis-btns").hidden = true; show("Qualcosa non va", "Non riusciamo a leggere la prenotazione. Riprova tra poco oppure scrivici.", ""); }
   var MSG = {
-    link: ["Link non valido", "Questo link non corrisponde a nessuna prenotazione. Usa il link dell'email di conferma, senza modificarlo."],
+    link: ["Link non valido", "Questo link non corrisponde a nessuna prenotazione. Usa il link che trovi nella nostra email, senza modificarlo."],
     passata: ["La serata è già passata", "Non si può più disdire questa prenotazione online."],
     rifiutata: ["Niente da disdire", "Questa richiesta non era stata confermata, quindi non c'è un tavolo da liberare."]
   };
@@ -28,10 +28,13 @@
   load().then(function (b) {
     if (!b.ok) return err(b.error);
     var box = riepilogo(b);
-    if (b.stato === "Annullata") return show("Già disdetta", "Questa prenotazione risulta già disdetta. Grazie, " + b.nome + ".", box);
+    if (b.stato === "Annullata") return show("Già annullata", "Questa prenotazione risulta già annullata. Grazie, " + b.nome + ".", box);
     if (b.stato === "Rifiutata") return err("rifiutata");
     if (b.passata) return err("passata");
-    show("Vuoi disdire, " + b.nome + "?", "Se confermi, il tavolo torna libero e ti mandiamo un'email di conferma.", box);
+    var att = b.stato === "In attesa";
+    if (att) $("dis-ok").textContent = "Sì, annulla";
+    show(att ? "Vuoi annullare la richiesta, " + b.nome + "?" : "Vuoi disdire, " + b.nome + "?",
+      att ? "Non te l'abbiamo ancora confermata: se annulli adesso, la richiesta si chiude e ti mandiamo un'email." : "Se confermi, il tavolo torna libero e ti mandiamo un'email di conferma.", box);
     $("dis-btns").hidden = false;
     $("dis-ok").addEventListener("click", function () {
       var bt = $("dis-ok"); bt.disabled = true; bt.textContent = "Un attimo…";
@@ -40,9 +43,9 @@
       go.then(function (r) {
         if (!r.ok) return err(r.error);
         $("dis-btns").hidden = true;
-        show("Prenotazione disdetta", "Grazie per avercelo fatto sapere, " + b.nome + ". Ti aspettiamo un'altra volta.", box);
+        show(att ? "Richiesta annullata" : "Prenotazione disdetta", "Grazie per avercelo fatto sapere, " + b.nome + ". Ti aspettiamo un'altra volta.", box);
         $("dis-btns").outerHTML = '<div class="btns"><a class="btn fill" href="prenota.html">Prenota un\'altra data</a></div>';
-      }).catch(function () { bt.disabled = false; bt.textContent = "Sì, disdici"; fail(); });
+      }).catch(function () { bt.disabled = false; bt.textContent = att ? "Sì, annulla" : "Sì, disdici"; fail(); });
     });
   }).catch(fail);
 })();
