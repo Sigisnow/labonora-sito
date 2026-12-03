@@ -341,8 +341,8 @@ PAGES["disdici.html"] = (head("Disdici la prenotazione · La Bonora", "Disdici l
 
 # link della scheda "Link utili" dello staff: (icona, nome, cosa serve, indirizzo). Senza indirizzo il pulsante resta spento.
 LINK_UTILI = [
-    ("📝", "Spese", "Modulo Google per caricare una spesa", ""),
-    ("🕐", "Turni", "Modulo Google per segnare i turni", ""),
+    ("📝", "Spese", "Modulo Google per caricare una spesa", "https://forms.gle/815oT8VD1MoverPn9"),
+    ("🕐", "Turni", "Modulo Google per segnare i turni", "https://forms.gle/CnPdvxax7qXCtMus6"),
     ("📅", "Agenda", "", ""),
 ]
 def links_utili():
