@@ -271,7 +271,7 @@
       fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) })
         .then(function (r) { return r.json(); })
         .then(function (res) {
-          if (res && res.ok) { if (window.dataLayer) window.dataLayer.push({ event: "prenotazione_inviata", momento: mom, persone: +payload.persone, lingua: LANG });
+          if (res && res.ok) { if (window.dataLayer) window.dataLayer.push({ event: "prenotazione_inviata", momento: mom, persone: +payload.persone, lingua: LANG }); if (typeof window.gtag === "function") window.gtag("event", "prenotazione_inviata", { momento: mom, persone: +payload.persone, lingua: LANG });
             form.reset(); if (day) day.value = iso(today); finish(true); }
           else throw new Error((res && res.error) || "errore");
         })
