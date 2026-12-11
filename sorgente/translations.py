@@ -239,6 +239,10 @@ T = {
 "L'insegna di N'Antro, calici e taglieri": ("The N'Antro sign, wine glasses and boards", "N'Antro 招牌：葡萄酒与拼盘"),
 "A tavola": ("At the table", "餐桌旁"),
 "Il caffè": ("Coffee", "咖啡"),
+"La Bonora e N'Antro Bistro dell'Oste: due locali della famiglia Pulicati, uno accanto all'altro a Largo Appio Claudio, Roma.": ("La Bonora and N'Antro Bistro dell'Oste: two places run by the Pulicati family, side by side on Largo Appio Claudio, Rome.", "La Bonora 和 N'Antro Bistro dell'Oste：Pulicati 家族经营的两家店，在罗马 Largo Appio Claudio 比邻而居。"),
+"L'insegna di N'Antro": ("The N'Antro sign", "N'Antro 招牌"),
+"Bistro dell'Oste: la cucina di famiglia, a due passi da La Bonora.": ("Bistro dell'Oste: family cooking, a few steps from La Bonora.", "Bistro dell'Oste：家常风味，距 La Bonora 仅几步之遥。"),
+"Il Salotto": ("The Salotto", "客厅"),
 "La sala di N'Antro": ("N'Antro's dining room", "N'Antro 的餐厅"),
 
 # --- Menu ---
