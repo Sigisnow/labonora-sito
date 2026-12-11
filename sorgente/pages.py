@@ -301,11 +301,11 @@ page("prenota.html", "Prenota · La Bonora", "Prenota un tavolo a La Bonora, Lar
 </div>''')
 
 # ---------------- FAMIGLIA ----------------
-page("famiglia.html", "La famiglia · La Bonora", "La Bonora e N'Antro Bistro dell'Oste: due locali della famiglia Pulicati, uno accanto all'altro a Largo Appio Claudio, Roma.", '''
+page("famiglia.html", "La famiglia · La Bonora", "La Bonora e N'Antro Bistrot dell'Oste: due locali della famiglia Pulicati, uno accanto all'altro a Largo Appio Claudio, Roma.", '''
 <div class="wrap">''' + big_title("La famiglia", "Una famiglia di ristoratori dal 1987. Il luogo può cambiare, la passione no.") + '''
 <section class="sec" style="padding-top:40px"><div class="places">
 <div class="place">''' + photo("ingresso-sera", "L'insegna de La Bonora", sizes="50vw") + '''<p class="kick wine">Largo Appio Claudio 344/348</p><h3 class="d">La Bonora</h3><p class="s" style="font-size:20px">Il Laboratorio di Cibi e Alcolici: aperitivo, cena e dopocena, tre anime in un solo locale.</p><a class="btn" href="index.html" style="align-self:flex-start">Sei qui</a></div>
-<div class="place">''' + photo("nantro", "L'insegna di N'Antro", sizes="50vw", pos="center 30%") + '''<p class="kick wine">Largo Appio Claudio, accanto a La Bonora</p><h3 class="d">N'Antro</h3><p class="s" style="font-size:20px">Bistro dell'Oste: la cucina di famiglia, a due passi da La Bonora.</p></div>
+<div class="place">''' + photo("nantro", "L'insegna di N'Antro", sizes="50vw", pos="center 30%") + '''<p class="kick wine">Largo Appio Claudio, accanto a La Bonora</p><h3 class="d">N'Antro</h3><p class="s" style="font-size:20px">Bistrot dell'Oste: la cucina di famiglia, a due passi da La Bonora.</p><a class="btn" href="https://www.instagram.com/nantrobistrotdelloste/" target="_blank" rel="noopener" style="align-self:flex-start">Instagram di N'Antro</a></div>
 </div></section>
 <section class="sec"><div class="strip">''' + photo("famiglia-tavola", "A tavola", sizes="25vw") + photo("cuoca", "In cucina", sizes="25vw") + photo("caffe", "Il caffè", sizes="25vw") + photo("salotto-sala", "Il Salotto", sizes="25vw") + '''</div></section>
 </div>''')
