@@ -7,7 +7,7 @@
     it: { close: "Chiudi", menu: "Menu", tel: "Telefono: ", mail: "Email: ", copied: " · copiato", openNow: "Aperti ora, fino alle 02:00", openAt: "Apriamo alle 18:00", openAt12: "Apriamo alle 12:00", openAtX: "Apriamo alle ", openUntil: "Aperti ora, fino alle ", closedToday: "Oggi siamo chiusi", closedNow: "Per oggi abbiamo chiuso", eClosed: "Quel giorno siamo chiusi: scegli un'altra data.",
       noMenu: "Menu non disponibile.", firma: "LAB consiglia", allTitle: "Allergeni", locale: "it-IT",
       eName: "Scrivi il tuo nome.", ePhone: "Serve un cellulare valido per confermarti.", eMail: "L'email non sembra corretta.", ePeople: "Indica quante persone (da 1 a 40).",
-      eBday: "Scrivilo come giorno/mese, per esempio 14/03.", ePriv: "Serve il consenso per gestire la prenotazione.",
+      eBday: "Scegli sia il giorno sia il mese (o lascia vuoti tutti e due).", ePriv: "Serve il consenso per gestire la prenotazione.",
       mom: { aperitivo: "aperitivo", cena: "cena", dopocena: "dopocena", tutto: "la serata intera" }, dove: { dentro: "dentro", fuori: "fuori nel patio", indifferente: "dentro o fuori" },
       summary: function (n, p, w, t, m, d) { return n + ", " + p + " persone, " + w + " alle " + t + ": " + m + ", " + d + "."; },
       okMail: "Ti abbiamo mandato un'email con il riepilogo e il link per annullare; quando confermiamo il tavolo ne arriva un'altra. Per qualsiasi cosa: WhatsApp 349 506 9530.",
@@ -18,7 +18,7 @@
     en: { close: "Close", menu: "Menu", tel: "Phone: ", mail: "Email: ", copied: " · copied", openNow: "Open now, until 2 am", openAt: "We open at 6 pm", openAt12: "We open at 12 noon", openAtX: "We open at ", openUntil: "Open now, until ", closedToday: "We're closed today", closedNow: "We're closed for today", eClosed: "We're closed that day: please pick another date.",
       noMenu: "Menu not available.", firma: "LAB recommends", allTitle: "Allergens", locale: "en-GB",
       eName: "Please enter your name.", ePhone: "We need a valid mobile number to confirm.", eMail: "That email doesn't look right.", ePeople: "How many people? (1 to 40)",
-      eBday: "Write it as day/month, for example 14/03.", ePriv: "We need your consent to manage the booking.",
+      eBday: "Pick both the day and the month (or leave both empty).", ePriv: "We need your consent to manage the booking.",
       mom: { aperitivo: "aperitivo", cena: "dinner", dopocena: "after dinner", tutto: "the whole evening" }, dove: { dentro: "inside", fuori: "outside on the patio", indifferente: "inside or outside" },
       summary: function (n, p, w, t, m, d) { return n + ", " + p + " people, " + w + " at " + t + ": " + m + ", " + d + "."; },
       okMail: "We've sent you an email with a summary and a link to cancel; you'll get another one when we confirm your table. For anything else: WhatsApp +39 349 506 9530.",
@@ -29,7 +29,7 @@
     zh: { close: "关闭", menu: "菜单", tel: "电话：", mail: "电子邮箱：", copied: " · 已复制", openNow: "正在营业，至凌晨 2 点", openAt: "18:00 开门", openAt12: "12:00 开门", openAtX: "开门时间：", openUntil: "正在营业，至 ", closedToday: "今天休息", closedNow: "今天已打烊", eClosed: "当天休息，请选择其他日期。",
       noMenu: "菜单暂不可用。", firma: "LAB 推荐", allTitle: "过敏原", locale: "zh-CN",
       eName: "请填写你的姓名。", ePhone: "请填写有效的手机号码，以便确认。", eMail: "电子邮箱格式似乎不正确。", ePeople: "请填写人数（1 至 40）。",
-      eBday: "请按 日/月 填写，例如 14/03。", ePriv: "需要你的同意才能处理订位。",
+      eBday: "请同时选择日和月（或都不填）。", ePriv: "需要你的同意才能处理订位。",
       mom: { aperitivo: "开胃酒", cena: "晚餐", dopocena: "晚餐后", tutto: "整个晚上" }, dove: { dentro: "室内", fuori: "户外露台", indifferente: "室内或户外" },
       summary: function (n, p, w, t, m, d) { return n + "，" + p + " 人，" + w + " " + t + "：" + m + "，" + d + "。"; },
       okMail: "我们已给你发送一封邮件，包含预订摘要和取消链接；确认座位后你会再收到一封邮件。如有其他问题：WhatsApp +39 349 506 9530。",
@@ -249,6 +249,23 @@
     }
     fillTimes();
     if (day) day.addEventListener("change", fillTimes);
+    /* compleanno: due menu, giorno e mese (su iPhone il tastierino numerico non ha la barra) */
+    var bd = $("#b-bday-d"), bm = $("#b-bday-m");
+    if (bd && bm) {
+      for (var g = 1; g <= 31; g++) { var og = document.createElement("option"); og.value = og.textContent = g; bd.appendChild(og); }
+      for (var m = 1; m <= 12; m++) {
+        var om = document.createElement("option"); om.value = m;
+        try { om.textContent = new Date(2000, m - 1, 1).toLocaleDateString(L.locale, { month: "long" }); } catch (e) { om.textContent = m; }
+        bm.appendChild(om);
+      }
+    }
+    function bdayVal() { return bd && bd.value && bm && bm.value ? ("0" + bd.value).slice(-2) + "/" + ("0" + bm.value).slice(-2) : ""; }
+    function bdayOk() {
+      if (!bd || !bm) return true;
+      if (!bd.value && !bm.value) return true;
+      if (!bd.value || !bm.value) return false;
+      return +bd.value <= [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][bm.value - 1];
+    }
     var pre = (location.hash || "").slice(1);
     var preset = form.querySelector('input[name=momento][value="' + pre + '"]');
     if (preset) preset.checked = true;
@@ -263,11 +280,11 @@
         ["b-email", !v("b-email") || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("b-email")), L.eMail],
         ["b-day", !!orario(v("b-day") || romeDay(0)), L.eClosed],
         ["b-people", +v("b-people") >= 1 && +v("b-people") <= 40, L.ePeople],
-        ["b-bday", !v("b-bday") || /^(0?[1-9]|[12]\d|3[01])[\/.-](0?[1-9]|1[0-2])$/.test(v("b-bday")), L.eBday],
+        ["b-bday", bdayOk(), L.eBday],
         ["b-privacy", $("#b-privacy").checked, L.ePriv]
       ];
       checks.forEach(function (c) { setErr(c[0], c[1] ? "" : c[2]); if (!c[1]) ok = false; });
-      if (!ok) { var first = checks.filter(function (c) { return !c[1]; })[0]; var f = document.getElementById(first[0]); if (f) f.focus(); return; }
+      if (!ok) { var first = checks.filter(function (c) { return !c[1]; })[0]; var f = document.getElementById(first[0]) || document.getElementById(first[0] + "-d"); if (f) f.focus(); return; }
       var mom = (form.querySelector("input[name=momento]:checked") || {}).value || "tutto";
       var dove = (form.querySelector("input[name=dove]:checked") || {}).value || "indifferente";
       var nm = L.mom, nd = L.dove;
@@ -289,7 +306,7 @@
       var payload = {
         action: "book", nome: v("b-name"), telefono: v("b-phone"), email: v("b-email"), persone: +v("b-people"),
         data: day ? day.value : "", ora: time ? time.value : "", momento: mom, dove: dove, note: (L.tag + v("b-notes")).trim(),
-        compleanno: v("b-bday"), privacy: $("#b-privacy").checked, mkt: !!($("#b-mkt") && $("#b-mkt").checked), hp: v("b-hp")
+        compleanno: bdayVal(), privacy: $("#b-privacy").checked, mkt: !!($("#b-mkt") && $("#b-mkt").checked), hp: v("b-hp")
       };
       fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) })
         .then(function (r) { return r.json(); })

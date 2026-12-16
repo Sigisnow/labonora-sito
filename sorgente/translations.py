@@ -319,6 +319,9 @@ T = {
 "Il tuo nome": ("Your name", "你的姓名"),
 "nome@email.it": ("name@email.com", "name@email.com"),
 "gg/mm": ("dd/mm", "日/月"),
+"Mese": ("Month", "月份"),
+"Giorno del compleanno": ("Birthday: day", "生日：日"),
+"Mese del compleanno": ("Birthday: month", "生日：月"),
 "Occasione, intolleranze, seggiolone…": ("Occasion, food intolerances, high chair…", "场合、食物不耐受、儿童座椅……"),
 "Il neon LAB e il patio": ("The LAB neon and the patio", "LAB 霓虹灯和露台"),
 

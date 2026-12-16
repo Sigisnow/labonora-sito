@@ -279,7 +279,7 @@ page("prenota.html", "Prenota · La Bonora", "Prenota un tavolo a La Bonora, Lar
 <label class="f"><span>Nome</span><input id="b-name" type="text" autocomplete="name" placeholder="Il tuo nome"><small class="err" id="b-name-err" hidden></small></label>
 <label class="f"><span>Cellulare</span><input id="b-phone" type="tel" autocomplete="tel" placeholder="333 000 0000"><small class="err" id="b-phone-err" hidden></small></label>
 <label class="f"><span>Email (per la conferma)</span><input id="b-email" type="email" autocomplete="email" placeholder="nome@email.it"><small class="err" id="b-email-err" hidden></small></label>
-<label class="f"><span>Compleanno, facoltativo</span><input id="b-bday" type="text" placeholder="gg/mm" inputmode="numeric" maxlength="5"><small class="err" id="b-bday-err" hidden></small></label>
+<label class="f"><span>Compleanno, facoltativo</span><span class="bday"><select id="b-bday-d" aria-label="Giorno del compleanno" autocomplete="bday-day"><option value="">Giorno</option></select><select id="b-bday-m" aria-label="Mese del compleanno" autocomplete="bday-month"><option value="">Mese</option></select></span><small class="err" id="b-bday-err" hidden></small></label>
 <label class="hp" aria-hidden="true">Non compilare<input id="b-hp" type="text" tabindex="-1" autocomplete="off"></label>
 <label class="f full"><span>Note</span><textarea id="b-notes" placeholder="Occasione, intolleranze, seggiolone…"></textarea></label>
 </div></fieldset>

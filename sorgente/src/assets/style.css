@@ -595,3 +595,5 @@ button.st-lnk{width:100%;text-align:left;font:inherit;cursor:pointer}
 .feste-list li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;border-bottom:1px solid currentColor;border-color:rgba(127,127,127,.25);padding-bottom:6px}
 .feste-list b{font-weight:600}
 .feste-box .feste-list{margin-top:8px;font-size:15px}
+
+.bday{display:grid;grid-template-columns:1fr 2fr;gap:16px}
