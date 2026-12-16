@@ -3,6 +3,21 @@
 # Un testo che manca qui resta in italiano (il controllo del build lo segnala).
 
 T = {
+# --- orari delle feste ---
+"Orari delle feste": ("Holiday opening hours", "节日营业时间"),
+"dal 24 dicembre al 2 gennaio": ("24 December to 2 January", "12月24日至1月2日"),
+"Vedi gli orari": ("See the hours", "查看时间"),
+"Giovedì 24 dicembre, Vigilia": ("Thursday 24 December, Christmas Eve", "12月24日（周四）平安夜"),
+"Venerdì 25 dicembre, Natale": ("Friday 25 December, Christmas Day", "12月25日（周五）圣诞节"),
+"Sabato 26 dicembre, Santo Stefano": ("Saturday 26 December, Boxing Day", "12月26日（周六）圣斯德望日"),
+"Giovedì 31 dicembre": ("Thursday 31 December", "12月31日（周四）"),
+"Venerdì 1 gennaio": ("Friday 1 January", "1月1日（周五）"),
+"Sabato 2 gennaio": ("Saturday 2 January", "1月2日（周六）"),
+"12:00 – 17:30": ("12 noon – 5:30 pm", "12:00 – 17:30"),
+"Chiuso": ("Closed", "休息"),
+"18:00 – 02:00 · serata con DJ": ("6 pm – 2 am · DJ night", "18:00 – 02:00 · DJ 之夜"),
+"18:00 – 02:00": ("6 pm – 2 am", "18:00 – 02:00"),
+"Aperti, 12:00 – 02:00": ("Open, 12 noon – 2 am", "营业，12:00 – 02:00"),
 # --- intestazione e piè di pagina ---
 "Laboratorio di Cibi e Alcolici": ("Food & Spirits Laboratory", "美食与烈酒实验室"),
 "Che ti va stasera?": ("What'll it be tonight?", "今晚想来点什么？"),

@@ -579,3 +579,19 @@ html[lang^=zh] body{line-height:1.7}
 .st-lnk.off{opacity:.45;border-style:dashed}
 .st-lnk.off .go{font-size:12px;text-transform:uppercase;letter-spacing:.06em}
 button.st-lnk{width:100%;text-align:left;font:inherit;cursor:pointer}
+
+/* ---------- orari delle feste ---------- */
+.feste{background:var(--wine);color:#fff}
+.feste summary{list-style:none;cursor:pointer;padding:10px 0}
+.feste summary::-webkit-details-marker{display:none}
+.feste summary .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.feste summary .wrap>span:first-child{font-weight:700;letter-spacing:.02em}
+.feste summary .wrap>span:first-child::before{content:"✦ ";opacity:.8}
+.feste-sub{opacity:.85}
+.feste-go{margin-left:auto;text-decoration:underline;text-underline-offset:3px;font-size:14px}
+.feste[open] .feste-go{visibility:hidden}
+.feste .wrap .feste-list{padding:2px 0 16px}
+.feste-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.feste-list li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;border-bottom:1px solid currentColor;border-color:rgba(127,127,127,.25);padding-bottom:6px}
+.feste-list b{font-weight:600}
+.feste-box .feste-list{margin-top:8px;font-size:15px}

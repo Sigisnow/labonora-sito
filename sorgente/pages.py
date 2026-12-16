@@ -22,6 +22,21 @@ def photo(name, alt, cap=None, pos="center", sizes="(max-width:760px) 100vw, 50v
             f'<img src="img/{name}-s.jpg" srcset="img/{name}-s.jpg 800w, img/{name}.jpg 1600w" '
             f'sizes="{sizes}" alt="{alt}" loading="lazy" decoding="async" style="object-position:{pos}"></picture>{c}</figure>')
 
+# Orari delle feste: compaiono in cima a ogni pagina e nella pagina Prenota fino al giorno dopo l'ultima data.
+# Le stesse date sono in site.js (FESTE) per "aperti ora" e per gli orari prenotabili.
+FESTE_FINO = "2027-01-03"
+FESTE = [("Giovedì 24 dicembre, Vigilia", "12:00 – 17:30"),
+         ("Venerdì 25 dicembre, Natale", "Chiuso"),
+         ("Sabato 26 dicembre, Santo Stefano", "18:00 – 02:00 · serata con DJ"),
+         ("Giovedì 31 dicembre", "Chiuso"),
+         ("Venerdì 1 gennaio", "18:00 – 02:00"),
+         ("Sabato 2 gennaio", "Aperti, 12:00 – 02:00")]
+def feste_list():
+    return '<ul class="feste-list">' + "".join(f'<li><span>{g}</span><b>{o}</b></li>' for g, o in FESTE) + '</ul>'
+FESTE_BANNER = (f'<details class="feste" data-fino="{FESTE_FINO}"><summary><span class="wrap"><span>Orari delle feste</span>'
+                '<span class="feste-sub">dal 24 dicembre al 2 gennaio</span><span class="feste-go">Vedi gli orari</span></span></summary>'
+                f'<div class="wrap">{feste_list()}</div></details>')
+
 def header(cur):
     want = "".join(f'<a href="{s["file"]}"{" aria-current=" + chr(34) + "page" + chr(34) if s["file"] == cur else ""}><span>{s["want"]}</span><small>{s["name"]}</small></a>' for s in SOULS)
     other = "".join(f'<a href="{h}"{" aria-current=" + chr(34) + "page" + chr(34) if h == cur else ""}>{t}</a>' for h, t in OTHER)
@@ -29,7 +44,7 @@ def header(cur):
 <a class="logo" href="index.html">La Bonora<small>Laboratorio di Cibi e Alcolici</small></a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
 <nav class="nav" id="nav" aria-label="Principale"><span class="ask">Che ti va stasera?</span><div class="want">{want}</div>{other}<a class="cta" href="prenota.html"{" aria-current=" + chr(34) + "page" + chr(34) if cur == "prenota.html" else ""}>Prenota</a></nav>
-</div></header>'''
+</div></header>''' + FESTE_BANNER
 
 FOOTER = f'''<footer class="foot"><div class="wrap">
 <div class="foot-grid">
@@ -255,7 +270,7 @@ page("prenota.html", "Prenota · La Bonora", "Prenota un tavolo a La Bonora, Lar
 </div></fieldset>
 <fieldset><legend class="kick wine">3 · Quando e in quanti</legend>
 <div class="fields">
-<label class="f"><span>Giorno</span><input id="b-day" type="date" required></label>
+<label class="f"><span>Giorno</span><input id="b-day" type="date" required aria-describedby="b-day-err"><small class="err" id="b-day-err" hidden></small></label>
 <label class="f"><span>Ora</span><select id="b-time"></select></label>
 <label class="f"><span>Persone</span><input id="b-people" type="number" min="1" max="40" value="2" inputmode="numeric"><small class="err" id="b-people-err" hidden></small></label>
 </div></fieldset>
@@ -291,6 +306,7 @@ page("prenota.html", "Prenota · La Bonora", "Prenota un tavolo a La Bonora, Lar
 <div style="border-top:var(--rule)">
 <div class="contact"><p class="kick">Indirizzo</p><p class="v">Largo Appio Claudio 344/348, 00174 Roma</p></div>
 <div class="contact"><p class="kick">Orari</p><p class="v">Lun–Gio 18:00 – 02:00 · Ven–Dom 12:00 – 02:00</p></div>
+<div class="contact feste-box" data-fino="{FESTE_FINO}"><p class="kick wine">Orari delle feste</p>{feste_list()}</div>
 <div class="contact"><p class="kick">Email</p><p class="v"><a href="mailto:info@labonora.it">info@labonora.it</a></p></div>
 <div class="contact"><p class="kick">Parcheggio</p><p class="v">In zona ci sono parcheggi coperti convenzionati.</p></div>
 </div>

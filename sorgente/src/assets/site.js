@@ -4,7 +4,7 @@
   /* Lingua della pagina: it, en, zh. I testi dell'interfaccia sono qui; quelli delle pagine li scrive il build. */
   var LANG = (document.documentElement.lang || "it").slice(0, 2);
   var LL = {
-    it: { close: "Chiudi", menu: "Menu", tel: "Telefono: ", mail: "Email: ", copied: " · copiato", openNow: "Aperti ora, fino alle 02:00", openAt: "Apriamo alle 18:00", openAt12: "Apriamo alle 12:00",
+    it: { close: "Chiudi", menu: "Menu", tel: "Telefono: ", mail: "Email: ", copied: " · copiato", openNow: "Aperti ora, fino alle 02:00", openAt: "Apriamo alle 18:00", openAt12: "Apriamo alle 12:00", openAtX: "Apriamo alle ", openUntil: "Aperti ora, fino alle ", closedToday: "Oggi siamo chiusi", closedNow: "Per oggi abbiamo chiuso", eClosed: "Quel giorno siamo chiusi: scegli un'altra data.",
       noMenu: "Menu non disponibile.", firma: "LAB consiglia", allTitle: "Allergeni", locale: "it-IT",
       eName: "Scrivi il tuo nome.", ePhone: "Serve un cellulare valido per confermarti.", eMail: "L'email non sembra corretta.", ePeople: "Indica quante persone (da 1 a 40).",
       eBday: "Scrivilo come giorno/mese, per esempio 14/03.", ePriv: "Serve il consenso per gestire la prenotazione.",
@@ -15,7 +15,7 @@
       demo: "Questa è una demo: la richiesta non è stata inviata. Nel sito definitivo arriva al locale su Telegram con i tasti Accetta e Rifiuta, e a te parte l'email di conferma.",
       sending: "Invio in corso…", fail: "Non siamo riusciti a inviare la richiesta", retry: ". Riprova, oppure scrivici su ", tag: "",
       ckText: "Usiamo cookie tecnici e, solo se accetti, cookie di Google per misurare le visite e la pubblicità.", ckYes: "Accetta", ckNo: "Rifiuta", ckMore: "Privacy e cookie" },
-    en: { close: "Close", menu: "Menu", tel: "Phone: ", mail: "Email: ", copied: " · copied", openNow: "Open now, until 2 am", openAt: "We open at 6 pm", openAt12: "We open at 12 noon",
+    en: { close: "Close", menu: "Menu", tel: "Phone: ", mail: "Email: ", copied: " · copied", openNow: "Open now, until 2 am", openAt: "We open at 6 pm", openAt12: "We open at 12 noon", openAtX: "We open at ", openUntil: "Open now, until ", closedToday: "We're closed today", closedNow: "We're closed for today", eClosed: "We're closed that day: please pick another date.",
       noMenu: "Menu not available.", firma: "LAB recommends", allTitle: "Allergens", locale: "en-GB",
       eName: "Please enter your name.", ePhone: "We need a valid mobile number to confirm.", eMail: "That email doesn't look right.", ePeople: "How many people? (1 to 40)",
       eBday: "Write it as day/month, for example 14/03.", ePriv: "We need your consent to manage the booking.",
@@ -26,7 +26,7 @@
       demo: "This is a demo: the request was not sent. On the live site it reaches the team on Telegram, and you receive a confirmation email.",
       sending: "Sending…", fail: "We couldn't send your request", retry: ". Please try again, or message us on ", tag: "[EN] ",
       ckText: "We use technical cookies and, only if you accept, Google cookies to measure visits and advertising.", ckYes: "Accept", ckNo: "Reject", ckMore: "Privacy and cookies" },
-    zh: { close: "关闭", menu: "菜单", tel: "电话：", mail: "电子邮箱：", copied: " · 已复制", openNow: "正在营业，至凌晨 2 点", openAt: "18:00 开门", openAt12: "12:00 开门",
+    zh: { close: "关闭", menu: "菜单", tel: "电话：", mail: "电子邮箱：", copied: " · 已复制", openNow: "正在营业，至凌晨 2 点", openAt: "18:00 开门", openAt12: "12:00 开门", openAtX: "开门时间：", openUntil: "正在营业，至 ", closedToday: "今天休息", closedNow: "今天已打烊", eClosed: "当天休息，请选择其他日期。",
       noMenu: "菜单暂不可用。", firma: "LAB 推荐", allTitle: "过敏原", locale: "zh-CN",
       eName: "请填写你的姓名。", ePhone: "请填写有效的手机号码，以便确认。", eMail: "电子邮箱格式似乎不正确。", ePeople: "请填写人数（1 至 40）。",
       eBday: "请按 日/月 填写，例如 14/03。", ePriv: "需要你的同意才能处理订位。",
@@ -83,14 +83,32 @@
     } catch (e) { var d = new Date(); return { day: d.getDay(), h: d.getHours() + d.getMinutes() / 60 }; }
   }
   var weekend = function (day) { return day === 5 || day === 6 || day === 0; }; // venerdì, sabato, domenica
+  /* giorni con orari speciali (feste): [apertura, chiusura] in ore, 26 = le 02 della notte dopo; null = chiuso.
+     Le stesse date sono scritte in pages.py (FESTE) per il riquadro "Orari delle feste". */
+  var FESTE = { "2026-12-24": [12, 17.5], "2026-12-25": null, "2026-12-26": [18, 26], "2026-12-31": null, "2027-01-01": [18, 26], "2027-01-02": [12, 26] };
+  function orario(isoDay) { // isoDay "aaaa-mm-gg"
+    if (Object.prototype.hasOwnProperty.call(FESTE, isoDay)) return FESTE[isoDay];
+    return [weekend(new Date(isoDay + "T12:00:00").getDay()) ? 12 : 18, 26];
+  }
+  function romeDay(offset) {
+    var d = new Date(Date.now() + (offset || 0) * 864e5);
+    try { return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome", year: "numeric", month: "2-digit", day: "2-digit" }).format(d); }
+    catch (e) { return d.toISOString().slice(0, 10); }
+  }
+  function hhmm(h) { return Math.floor(h) + ":" + (h % 1 ? "30" : "00"); }
   $$("[data-open-now]").forEach(function (el) {
-    var n = romeNow(), open = n.h < 2 || n.h >= 18 || (weekend(n.day) && n.h >= 12);
+    var n = romeNow(), oggi = orario(romeDay(0)), ieri = orario(romeDay(-1));
+    var open = (oggi && n.h >= oggi[0] && n.h < oggi[1]) || (ieri && ieri[1] > 24 && n.h < ieri[1] - 24);
     var dot = document.createElement("span");
     dot.className = "dot-open" + (open ? " on" : "");
     dot.setAttribute("aria-hidden", "true");
-    el.textContent = open ? L.openNow : (weekend(n.day) ? L.openAt12 : L.openAt);
+    var chiude = open ? (oggi && n.h >= oggi[0] ? oggi[1] : ieri[1]) : 0;
+    el.textContent = open ? (chiude >= 26 ? L.openNow : L.openUntil + hhmm(chiude))
+      : !oggi ? L.closedToday : n.h < oggi[0] ? L.openAtX + hhmm(oggi[0]) : L.closedNow;
     el.prepend(dot);
   });
+  /* il riquadro delle feste sparisce da solo dopo l'ultima data */
+  $$("[data-fino]").forEach(function (el) { if (romeDay(0) >= el.getAttribute("data-fino")) el.remove(); });
 
   /* Menu */
   var M = window.BONORA_MENU;
@@ -218,12 +236,16 @@
     /* orari prenotabili: dalle 18, o dalle 12 venerdì, sabato e domenica */
     function fillTimes() {
       if (!time) return;
-      var keep = time.value || "21:00", d = day && day.value ? new Date(day.value + "T12:00:00") : new Date();
+      var keep = time.value || "21:00", o = orario(day && day.value ? day.value : romeDay(0));
       time.innerHTML = "";
-      for (var h = weekend(d.getDay()) ? 12 : 18; h <= 23; h++) ["00", "30"].forEach(function (m) {
-        var o = document.createElement("option"); o.value = o.textContent = h + ":" + m; time.appendChild(o);
-      });
-      time.value = keep; if (!time.value) time.value = "21:00";
+      setErr("b-day", o ? "" : L.eClosed);
+      if (!o) { time.disabled = true; return; }
+      time.disabled = false;
+      var last = Math.min(23.5, o[1] - 0.5); // ultimo orario prenotabile: mezz'ora prima della chiusura, al massimo le 23:30
+      for (var h = o[0]; h <= last; h += 0.5) { var op = document.createElement("option"); op.value = op.textContent = hhmm(h); time.appendChild(op); }
+      time.value = keep;
+      if (!time.value) time.value = "21:00";
+      if (!time.value) time.value = time.options[time.options.length - 1].value;
     }
     fillTimes();
     if (day) day.addEventListener("change", fillTimes);
@@ -239,6 +261,7 @@
         ["b-name", v("b-name").length >= 2, L.eName],
         ["b-phone", /^[+\d][\d\s.-]{7,}$/.test(v("b-phone")), L.ePhone],
         ["b-email", !v("b-email") || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("b-email")), L.eMail],
+        ["b-day", !!orario(v("b-day") || romeDay(0)), L.eClosed],
         ["b-people", +v("b-people") >= 1 && +v("b-people") <= 40, L.ePeople],
         ["b-bday", !v("b-bday") || /^(0?[1-9]|[12]\d|3[01])[\/.-](0?[1-9]|1[0-2])$/.test(v("b-bday")), L.eBday],
         ["b-privacy", $("#b-privacy").checked, L.ePriv]
