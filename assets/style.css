@@ -597,3 +597,23 @@ button.st-lnk{width:100%;text-align:left;font:inherit;cursor:pointer}
 .feste-box .feste-list{margin-top:8px;font-size:15px}
 
 .bday{display:grid;grid-template-columns:1fr 2fr;gap:16px}
+
+/* ---------- staff: aggiungi / modifica prenotazione ---------- */
+.st-addrow{display:flex;justify-content:flex-end;margin-top:18px}
+.st-addrow .btn{min-height:44px;padding:0 18px}
+.st-edit{font:600 13px/1 Inter,sans-serif;padding:8px 12px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;min-height:36px}
+.st-edit:hover{background:var(--ink);color:var(--paper)}
+.st-dlg{border:2px solid var(--ink);padding:0;max-width:560px;width:calc(100% - 24px);background:var(--paper);color:var(--ink)}
+.st-dlg::backdrop{background:rgba(20,30,25,.55)}
+.st-dlg form{padding:20px}
+.st-dlg h2{font-family:var(--f-display);font-weight:400;font-size:30px;margin:0 0 14px}
+.st-fg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.st-fg label{display:grid;gap:5px;font:600 13px Inter,sans-serif}
+.st-fg .full{grid-column:1/-1}
+.st-fg input,.st-fg select,.st-fg textarea{font:16px/1.3 Inter,sans-serif;padding:11px 12px;border:2px solid var(--ink);background:#fff;border-radius:0;width:100%;color:var(--ink)}
+.st-fg .chk{display:flex;align-items:center;gap:10px;font-weight:600}
+.st-fg .chk input{width:20px;height:20px;padding:0}
+.st-dlg .err{color:var(--wine);margin-top:10px;font-size:15px}
+.st-dlg-act{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+.st-dlg-act .btn{min-height:46px}
+@media(max-width:520px){.st-fg{grid-template-columns:1fr}}

@@ -382,6 +382,7 @@ PAGES["staff.html"] = (head("Prenotazioni · Staff La Bonora", "Area riservata a
 <section class="wrap" id="st-app" hidden>
 <div class="st-tabs" role="tablist" aria-label="Sezioni"><button type="button" role="tab" id="st-tab-p" aria-selected="true" data-tab="p">Prenotazioni</button><button type="button" role="tab" id="st-tab-r" aria-selected="false" data-tab="r">Rubrica clienti</button><button type="button" role="tab" id="st-tab-l" aria-selected="false" data-tab="l">Link utili</button></div>
 <div id="st-pren">
+<div class="st-addrow"><button type="button" class="btn fill" id="st-add">+ Aggiungi prenotazione</button></div>
 <div id="st-views" class="st-views" role="group" aria-label="Cosa vuoi vedere"><button type="button" data-v="stasera">Stasera</button><button type="button" data-v="domani">Domani</button><button type="button" data-v="sett">Questa settimana</button><button type="button" data-v="prossima">Prossima settimana</button><button type="button" data-v="prossime">Tutte le prossime</button></div>
 <div class="st-nav"><h1 id="st-day"></h1><div class="st-step" id="st-step"><button type="button" id="st-prev">←</button><input type="date" id="st-date" aria-label="Scegli la data"><button type="button" id="st-next">→</button></div></div>
 <div class="st-sum" id="st-sum"></div>
@@ -398,6 +399,26 @@ PAGES["staff.html"] = (head("Prenotazioni · Staff La Bonora", "Area riservata a
 <div id="st-link" hidden>
 <ul class="st-links">''' + links_utili() + '''</ul>
 </div>
+<dialog id="st-dlg" class="st-dlg" aria-labelledby="st-dlg-t">
+<form id="st-dlg-form" method="dialog" novalidate>
+<h2 id="st-dlg-t">Nuova prenotazione</h2>
+<div class="st-fg">
+<label class="full">Nome<input id="f-nome" autocomplete="off" required placeholder="Nome e cognome"></label>
+<label>Telefono<input id="f-tel" type="tel" inputmode="tel" autocomplete="off" placeholder="facoltativo"></label>
+<label>Email<input id="f-email" type="email" autocomplete="off" placeholder="facoltativa"></label>
+<label>Data<input id="f-data" type="date" required></label>
+<label>Ora<input id="f-ora" type="time" step="900" required></label>
+<label>Persone<input id="f-pers" type="number" min="1" max="60" inputmode="numeric" required></label>
+<label>Momento<select id="f-mom"><option value="aperitivo">Aperitivo</option><option value="cena">Cena</option><option value="dopocena">Dopocena</option><option value="tutto" selected>Serata intera</option></select></label>
+<label>Dove<select id="f-dove"><option value="indifferente" selected>Dentro o fuori</option><option value="dentro">Dentro</option><option value="fuori">Fuori, patio</option></select></label>
+<label id="f-stato-w" hidden>Stato<select id="f-stato"><option>In attesa</option><option>Accettata</option><option>Rifiutata</option><option>Annullata</option></select></label>
+<label class="full">Note<textarea id="f-note" rows="2" placeholder="Tavolo, allergie, compleanno…"></textarea></label>
+<label class="full chk" id="f-avvisa-w" hidden><input type="checkbox" id="f-avvisa"> Avvisa il cliente via email della modifica</label>
+</div>
+<p class="err" id="f-err" hidden></p>
+<div class="st-dlg-act"><button type="button" class="btn" id="f-annulla">Annulla</button><button type="submit" class="btn fill" id="f-salva">Salva</button></div>
+</form>
+</dialog>
 <p class="st-upd" id="st-upd"></p>
 </section>
 </main>''')

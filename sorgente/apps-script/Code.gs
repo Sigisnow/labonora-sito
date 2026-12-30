@@ -81,6 +81,8 @@ function doPost(e) {
     var d = JSON.parse((e && e.postData && e.postData.contents) || "{}");
     if (d.action === "book") return json(prenota(d));
     if (d.action === "cancel") return json(disdici(d.id, d.k));
+    if (d.action === "staff_add") return json(staffAggiungi(d));
+    if (d.action === "staff_edit") return json(staffModifica(d));
     return json({ ok: false, error: "Richiesta non valida." });
   } catch (err) {
     console.error(err);
@@ -166,6 +168,97 @@ function cliente(b) {
   v[9] = prima + 1;
   sc.getRange(r, 1, 1, COL_C.length).setValues([v]);
   return prima;
+}
+
+/* ---------------- staff: aggiungere e modificare prenotazioni (telefonate, di persona) ---------------- */
+
+/* campi comuni validati: restituisce {b, errori} */
+function campiStaff(d, richiediTel) {
+  var errori = [], tel = String(d.telefono || "").trim() ? normTel(d.telefono) : "", email = pulisci(d.email, 120).toLowerCase();
+  var b = { nome: pulisci(d.nome, 60), telefono: tel, email: email, persone: parseInt(d.persone, 10), data: String(d.data || ""), ora: String(d.ora || ""),
+    momento: MOMENTI[d.momento] ? d.momento : "tutto", dove: DOVE[d.dove] ? d.dove : "indifferente", note: pulisci(d.note, 500) };
+  if (b.nome.length < 2) errori.push("nome");
+  if (tel && !/^\+\d{8,15}$/.test(tel)) errori.push("telefono");
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errori.push("email");
+  if (!(b.persone >= 1 && b.persone <= 60)) errori.push("persone");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(b.data)) errori.push("data");
+  if (!/^\d{1,2}:\d{2}$/.test(b.ora)) errori.push("ora");
+  else b.ora = ("0" + b.ora).slice(-5);
+  return { b: b, errori: errori };
+}
+
+/* nuova prenotazione inserita dallo staff: nasce già Accettata, senza richiedere conferma */
+function staffAggiungi(d) {
+  if (!pinOk(d.pin)) return { ok: false, error: "pin" };
+  var c = campiStaff(d), b = c.b;
+  if (c.errori.length) return { ok: false, error: "Controlla: " + c.errori.join(", ") + "." };
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    var p = props(); b.id = +(p.getProperty("ULTIMO_ID") || 0) + 1; p.setProperty("ULTIMO_ID", String(b.id));
+    b.ricevuta = adesso(); b.stato = STATO.ok; b.decisoDa = "Staff"; b.decisoIl = b.ricevuta;
+    b.compleanno = ""; b.marketing = false; b.fonte = "staff";
+    libro().getSheetByName(FOGLIO_P).appendRow([String(b.id), b.ricevuta, b.data, b.ora, b.nome, b.telefono ? "'" + b.telefono : "", b.email, b.persone, b.momento, b.dove, b.note, b.stato, b.decisoDa, b.decisoIl, "", "No", b.fonte, ""]);
+    if (b.telefono) { cliente(b); contaStato(b.telefono, "", STATO.ok); }
+  } finally { lock.releaseLock(); }
+  try {
+    if (prop("TELEGRAM_TOKEN")) {
+      var t = "🟢 <b>Prenotazione aggiunta #" + b.id + "</b> (staff)\n<b>" + esc(b.nome) + "</b>, " + quandoTxt(b.data) + " alle <b>" + b.ora + "</b>, " + b.persone + (b.persone == 1 ? " persona" : " persone") + "." + (b.note ? "\n" + esc(b.note) : "");
+      chatList().forEach(function (ch) { tg("sendMessage", { chat_id: ch, text: t, parse_mode: "HTML", disable_web_page_preview: true }); });
+    }
+  } catch (err) { console.error("Telegram: " + err); }
+  return { ok: true, id: b.id };
+}
+
+/* modifica di una prenotazione esistente: dati, stato, e (se richiesto) email di avviso al cliente */
+function staffModifica(d) {
+  if (!pinOk(d.pin)) return { ok: false, error: "pin" };
+  var c = campiStaff(d), n = c.b;
+  if (c.errori.length) return { ok: false, error: "Controlla: " + c.errori.join(", ") + "." };
+  var nuovoStato = d.stato && Object.keys(STATO).some(function (k) { return STATO[k] === d.stato; }) ? d.stato : "";
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  var vecchio, b;
+  try {
+    var sp = libro().getSheetByName(FOGLIO_P), r = trovaRiga(sp, +d.id);
+    if (!r) return { ok: false, error: "Prenotazione non trovata." };
+    var riga = sp.getRange(r, 1, 1, COL_P.length).getValues()[0];
+    vecchio = daRiga(riga); b = daRiga(riga);
+    b.nome = n.nome; b.telefono = n.telefono || b.telefono; b.email = n.email; b.persone = n.persone; b.data = n.data; b.ora = n.ora;
+    b.momento = n.momento; b.dove = n.dove; b.note = n.note;
+    if (!n.telefono) b.telefono = "";
+    if (nuovoStato && nuovoStato !== b.stato) { b.stato = nuovoStato; b.decisoDa = "Staff"; b.decisoIl = adesso(); }
+    sp.getRange(r, 3, 1, 10).setValues([[b.data, b.ora, b.nome, b.telefono ? "'" + b.telefono : "", b.email, b.persone, b.momento, b.dove, b.note, b.stato]]);
+    sp.getRange(r, 13, 1, 2).setValues([[b.decisoDa, b.decisoIl]]);
+    if (b.telefono && b.telefono === vecchio.telefono) {
+      var sc = libro().getSheetByName(FOGLIO_C), rc = rigaCliente(sc, b.telefono);
+      if (rc) { sc.getRange(rc, 2).setValue(b.nome); if (b.email) sc.getRange(rc, 3).setValue(b.email); }
+    }
+    if (b.telefono && b.stato !== vecchio.stato) contaStato(b.telefono, vecchio.stato, b.stato);
+  } finally { lock.releaseLock(); }
+  b.era = vecchio.stato;
+  var cambioOrario = vecchio.data !== b.data || vecchio.ora !== b.ora || vecchio.persone !== b.persone;
+  try { aggiornaMessaggi(b); } catch (err) { console.error("Telegram: " + err); }
+  var mail = false;
+  try { if (d.avvisa === true && b.email && b.stato === STATO.ok) { mailModifica(b, vecchio); mail = true; } } catch (err) { console.error("Email: " + err); }
+  return { ok: true, id: b.id, mail: mail, cambioOrario: cambioOrario };
+}
+
+/* sposta i contatori del cliente quando cambia lo stato (accettate / rifiutate / disdette) */
+function contaStato(tel, da, a) {
+  var sc = libro().getSheetByName(FOGLIO_C), rc = rigaCliente(sc, tel);
+  if (!rc) return;
+  var col = function (s) { return s === STATO.ok ? 11 : s === STATO.no ? 12 : s === STATO.annul ? 13 : 0; };
+  if (!sc.getRange(1, 13).getValue()) sc.getRange(1, 13).setValue("Disdette");
+  if (col(da)) sc.getRange(rc, col(da)).setValue(Math.max((+sc.getRange(rc, col(da)).getValue() || 0) - 1, 0));
+  if (col(a)) sc.getRange(rc, col(a)).setValue((+sc.getRange(rc, col(a)).getValue() || 0) + 1);
+}
+
+function mailModifica(b, v) {
+  var quando = quandoTxt(b.data) + " alle " + b.ora;
+  MailApp.sendEmail({ to: b.email, subject: "Prenotazione aggiornata · La Bonora, " + quando, name: "La Bonora", replyTo: LOCALE.email,
+    htmlBody: "<p>Ciao " + esc(b.nome.split(" ")[0]) + ",</p><p>abbiamo aggiornato la tua prenotazione: <b>" + quando + "</b>, " + b.persone + (b.persone == 1 ? " persona" : " persone") + ", " + MOMENTI[b.momento].toLowerCase() + ", " + DOVE[b.dove] + ".</p>" +
+      "<p>Se qualcosa non va scrivici su WhatsApp al " + LOCALE.waTxt + " o chiama lo " + LOCALE.tel + ".</p>" +
+      "<p>Non riesci più a venire? <a href=\"" + linkDisdetta(b) + "\">Disdici la prenotazione</a>.</p>" +
+      "<p>A presto,<br>La Bonora · Laboratorio di Cibi e Alcolici<br>" + LOCALE.indirizzo + "<br>WhatsApp " + LOCALE.waTxt + " · Tel. " + LOCALE.tel + "</p>" });
 }
 
 /* ---------------- decisione: Accetta / Rifiuta ---------------- */
@@ -363,9 +456,11 @@ function tasti(b) {
     : b.stato === STATO.annul ? "Ciao " + nome + ", abbiamo ricevuto la tua disdetta per " + quando + ". Ti aspettiamo un'altra volta!"
     : b.stato === STATO.no ? "Ciao " + nome + ", purtroppo " + quando + " siamo al completo. Se vuoi ti proponiamo un altro orario."
     : "Ciao " + nome + ", ti scriviamo da La Bonora per la tua richiesta di " + quando + ".";
-  var wa = [{ text: "💬 WhatsApp al cliente", url: "https://wa.me/" + b.telefono.replace(/\D/g, "") + "?text=" + encodeURIComponent(testo) }];
-  if (b.stato !== STATO.attesa) return { inline_keyboard: [wa] };
-  return { inline_keyboard: [[{ text: "✅ Accetta", callback_data: "a:" + b.id }, { text: "❌ Rifiuta", callback_data: "r:" + b.id }], wa] };
+  var wa = b.telefono ? [{ text: "💬 WhatsApp al cliente", url: "https://wa.me/" + b.telefono.replace(/\D/g, "") + "?text=" + encodeURIComponent(testo) }] : null; // senza telefono niente tasto WhatsApp
+  if (b.stato !== STATO.attesa) return { inline_keyboard: wa ? [wa] : [] };
+  var tasto = [[{ text: "✅ Accetta", callback_data: "a:" + b.id }, { text: "❌ Rifiuta", callback_data: "r:" + b.id }]];
+  if (wa) tasto.push(wa);
+  return { inline_keyboard: tasto };
 }
 
 function riepilogo(giorno) {

@@ -141,7 +141,8 @@
       '<p class="st-what">' + esc(MOM[b.momento] || b.momento) + " · " + esc(DOVE[b.dove] || b.dove) + "</p>" +
       (b.note ? '<p class="st-note">' + esc(b.note) + "</p>" : "") +
       '<div class="st-meta">' + (bday ? '<span class="st-chip bday">compie gli anni oggi</span>' : "") + visits +
-      '<a href="tel:' + esc(b.telefono) + '">' + esc(telTxt(b.telefono)) + '</a><a href="https://wa.me/' + wa + '" target="_blank" rel="noopener">WhatsApp</a>' +
+      (b.telefono ? '<a href="tel:' + esc(b.telefono) + '">' + esc(telTxt(b.telefono)) + '</a><a href="https://wa.me/' + wa + '" target="_blank" rel="noopener">WhatsApp</a>' : '<span class="st-chip">senza telefono</span>') +
+      '<button type="button" class="st-edit" data-edit="' + esc(b.id) + '">Modifica</button>' +
       '<span class="st-who">#' + esc(b.id) + " · " + who + "</span></div></div></li>";
   }
 
@@ -175,6 +176,55 @@
   function refresh() { if (!$("#st-rub").hidden) loadClients(true); else if (!$("#st-pren").hidden) load(true); }
   document.addEventListener("visibilitychange", function () { if (!document.hidden && day && (pin || DEMO)) refresh(); });
 
+
+
+  /* ---------- Aggiungi / modifica prenotazione ---------- */
+  var dlg = $("#st-dlg"), editing = null;
+  function fv(id) { return $("#" + id).value.trim(); }
+  function openDlg(b) {
+    editing = b || null;
+    $("#st-dlg-t").textContent = b ? "Modifica prenotazione #" + b.id : "Nuova prenotazione";
+    $("#f-nome").value = b ? b.nome : ""; $("#f-tel").value = b ? b.telefono : ""; $("#f-email").value = b ? b.email : "";
+    $("#f-data").value = b ? b.data : (day || tonight()); $("#f-ora").value = b ? b.ora : "20:30"; $("#f-pers").value = b ? b.persone : "";
+    $("#f-mom").value = b ? b.momento : "tutto"; $("#f-dove").value = b ? b.dove : "indifferente"; $("#f-note").value = b ? b.note : "";
+    $("#f-stato").value = b ? b.stato : "Accettata"; $("#f-stato-w").hidden = !b; $("#f-avvisa-w").hidden = !b; $("#f-avvisa").checked = false;
+    $("#f-err").hidden = true; $("#f-salva").disabled = false; $("#f-salva").textContent = "Salva";
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+    setTimeout(function () { $(b ? "#f-nome" : "#f-nome").focus(); }, 30);
+  }
+  function closeDlg() { if (dlg.close) dlg.close(); else dlg.removeAttribute("open"); }
+  function formErr(t) { var e = $("#f-err"); e.textContent = t; e.hidden = false; $("#f-salva").disabled = false; $("#f-salva").textContent = "Salva"; }
+  $("#st-add").addEventListener("click", function () { openDlg(null); });
+  $("#f-annulla").addEventListener("click", closeDlg);
+  $("#st-list").addEventListener("click", function (e) {
+    var bt = e.target.closest("button[data-edit]"); if (!bt) return;
+    var id = +bt.getAttribute("data-edit"), b = data.filter(function (x) { return +x.id === id; })[0]; if (b) openDlg(b);
+  });
+  $("#f-email").addEventListener("input", function () { if (editing) $("#f-avvisa").checked = !!this.value.trim() && editing.stato === "Accettata"; });
+  $("#st-dlg-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var p = { pin: pin, nome: fv("f-nome"), telefono: fv("f-tel"), email: fv("f-email"), data: fv("f-data"), ora: fv("f-ora"), persone: fv("f-pers"),
+              momento: $("#f-mom").value, dove: $("#f-dove").value, note: fv("f-note") };
+    if (p.nome.length < 2) return formErr("Scrivi il nome.");
+    if (!p.data) return formErr("Scegli la data.");
+    if (!p.ora) return formErr("Scegli l'ora.");
+    if (!(+p.persone >= 1)) return formErr("Quante persone?");
+    if (editing) { p.action = "staff_edit"; p.id = editing.id; p.stato = $("#f-stato").value; p.avvisa = $("#f-avvisa").checked && !!p.email; } else p.action = "staff_add";
+    $("#f-salva").disabled = true; $("#f-salva").textContent = "Salvo…";
+    if (DEMO) {
+      if (editing) { Object.keys(p).forEach(function (k) { if (k !== "pin" && k !== "action") editing[k] = k === "persone" ? +p[k] : p[k]; }); }
+      else data.push({ id: 900 + data.length, data: p.data, ora: p.ora, nome: p.nome, telefono: p.telefono, email: p.email, persone: +p.persone, momento: p.momento, dove: p.dove, note: p.note, stato: "Accettata", decisoDa: "Staff", decisoIl: tonight() + " 12:00" });
+      data.sort(function (a, b) { return (a.data + a.ora).localeCompare(b.data + b.ora); });
+      closeDlg(); render(); return;
+    }
+    fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(p) })
+      .then(function (r) { return r.json(); }).then(function (res) {
+        if (!res.ok && res.error === "pin") { closeDlg(); store.del("bonora-pin"); pin = ""; show("#st-login"); $("#st-pin-err").hidden = false; return; }
+        if (!res.ok) return formErr(res.error || "Non sono riuscito a salvare.");
+        closeDlg();
+        if (!editing && p.data !== day && view === "giorno") set("giorno", p.data); else load();
+      }).catch(function () { formErr("Connessione assente: non è stato salvato. Riprova."); });
+  });
 
   /* ---------- Rubrica clienti ---------- */
   var clients = null, rq = "", rf = "tutti";
